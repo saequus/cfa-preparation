@@ -15,3 +15,4 @@ Daily CFA Level I exam-style practice questions (three per day, options A–C, e
 - [Week 9: Dec 3, 2026 to Dec 9, 2026](week-09-2026-12-03_to_2026-12-09.md)
 - [Week 10: Dec 10, 2026 to Dec 16, 2026](week-10-2026-12-10_to_2026-12-16.md)
 - [Week 11: Dec 17, 2026 to Dec 23, 2026](week-11-2026-12-17_to_2026-12-23.md)
+- [Week 12: Dec 24, 2026 to Dec 30, 2026](week-12-2026-12-24_to_2026-12-30.md)
