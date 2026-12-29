@@ -15,8 +15,9 @@ Each question has three options (A–C), an explanation, and the correct answer.
 ## Repository structure
 
 ```
-lvl1/    Weekly Level I question files (Markdown)
-htmls/   Offline practice quizzes, one HTML file per topic
+lvl1/          Level I material
+  week-*.md    Weekly question files (Markdown)
+  htmls/       Offline practice quizzes, one HTML file per topic
 ```
 
 ### `lvl1/`: weekly files
@@ -36,24 +37,24 @@ Weeks run Thursday to Wednesday, counted from 2026-10-08.
 - [Week 11: Dec 17, 2026 to Dec 23, 2026](lvl1/week-11-2026-12-17_to_2026-12-23.md)
 - [Week 12: Dec 24, 2026 to Dec 30, 2026](lvl1/week-12-2026-12-24_to_2026-12-30.md)
 
-### `htmls/`: offline quizzes by topic
+### `lvl1/htmls/`: offline quizzes by topic
 
 Download a file and open it in a web browser. Each quiz works without an internet connection. Questions are shuffled each time the file is opened, and the explanation appears after you answer.
 
-Start from [htmls/index.html](htmls/index.html), which links to all ten quizzes.
+Start from [lvl1/htmls/index.html](lvl1/htmls/index.html), which links to all ten quizzes.
 
 | Topic | File | Questions |
 |---|---|---|
-| Ethics | [htmls/01-ethics.html](htmls/01-ethics.html) | 54 |
-| Quantitative Methods | [htmls/02-quantitative-methods.html](htmls/02-quantitative-methods.html) | 75 |
-| Economics | [htmls/03-economics.html](htmls/03-economics.html) | 38 |
-| Corporate Issuers | [htmls/04-corporate-issuers.html](htmls/04-corporate-issuers.html) | 34 |
-| Financial Statement Analysis | [htmls/05-financial-statement-analysis.html](htmls/05-financial-statement-analysis.html) | 53 |
-| Equity Investments | [htmls/06-equity-investments.html](htmls/06-equity-investments.html) | 24 |
-| Fixed Income | [htmls/07-fixed-income.html](htmls/07-fixed-income.html) | 25 |
-| Derivatives | [htmls/08-derivatives.html](htmls/08-derivatives.html) | 28 |
-| Alternative Investments | [htmls/09-alternative-investments.html](htmls/09-alternative-investments.html) | 23 |
-| Portfolio Management | [htmls/10-portfolio-management.html](htmls/10-portfolio-management.html) | 24 |
+| Ethics | [lvl1/htmls/01-ethics.html](lvl1/htmls/01-ethics.html) | 54 |
+| Quantitative Methods | [lvl1/htmls/02-quantitative-methods.html](lvl1/htmls/02-quantitative-methods.html) | 75 |
+| Economics | [lvl1/htmls/03-economics.html](lvl1/htmls/03-economics.html) | 38 |
+| Corporate Issuers | [lvl1/htmls/04-corporate-issuers.html](lvl1/htmls/04-corporate-issuers.html) | 34 |
+| Financial Statement Analysis | [lvl1/htmls/05-financial-statement-analysis.html](lvl1/htmls/05-financial-statement-analysis.html) | 53 |
+| Equity Investments | [lvl1/htmls/06-equity-investments.html](lvl1/htmls/06-equity-investments.html) | 24 |
+| Fixed Income | [lvl1/htmls/07-fixed-income.html](lvl1/htmls/07-fixed-income.html) | 25 |
+| Derivatives | [lvl1/htmls/08-derivatives.html](lvl1/htmls/08-derivatives.html) | 28 |
+| Alternative Investments | [lvl1/htmls/09-alternative-investments.html](lvl1/htmls/09-alternative-investments.html) | 23 |
+| Portfolio Management | [lvl1/htmls/10-portfolio-management.html](lvl1/htmls/10-portfolio-management.html) | 24 |
 | **Total** | | **378** |
 
 The weekly files contain 376 questions. The Quantitative Methods quiz also keeps 2 questions from the original offline quiz that are not in the weekly files, so the HTML quizzes hold 378 questions in total.
