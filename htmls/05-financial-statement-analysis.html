@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Financial Statement Analysis: Practice Quiz (53 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Financial Statement Analysis: Practice Quiz</h1>
+          <p>53 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 53 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (53 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 53</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 53</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 53 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 53</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 53</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 53 CFA Level I Financial Statement Analysis practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 5,
+        category: "Inventories, LIFO to FIFO conversion",
+        stem: "<p>Halden Corp. uses LIFO, and input prices have risen steadily. This year it reports net income of $2,000 million. Its LIFO reserve was $1,550 million at the start of the year and $1,200 million at the end. The tax rate is 25%. If Halden had used FIFO, its net income for the year would have been closest to:<\/p>",
+        options: [
+          "$1,737.5 million",
+          "$1,650.0 million",
+          "$2,262.5 million"
+        ],
+        correct: 0,
+        explanation: "<p>The LIFO reserve is FIFO inventory minus LIFO inventory. To convert cost of goods sold (COGS): <span class=\"mi\"><span class=\"mtext\">COGS<\/span><sub>FIFO<\/sub> = <span class=\"mtext\">COGS<\/span><sub>LIFO<\/sub> - Δ <span class=\"mtext\">LIFO reserve<\/span><\/span>.<\/p>\n<p>The trick is that the reserve <em>fell<\/em>: <span class=\"mi\">Δ = 1,200 - 1,550 = -350<\/span>. So <span class=\"mi\"><span class=\"mtext\">COGS<\/span><sub>FIFO<\/sub> = <span class=\"mtext\">COGS<\/span><sub>LIFO<\/sub> + 350<\/span>, which means FIFO profit is <em>lower<\/em> this year. When prices are rising, a falling LIFO reserve usually signals a <strong>LIFO liquidation<\/strong>. The company sold more than it bought and used up old, cheap inventory layers, which pushed reported COGS down and profit up. Analysts treat that boost as unsustainable.<\/p>\n<p>After tax: <span class=\"mi\"><span class=\"mtext\">NI<\/span><sub>FIFO<\/sub> = 2,000 - 350 × (1 - 0.25) = 1,737.5<\/span>.<\/p>\n<p>Option C gets the sign wrong by assuming FIFO always earns more when prices rise, which only holds when the reserve grows. Option B subtracts the full $350 million and forgets that the extra COGS also lowers taxes.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 8,
+        category: "Converting LIFO to FIFO",
+        stem: "<p>Kraków Components reports under US GAAP and uses LIFO. The tax rate is 25%. Selected data, in USD millions:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th><\/th><th>Beginning of year<\/th><th>End of year<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Inventory (LIFO)<\/td><td>40<\/td><td>46<\/td><\/tr><tr><td class=\"row-head\">LIFO reserve<\/td><td>8<\/td><td>11<\/td><\/tr><\/tbody><\/table><\/div>\n<p>COGS under LIFO for the year is 150. An analyst restates the balance sheet to FIFO to compare the company with an IFRS peer. Assume the taxes saved by using LIFO would have been paid in cash. How much higher would year-end shareholders' equity be under FIFO?<\/p>",
+        options: [
+          "2.25",
+          "11.00",
+          "8.25"
+        ],
+        correct: 2,
+        explanation: "<p>The LIFO reserve is the gap between FIFO and LIFO inventory. It equals all the extra COGS that LIFO has charged over the company's life. Switching to FIFO raises ending inventory by the full reserve, from 46 to 57. Pre-tax profits over all past years would have been 11 higher, and taxes on that extra profit would have reduced cash by <span class=\"mi\">11 × 0.25 = 2.75<\/span>. So equity goes up by the after-tax amount:<\/p>\n<div class=\"math-block\">Δ <span class=\"mtext\">Equity<\/span> = <span class=\"mtext\">LIFO reserve<\/span><sub>end<\/sub> × (1 - t) = 11 × 0.75 = 8.25<\/div>\n<ul><li>A is only this year's effect on net income. The reserve rose by 3, so FIFO COGS would be 147 and net income would be higher by <span class=\"mi\">3 × 0.75 = 2.25<\/span>. This is the classic mix-up between a one-year change and the cumulative balance-sheet effect.<\/li><li>B is the pre-tax inventory adjustment. It leaves out the tax that would have been paid on the higher cumulative profit.<\/li><\/ul>"
+      },
+      {
+        id: 3,
+        ref: 11,
+        category: "Inventory turnover on a FIFO basis",
+        stem: "<p>Odra Industries uses LIFO. From its latest filings:<\/p>\n<ul><li>Ending inventory (LIFO): €400m<\/li><li>COGS (LIFO): €1,500m<\/li><li>LIFO reserve, beginning of year: €60m<\/li><li>LIFO reserve, end of year: €90m<\/li><li>Tax rate: 25%<\/li><\/ul>\n<p>To compare Odra with a FIFO peer, an analyst restates it to FIFO. Based on ending inventory, Odra's FIFO inventory turnover is:<\/p>",
+        options: [
+          "3.00",
+          "3.06",
+          "3.75"
+        ],
+        correct: 0,
+        explanation: "<p>You have to restate both parts of the ratio.<\/p>\n<ul><li>FIFO inventory is LIFO inventory plus the ending reserve: <span class=\"mi\">400 + 90 = 490<\/span>.<\/li><li>FIFO COGS is LIFO COGS minus the <em>change<\/em> in the reserve: <span class=\"mi\">1,500 - 30 = 1,470<\/span>.<\/li><li>So turnover is <span class=\"mi\">1,470 / 490 = 3.00<\/span>.<\/li><\/ul>\n<p>Option C is the unadjusted LIFO ratio. When prices are rising, LIFO keeps inventory at old, low costs, so turnover looks better than it really is. Option B fixes inventory but leaves COGS unchanged, which is the classic trap. Taxes don't affect the inventory or COGS adjustments. They only come in when you restate net income or equity.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 14,
+        category: "Deferred taxes and a tax rate change",
+        stem: "<p>At the start of 2025, a firm has a deferred tax liability (DTL) of €40,000, arising only from accelerated tax depreciation. The enacted tax rate is cut from 25% to 20%, effective 1 January 2025. Ignore any new or reversing temporary differences during the year. The immediate effect of the rate change on the 2025 income statement is that:<\/p>",
+        options: [
+          "income tax expense decreases by €8,000.",
+          "income tax expense increases by €8,000.",
+          "deferred tax expense doesn't change, because the temporary difference didn't change."
+        ],
+        correct: 0,
+        explanation: "<p>A DTL equals the temporary difference times the enacted future tax rate. Working backwards, the temporary difference is <span class=\"mi\">40,000 / 0.25 = 160,000<\/span>. Remeasured at the new rate, the DTL becomes <span class=\"mi\">160,000 × 0.20 = 32,000<\/span>, so it falls by €8,000. That drop is recorded as a deferred tax benefit, which lowers income tax expense. B gets the sign backwards. C is wrong because existing deferred tax balances must be remeasured whenever the enacted rate changes, even if the temporary difference stays the same.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 17,
+        category: "Cash flow from operations, indirect method",
+        stem: "<p>Morrow plc reports under IFRS and classifies interest paid and dividends paid as financing cash flows. For the year:<\/p>\n<ul><li>Net income: £4,200<\/li><li>Depreciation: £900<\/li><li>Gain on sale of equipment: £350<\/li><li>Interest expense: £400 (interest payable unchanged)<\/li><li>Dividends paid: £500<\/li><li>Accounts receivable up £600, inventory down £250, accounts payable up £300, wages payable down £120, prepaid expenses up £80<\/li><\/ul>\n<p>Cash flow from operating activities is closest to:<\/p>",
+        options: [
+          "£4,500",
+          "£4,900",
+          "£5,600"
+        ],
+        correct: 1,
+        explanation: "<p>The indirect method starts with net income and strips out everything that isn't operating cash.<\/p>\n<ol><li>Add back non-cash expenses: depreciation, +900.<\/li><li>Remove the gain on sale: −350. The full sale proceeds go in investing cash flow.<\/li><li>Adjust for working capital. A rise in an operating asset uses cash and a fall frees it up. Operating liabilities work the other way round. Here that's −600, +250, +300, −120 and −80.<\/li><li>Add back the £400 of interest, because Morrow reports interest paid under financing. Dividends paid never went through net income, so they need no adjustment.<\/li><\/ol>\n<div class=\"math-block\">CFO = 4,200 + 900 - 350 - 600 + 250 + 300 - 120 - 80 + 400 = £4,900<\/div>\n<p>A would be correct if interest paid were classified as operating, which is required under US GAAP. C adds the gain instead of subtracting it. Exam tip: under IFRS, interest and dividends paid can go in operating or financing, and interest and dividends received can go in operating or investing. Under US GAAP, dividends paid are financing and all three of the others are operating.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 27,
+        category: "Effective interest method on a discount bond",
+        stem: "<p>On 1 January, a company issues a three-year, $1,000,000 par bond with a 5% annual coupon when the market yield on similar bonds is 6%. Coupons are paid once a year. Under the effective interest method, interest expense for the first year is closest to:<\/p>",
+        options: [
+          "$50,000",
+          "$58,396",
+          "$60,000"
+        ],
+        correct: 1,
+        explanation: "<p>The bond is issued for the present value of its cash flows at the market yield:<\/p>\n<div class=\"math-block\">50,000 × 2.67301 + 1,000,000 × 1.06<sup>-3<\/sup> ≈ 133,650 + 839,619 = 973,270<\/div>\n<p>With the effective interest method, each year's interest expense is the beginning carrying value times the market yield at issuance: <span class=\"mi\">973,270 × 6% ≈ 58,396<\/span>. The cash coupon is still $50,000. The $8,396 difference amortizes the discount and raises the carrying value for next year. A is the cash coupon paid, which isn't the expense for a discount bond. C applies the market rate to par instead of to the actual carrying value.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 37,
+        category: "Impairment of long-lived assets",
+        stem: "<p>At year-end, a company tests a production line it uses in operations for impairment. In $ millions:<\/p>\n<ul><li>Carrying amount: 50<\/li><li>Sum of undiscounted expected future cash flows: 52<\/li><li>Fair value: 44<\/li><li>Costs to sell: 1<\/li><li>Value in use (present value of expected cash flows): 46<\/li><\/ul>\n<p>Which statement about the impairment loss is correct?<\/p>",
+        options: [
+          "IFRS records a $4 million loss, and US GAAP records none.",
+          "IFRS records a $4 million loss, and US GAAP records $6 million.",
+          "IFRS records a $7 million loss, and US GAAP records none."
+        ],
+        correct: 0,
+        explanation: "<p>Under <strong>IFRS<\/strong>, an asset is impaired when its carrying amount is above its recoverable amount. The recoverable amount is the <em>higher<\/em> of fair value less costs to sell (<span class=\"mi\">44 - 1 = 43<\/span>) and value in use (46), so here it's 46. The loss is <span class=\"mi\">50 - 46 = 4<\/span>. The rule takes the higher figure because an owner would either sell the asset or keep using it, whichever is worth more.<\/p>\n<p><strong>US GAAP<\/strong> works in two steps. The first is a recoverability test: is the carrying amount above the <em>undiscounted<\/em> cash flows? Here 52 is above 50, so the asset passes and no impairment is recorded. Only if it failed would you go on to write it down to fair value. Because the cash flows aren't discounted, US GAAP usually recognizes impairments later than IFRS.<\/p>\n<p>B skips the US GAAP recoverability test and goes straight to the write-down to fair value. C uses 43 as the IFRS recoverable amount instead of the higher 46. Bonus point: IFRS lets you reverse an impairment later, but US GAAP doesn't allow reversals for assets held for use.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 47,
+        category: "Capitalized interest",
+        stem: "<p>Halden Corp. is building a new plant. For the year it reports EBIT of $480 million and interest expense of $60 million. In the notes, it discloses $40 million of interest capitalized into construction cost during the year. Depreciation includes $10 million from interest capitalized in earlier years. An analyst wants to treat all interest as expense when measuring coverage. Halden's adjusted interest coverage ratio is closest to:<\/p>",
+        options: [
+          "4.8×",
+          "4.9×",
+          "8.0×"
+        ],
+        correct: 1,
+        explanation: "<p>Interest on borrowing during construction of a long-lived asset for own use is capitalized under IFRS and US GAAP. It goes into the asset's cost instead of expense, then hits the income statement later as depreciation. That makes coverage and operating cash flow look better than they are.<\/p>\n<p>To undo it:<\/p>\n<ol><li>Add capitalized interest to interest expense: <span class=\"mi\">60 + 40 = 100<\/span><\/li><li>Add back the depreciation that came from previously capitalized interest: <span class=\"mi\">480 + 10 = 490<\/span><\/li><\/ol>\n<p>Adjusted coverage is <span class=\"mi\">490 / 100 = 4.9×<\/span>, versus the reported <span class=\"mi\">480/60 = 8.0×<\/span>.<\/p>\n<p>A fixes the denominator but forgets to add the $10 million back to EBIT, so that interest gets counted twice. C is the reported ratio with no adjustment.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 57,
+        category: "Diluted EPS",
+        stem: "<p>Kestrel Corp reports these figures for the year:<\/p>\n<ul><li>Net income: $12,000,000<\/li><li>Dividends on non-convertible preferred shares: $1,000,000<\/li><li>Weighted average common shares: 5,000,000<\/li><li>6% convertible bonds: $10,000,000 face value, issued at par, convertible into 400,000 shares, outstanding all year<\/li><li>300,000 options: exercise price $20, outstanding all year, average share price $30<\/li><li>Tax rate: 25%<\/li><\/ul>\n<p>Diluted EPS is closest to:<\/p>",
+        options: [
+          "$2.01",
+          "$2.08",
+          "$2.11"
+        ],
+        correct: 1,
+        explanation: "<p>Basic EPS is <span class=\"mi\">(12.0 - 1.0)/5.0 = $2.20<\/span>.<\/p>\n<p><strong>Convertible bonds (if-converted method):<\/strong> If the bonds had converted, Kestrel wouldn't have paid the interest, so add back the after-tax interest: <span class=\"mi\">10,000,000 × 6% × 0.75 = $450,000<\/span>. The share count rises by 400,000. The added earnings per added share are $1.125, which is below $2.20, so the bonds are dilutive.<\/p>\n<p><strong>Options (treasury stock method):<\/strong> Exercising the options brings in $6,000,000. At the $30 average price, that cash buys back 200,000 shares. The net addition is <span class=\"mi\">300,000 - 200,000 = 100,000<\/span> shares.<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Diluted EPS<\/span> = <span class=\"frac\"><span class=\"frac-num\">11,450,000<\/span><span class=\"frac-den\">5,500,000<\/span><\/span> ≈ $2.08<\/div>\n<p>A counts all 300,000 option shares and skips the buyback. C adds back the interest before tax.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 67,
+        category: "Lessee accounting under US GAAP",
+        stem: "<p>On 1 January, Kestrel Corp., which reports under US GAAP, signs a 5-year equipment lease. It pays 100,000 at the end of each year, and its incremental borrowing rate is 6%. There are no initial direct costs, incentives or residual value guarantees. Which statement about Year 1 is most accurate?<\/p>",
+        options: [
+          "As an operating lease, it gives a single lease expense of 100,000, all in operating cash flow (CFO). As a finance lease, total expense is about 109,521, with about 25,274 in CFO and about 74,726 in financing cash flow (CFF).",
+          "Under either classification, Year-1 expense is about 109,521 (interest plus amortization), because ASC 842 puts every lease on the balance sheet.",
+          "As an operating lease, there's no right-of-use asset or lease liability, so total liabilities are about 421,236 lower than under a finance lease."
+        ],
+        correct: 0,
+        explanation: "<p>Under ASC 842, a lessee puts nearly every lease longer than 12 months on the balance sheet. It records a right-of-use (ROU) asset and a lease liability equal to the present value of the payments: <span class=\"mi\">100,000 × 4.2124 ≈ 421,236<\/span>. Classification only changes how the cost is reported.<\/p>\n<ul><li><strong>Finance lease:<\/strong> Interest is <span class=\"mi\">0.06 × 421,236 ≈ 25,274<\/span>, and amortization is <span class=\"mi\">421,236/5 ≈ 84,247<\/span>, so total expense is about 109,521. The expense is front-loaded. Interest goes in CFO and the principal portion (74,726) goes in CFF.<\/li><li><strong>Operating lease:<\/strong> There's one straight-line cost of 100,000, and the full payment goes in CFO.<\/li><\/ul>\n<p>B confuses putting the lease on the balance sheet with how the expense is split. C describes the old pre-2019 US GAAP treatment.<\/p>\n<p>On the exam, remember that an operating lease gives lower EBIT (the full 100,000 is an operating expense), lower CFO and higher CFF than a finance lease. Total cash flow is the same either way.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 77,
+        category: "IFRS inventory write-down and reversal",
+        stem: "<p>Lindqvist plc reports under IFRS. At the end of Year 1, it holds inventory that cost €500,000. The expected selling price is €470,000, and the costs to complete and sell are €30,000. At the end of Year 2, the same inventory is still on hand. The expected selling price is now €545,000, and the costs to sell are €15,000. What is the carrying amount at the end of Year 2, and how does the Year 2 adjustment affect cost of sales?<\/p>",
+        options: [
+          "€530,000, with cost of sales reduced by €90,000",
+          "€500,000, with cost of sales reduced by €60,000",
+          "€440,000, with no effect on cost of sales"
+        ],
+        correct: 1,
+        explanation: "<p>Under IFRS, inventory is carried at the lower of cost and net realisable value (NRV). NRV is the expected selling price minus the costs to complete and sell.<\/p>\n<ul><li><strong>Year 1:<\/strong> NRV is <span class=\"mi\">470,000 - 30,000 = 440,000<\/span>. That's below cost, so the inventory is written down by €60,000, usually through cost of sales.<\/li><li><strong>Year 2:<\/strong> NRV recovers to <span class=\"mi\">545,000 - 15,000 = 530,000<\/span>. IFRS allows the write-down to be reversed, but only up to its original amount, so the carrying amount can't go above cost. The full €60,000 reverses as a reduction in cost of sales, bringing the carrying amount back to €500,000.<\/li><\/ul>\n<p>A writes the inventory up to NRV, which is above cost, and the lower-of-cost-and-NRV rule never allows that. C is the US GAAP answer. Under US GAAP, a write-down sets a new cost basis that can't be reversed.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 87,
+        category: "Equity method carrying amount",
+        stem: "<p>On 1 January, an investor buys a 30% stake in an associate for $4.5 million, which gives it significant influence. During the year, the associate earns $800,000 and pays $200,000 in dividends. At year-end, the stake's fair value is $5.0 million, and there's no impairment. Under the equity method, the year-end carrying amount is closest to:<\/p>",
+        options: [
+          "$4,680,000",
+          "$5,000,000",
+          "$4,740,000"
+        ],
+        correct: 0,
+        explanation: "<p>Under the equity method, the investment starts at cost. It goes up by the investor's share of the associate's earnings and down by its share of dividends. Fair value doesn't come into it unless the stake is impaired or the investor elects the fair-value option.<\/p>\n<div class=\"math-block\">4,500,000 + 0.30 × 800,000 - 0.30 × 200,000 = 4,680,000<\/div>\n<p>Dividends lower the carrying amount because they return part of the investment as cash. They aren't income to the investor.<\/p>\n<p>B marks the stake to fair value. C adds the share of earnings but doesn't subtract the share of dividends.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 97,
+        category: "Converting LIFO to FIFO",
+        stem: "<p>Ostrava Inc. reports under US GAAP and uses LIFO. Prices have been rising. This year it reported inventory of $12,000 and cost of goods sold of $50,000. Its LIFO reserve was $2,000 at the start of the year and $3,500 at the end. If Ostrava had used FIFO, its year-end inventory and its COGS for the year would have been closest to:<\/p>",
+        options: [
+          "Inventory of $15,500 and COGS of $48,500",
+          "Inventory of $15,500 and COGS of $46,500",
+          "Inventory of $14,000 and COGS of $51,500"
+        ],
+        correct: 0,
+        explanation: "<p>The LIFO reserve is the gap between inventory valued at FIFO and at LIFO. When prices rise, LIFO puts the newest, most expensive costs into COGS and leaves older, cheaper costs in inventory. As a result, LIFO inventory is lower and LIFO COGS is higher than under FIFO.<\/p>\n<ul><li><strong>Inventory:<\/strong> FIFO inventory equals LIFO inventory plus the ending reserve: <span class=\"mi\">12,000 + 3,500 = 15,500<\/span>.<\/li><li><strong>COGS:<\/strong> FIFO COGS equals LIFO COGS minus the <em>change<\/em> in the reserve: <span class=\"mi\">50,000 - (3,500 - 2,000) = 48,500<\/span>.<\/li><\/ul>\n<p>B subtracts the whole ending reserve from COGS. Most of that reserve built up in earlier years, so only this year's increase belongs in this year's COGS. C uses the beginning reserve for inventory and adds the change to COGS, so it runs the adjustment backwards.<\/p>\n<p>In an analyst's full conversion, equity would also rise by the reserve after tax, <span class=\"mi\">3,500 × (1-t)<\/span>, because higher past FIFO profits would have carried higher taxes.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 107,
+        category: "The IFRS revaluation model",
+        stem: "<p>Ortolan SA reports under IFRS and uses the revaluation model for a parcel of land, which isn't depreciated. The land was carried at €5.0M at the start of Year 1 and revalued to €4.4M at the end of Year 1. There was no revaluation surplus on this land before then. At the end of Year 2, it was revalued to €5.3M. Ignoring taxes, how does the Year-2 revaluation affect Ortolan's Year-2 net income?<\/p>",
+        options: [
+          "No effect, because the entire €0.9M increase goes to other comprehensive income.",
+          "An increase of €0.6M, with €0.3M recognized in other comprehensive income.",
+          "An increase of €0.9M."
+        ],
+        correct: 1,
+        explanation: "<p>Under IFRS, a company can carry property, plant and equipment at fair value (the revaluation model) instead of at cost. US GAAP doesn't allow upward revaluations. The IFRS rule is asymmetric, so firms can't boost profit with paper gains:<\/p>\n<ul><li>A <strong>decrease<\/strong> first reduces any existing revaluation surplus for that asset, through other comprehensive income (OCI). Anything beyond the surplus is a loss in profit or loss.<\/li><li>An <strong>increase<\/strong> counts as a gain in profit or loss only to the extent it reverses a decrease previously recognized there. Anything beyond that goes to OCI and builds the revaluation surplus.<\/li><\/ul>\n<p>In Year 1 there was no surplus, so the full €0.6M write-down (€5.0M to €4.4M) was a loss in profit or loss. In Year 2 the increase is €0.9M. The first €0.6M reverses the Year-1 loss and counts as a gain in net income. The remaining €0.3M, the amount above the original €5.0M, goes to OCI as revaluation surplus.<\/p>\n<p>A forgets the rule that reverses earlier losses booked in profit or loss. C puts the whole increase through profit, which would mean booking an unrealized gain above the original carrying amount in earnings, and IFRS doesn't allow that.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 117,
+        category: "Development costs under IFRS vs. US GAAP",
+        stem: "<p>In Year 1, MedTek spends €12 million developing a new medical device: €4 million in the research phase and €8 million after the IAS 38 criteria for capitalizing development costs are met. The device becomes available for use at the start of Year 2 and will be amortized straight-line over 5 years. MedTek has no other spending on the project. Ignore taxes. Compared with reporting under US GAAP, what are MedTek's <strong>cumulative<\/strong> operating profit and cash flow from operations (CFO) over Years 1 and 2 under IFRS?<\/p>",
+        options: [
+          "Operating profit is €6.4 million higher, and CFO is €8.0 million higher.",
+          "Operating profit is €6.4 million higher, and CFO is the same.",
+          "Operating profit is €9.6 million higher, and CFO is €12.0 million higher."
+        ],
+        correct: 0,
+        explanation: "<p>Under IFRS (IAS 38), research costs are always expensed. Development costs are capitalized as an intangible asset once the company can show technical feasibility, the intention and ability to complete and use or sell the asset, probable future economic benefits, and reliable measurement. Under US GAAP, R&amp;D is generally expensed as it's incurred. The main exception is some software development costs, which doesn't apply to this device.<\/p>\n<p><strong>Operating profit<\/strong><\/p>\n<ul><li>Year 1: IFRS expenses €4M and US GAAP expenses €12M, so IFRS is <strong>€8.0M higher<\/strong>.<\/li><li>Year 2: IFRS records amortization of <span class=\"mi\">8/5 = €1.6<\/span>M and US GAAP records nothing, so IFRS is <strong>€1.6M lower<\/strong>.<\/li><li>Over the two years: <span class=\"mi\">8.0 - 1.6 = €6.4<\/span>M higher under IFRS.<\/li><\/ul>\n<p><strong>Cash flow from operations<\/strong> The company spends the same cash either way, but the cash is classified differently. Under IFRS, the capitalized €8M is an <strong>investing<\/strong> outflow. Under US GAAP, the whole €12M is an operating outflow. So IFRS CFO is <strong>€8.0M higher<\/strong> in Year 1. Amortization is a non-cash expense and is added back, so Year 2 CFO is the same under both. Total cash flow is identical, but cash flow from investing is €8M lower under IFRS.<\/p>\n<p>For analysis, capitalizing costs makes profit and CFO higher at first, and also raises assets and equity. When you compare an IFRS company with a US GAAP peer, consider expensing the capitalized development costs so the two are comparable.<\/p>\n<p>B wrongly assumes that because cash spending is the same, CFO must be the same, and it ignores the change in classification. C also capitalizes the €4M of research (<span class=\"mi\">12 - 2.4 = 9.6<\/span>), which IAS 38 never allows.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 127,
+        category: "Five-way DuPont decomposition and leverage",
+        stem: "<p>Odra Logistics reports the following for the year just ended (€ thousands): revenue 50,000; EBIT 6,000; interest expense 1,000; income tax at 25%; average total assets 40,000; average shareholders' equity 15,000. For next year, management plans to borrow an extra €5,000 thousand at 8% and use all of it to repurchase shares at the start of the year. Average total assets would stay at 40,000 and average equity would fall to 10,000. Revenue, the EBIT margin and the tax rate are expected to stay the same. Using the five-way DuPont decomposition, Odra's ROE next year is closest to:<\/p>",
+        options: [
+          "33.5%",
+          "34.5%",
+          "37.5%"
+        ],
+        correct: 1,
+        explanation: "<p>The <strong>five-way (extended) DuPont decomposition<\/strong> splits ROE into five ratios, each describing a different driver: tax burden × interest burden × EBIT margin × asset turnover × financial leverage (equity multiplier).<\/p>\n<div class=\"math-block\">ROE = <span class=\"frac\"><span class=\"frac-num\">NI<\/span><span class=\"frac-den\">EBT<\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">EBT<\/span><span class=\"frac-den\">EBIT<\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">EBIT<\/span><span class=\"frac-den\"><span class=\"mtext\">Revenue<\/span><\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Revenue<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Avg. assets<\/span><\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Avg. assets<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Avg. equity<\/span><\/span><\/span><\/div>\n<p>The tax burden and interest burden are \"retention\" ratios (higher is better: less of EBIT is lost to taxes and interest). The EBIT margin measures operating profitability, asset turnover measures efficiency, and the equity multiplier measures leverage. The key insight is that <strong>more debt raises the leverage multiplier but lowers the interest burden ratio<\/strong>, so the two effects partly offset.<\/p>\n<p><strong>This year:<\/strong> EBT = 6,000 − 1,000 = 5,000; NI = 5,000 × 0.75 = 3,750.<\/p>\n<div class=\"math-block\">ROE = 0.75 × <span class=\"frac\"><span class=\"frac-num\">5,000<\/span><span class=\"frac-den\">6,000<\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">6,000<\/span><span class=\"frac-den\">50,000<\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">50,000<\/span><span class=\"frac-den\">40,000<\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">40,000<\/span><span class=\"frac-den\">15,000<\/span><\/span> = 0.75 × 0.8333 × 0.12 × 1.25 × 2.6667 = 25.0%<\/div>\n<p>Check: <span class=\"mi\">3,750 / 15,000 = 25%<\/span>.<\/p>\n<p><strong>Next year:<\/strong> extra interest is <span class=\"mi\">5,000 × 8% = 400<\/span>, so interest = 1,400, EBT = 4,600 and NI = 4,600 × 0.75 = 3,450.<\/p>\n<div class=\"math-block\">ROE = 0.75 × <span class=\"frac\"><span class=\"frac-num\">4,600<\/span><span class=\"frac-den\">6,000<\/span><\/span> × 0.12 × 1.25 × <span class=\"frac\"><span class=\"frac-num\">40,000<\/span><span class=\"frac-den\">10,000<\/span><\/span> = 0.75 × 0.7667 × 0.12 × 1.25 × 4.0 = 34.5%<\/div>\n<p>Check: <span class=\"mi\">3,450 / 10,000 = 34.5%<\/span>. ROE rises because the after-tax cost of the new debt (<span class=\"mi\">8% × 0.75 = 6%<\/span>) is below the company's after-tax return on assets (<span class=\"mi\">EBIT × (1-t) / <span class=\"mtext\">assets<\/span> = 4,500 / 40,000 = 11.25%<\/span>): positive financial leverage.<\/p>\n<p>C (37.5%) updates only the leverage multiplier (2.67 → 4.0) and keeps the old interest burden of 0.8333. That's the classic three-way DuPont trap: forgetting that the new debt brings new interest expense. A (33.5%) deducts the extra €400 of interest from net income without the tax shield (<span class=\"mi\">3,750 - 400 = 3,350<\/span>). Interest is tax-deductible, so NI falls by only <span class=\"mi\">400 × 0.75 = 300<\/span>.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 137,
+        category: "IFRS 15",
+        stem: "<p>On 1 January 2026, Nordsoft sells a bundle to a customer for a fixed price of €900,000, paid upfront. The bundle has two parts: a perpetual software licence, delivered and available for use on 1 January 2026, and technical support for the two years from 1 January 2026 to 31 December 2027. Nordsoft sells each part separately: the licence for €800,000 and two years of support for €200,000. The licence and the support are distinct, and support is provided evenly over time. Under IFRS 15, Nordsoft's revenue from this contract for the year ended 31 December 2026 is closest to:<\/p>",
+        options: [
+          "€810,000.",
+          "€800,000.",
+          "€900,000."
+        ],
+        correct: 0,
+        explanation: "<p>IFRS 15 and the converged US GAAP standard (ASC 606) recognise revenue in <strong>five steps<\/strong>: (1) identify the contract; (2) identify the separate <strong>performance obligations<\/strong> (distinct goods or services); (3) determine the <strong>transaction price<\/strong>; (4) <strong>allocate<\/strong> the transaction price to the obligations in proportion to their <strong>standalone selling prices<\/strong>; (5) recognise revenue when (or as) each obligation is satisfied, at a point in time or over time.<\/p>\n<p><strong>Steps 1 to 3.<\/strong> One contract, two distinct obligations (licence and support), transaction price €900,000. The customer gets a €100,000 bundle discount against the €1,000,000 total of standalone prices.<\/p>\n<p><strong>Step 4: relative standalone selling price.<\/strong> The discount is spread across both obligations in proportion to their standalone prices, not dumped on one of them:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Licence<\/span> = 900,000 × <span class=\"frac\"><span class=\"frac-num\">800,000<\/span><span class=\"frac-den\">1,000,000<\/span><\/span> = €720,000    <span class=\"mtext\">Support<\/span> = 900,000 × <span class=\"frac\"><span class=\"frac-num\">200,000<\/span><span class=\"frac-den\">1,000,000<\/span><\/span> = €180,000<\/div>\n<p><strong>Step 5: timing.<\/strong> The licence gives the customer the right to use software as it exists on delivery, so it is satisfied at a <strong>point in time<\/strong> (1 January 2026): €720,000. Support is satisfied <strong>over time<\/strong>, evenly over two years: <span class=\"mi\">180,000 / 2 = €90,000<\/span> in 2026. Total 2026 revenue <span class=\"mi\">= 720,000 + 90,000 = €810,000<\/span>. The remaining €90,000 sits as a contract liability (deferred revenue) at year-end and is recognised in 2027. Because the cash was received upfront, the timing of cash does not drive revenue.<\/p>\n<p>B uses a residual approach: support at its full standalone price (€200,000, so €100,000 in 2026) and the licence as the leftover €700,000, giving €800,000. IFRS 15 allows the residual approach only when a standalone price is highly variable or uncertain, which is not the case here since both parts are sold separately at observable prices. C recognises the whole €900,000 when cash is received, ignoring that half of the support obligation is still unperformed at year-end.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 147,
+        category: "Income tax expense with temporary and permanent differences",
+        stem: "<p>For its first year of operations, Ferrante S.p.A. reports pretax accounting income of €500,000. The following items explain the differences between accounting and taxable income:<\/p>\n<ul><li>Depreciation deducted on the tax return exceeds depreciation in the financial statements by €80,000.<\/li><li>Warranty expense accrued in the financial statements is €30,000; warranty costs are tax-deductible only when paid, and €10,000 was paid during the year.<\/li><li>The company paid €12,000 of regulatory fines, which are expensed in the financial statements but are never tax-deductible.<\/li><\/ul>\n<p>The tax rate is 25%, and no change in the rate has been enacted. Ferrante's income tax expense for the year and its effective tax rate are <em>closest<\/em> to:<\/p>",
+        options: [
+          "€113,000 and 22.6%.",
+          "€125,000 and 25.0%.",
+          "€128,000 and 25.6%."
+        ],
+        correct: 2,
+        explanation: "<p>Income tax <strong>expense<\/strong> on the income statement is not the same as income taxes <strong>payable<\/strong> to the tax authority. They differ by the change in deferred tax liabilities (DTL) and deferred tax assets (DTA):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Income tax expense<\/span> = <span class=\"mtext\">Taxes payable<\/span> + Δ<span class=\"mtext\">DTL<\/span> - Δ<span class=\"mtext\">DTA<\/span><\/div>\n<p><strong>Step 1: Taxable income and taxes payable.<\/strong> Start from accounting income and adjust for each difference:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Taxable income<\/span> = 500,000 - 80,000 + 20,000 + 12,000 = 452,000<\/div>\n<p>Extra tax depreciation lowers taxable income. Only €10,000 of the €30,000 warranty expense is deductible this year, so €20,000 is added back. The fines are not deductible, so they are added back too. Taxes payable <span class=\"mi\">= 25% × 452,000 = 113,000<\/span>.<\/p>\n<p><strong>Step 2: Deferred taxes (temporary differences only).<\/strong><\/p>\n<ul><li>Depreciation: the asset's carrying amount exceeds its tax base by €80,000, so a DTL of <span class=\"mi\">25% × 80,000 = 20,000<\/span> is created (the company will pay more tax later, when tax depreciation is lower).<\/li><li>Warranty: the €20,000 liability has a carrying amount but a tax base of zero, so a DTA of <span class=\"mi\">25% × 20,000 = 5,000<\/span> is created (a future deduction).<\/li><li>Fines: a <strong>permanent difference<\/strong>. It will never reverse, so it creates no deferred tax at all; it simply raises the effective tax rate.<\/li><\/ul>\n<p><strong>Step 3: Income tax expense.<\/strong><\/p>\n<div class=\"math-block\">113,000 + 20,000 - 5,000 = 128,000,    <span class=\"mtext\">Effective rate<\/span> = <span class=\"frac\"><span class=\"frac-num\">128,000<\/span><span class=\"frac-den\">500,000<\/span><\/span> = 25.6%<\/div>\n<p>Check: with no permanent differences, expense would equal <span class=\"mi\">25% × 500,000 = 125,000<\/span>; the non-deductible fines add <span class=\"mi\">25% × 12,000 = 3,000<\/span>. The effective rate exceeds the 25% statutory rate only because of the permanent difference.<\/p>\n<p>A reports taxes payable as the expense, ignoring deferred taxes (and its 22.6% is payable divided by pretax income). B treats the fines as a temporary difference that creates a €3,000 DTA, which wrongly brings the effective rate back to the statutory 25%.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 157,
+        category: "Direct-method cash paid to suppliers with an inventory write-down",
+        stem: "<p>Odra Retail reports the following for 2026 (€ millions). Cost of goods sold was €620, which <strong>includes<\/strong> a €10 write-down of inventory to net realisable value. Inventory rose from €140 at the start of the year to €165 at the end (both balances after any write-downs). Accounts payable to suppliers fell from €90 to €78. All purchases of inventory are made on credit from trade suppliers. Under the direct method, Odra's cash paid to suppliers in 2026 is closest to:<\/p>",
+        options: [
+          "€633 million",
+          "€647 million",
+          "€657 million"
+        ],
+        correct: 2,
+        explanation: "<p>Under the direct method, operating cash flow is built line by line from the income statement, adjusting each expense for the related working capital accounts. Cash paid to suppliers is found in two steps.<\/p>\n<p><strong>Step 1: purchases.<\/strong> Use the inventory roll-forward: what comes in (purchases) equals what goes out (cost of goods sold, including write-downs) plus the change in the balance:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Beginning inventory<\/span> + <span class=\"mtext\">Purchases<\/span> - <span class=\"mtext\">COGS<\/span> = <span class=\"mtext\">Ending inventory<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">Purchases<\/span> = <span class=\"mtext\">COGS<\/span> + Δ<span class=\"mtext\">Inventory<\/span> = 620 + (165 - 140) = €645 <span class=\"mtext\"> million<\/span><\/div>\n<p><strong>Step 2: cash paid.<\/strong> Purchases are on credit, so a fall in accounts payable means Odra paid off more than it bought on credit this year, and the extra cash went out:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cash paid to suppliers<\/span> = <span class=\"mtext\">Purchases<\/span> - Δ<span class=\"mtext\">AP<\/span> = 645 - (78 - 90) = 645 + 12 = €657 <span class=\"mtext\"> million<\/span><\/div>\n<p><strong>Why the write-down needs no separate adjustment here.<\/strong> The €10 write-down is a non-cash charge, but it hits <em>both<\/em> sides of the calculation: it is inside COGS (+10) and it has already reduced the ending inventory balance (−10 to <span class=\"mi\">Δ<\/span>Inventory). The two effects cancel inside <span class=\"mi\"><span class=\"mtext\">COGS<\/span> + Δ<span class=\"mtext\">Inventory<\/span><\/span>, so purchases are correct as computed. You would add the write-down back only if it were reported <em>outside<\/em> COGS (for example as a separate expense) while still reducing the inventory balance. The general rule: increases in inventory and decreases in payables use cash; decreases in inventory and increases in payables provide cash.<\/p>\n<p>A gets the sign of the payables change wrong (<span class=\"mi\">645 - 12<\/span>), treating a fall in payables as if Odra had used more supplier credit. B removes the non-cash write-down from COGS a second time (<span class=\"mi\">610 + 25 + 12 = 647<\/span>), which double-counts it because the inventory change already reflects the write-down.<\/p>"
+      },
+      {
+        id: 20,
+        ref: 167,
+        category: "Change in depreciation method, useful life and salvage value",
+        stem: "<p>At the start of Year 1, a company bought a machine for €500,000 with an estimated useful life of 5 years and a salvage value of €50,000, and depreciated it using the double-declining balance (DDB) method. At the start of Year 3, management switches to the straight-line method because it better reflects how the machine is used, and revises its estimates: the machine will now last 4 more years (6 years in total) and have a salvage value of €20,000. Year 3 depreciation expense and the accounting treatment of the change are:<\/p>",
+        options: [
+          "€40,000; applied prospectively, with no restatement of Years 1 and 2.",
+          "€40,000; applied retrospectively, with Years 1 and 2 restated to the straight-line method.",
+          "€53,333; applied prospectively, with no restatement of Years 1 and 2."
+        ],
+        correct: 0,
+        explanation: "<p>First compute the carrying amount at the start of Year 3 under DDB. The DDB rate is <span class=\"mi\">2/5 = 40%<\/span>, applied to the opening carrying amount (salvage value is ignored in the rate, but the asset is never depreciated below salvage):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Year 1: <\/span> 40% × 500,000 = 200,000   ⇒   <span class=\"mtext\">carrying amount <\/span> 300,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Year 2: <\/span> 40% × 300,000 = 120,000   ⇒   <span class=\"mtext\">carrying amount <\/span> 180,000<\/div>\n<p>A change in depreciation method, useful life or salvage value is a <strong>change in accounting estimate<\/strong>, under both IFRS (IAS 8 and IAS 16) and US GAAP (where a change in depreciation method is called a change in estimate effected by a change in accounting principle). Changes in estimate are applied <strong>prospectively<\/strong>: prior years are not restated, and the remaining depreciable amount is spread over the revised remaining life using the new method and the new salvage value.<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Year 3 depreciation<\/span> = <span class=\"frac\"><span class=\"frac-num\">180,000 - 20,000<\/span><span class=\"frac-den\">4<\/span><\/span> = 40,000<\/div>\n<p>The same €40,000 will be charged in Years 3 to 6, which brings the carrying amount down to the revised salvage value of €20,000 at the end of Year 6.<\/p>\n<p>B is wrong: the number is right but the treatment is not. Retrospective application with restatement is the treatment for a change in accounting <strong>policy<\/strong> (and for the correction of a prior-period error), not for a change in estimate. Depreciation choices are estimates of how an asset's economic benefits are consumed.<\/p>\n<p>C is wrong: <span class=\"mi\">(180,000 - 20,000)/3 = 53,333<\/span> uses the <strong>original<\/strong> remaining life of 3 years instead of the revised 4 years. A revised useful life must be used together with the revised salvage value. (Continuing DDB would give <span class=\"mi\">40% × 180,000 = 72,000<\/span>, which ignores the switch to straight-line altogether.)<\/p>\n<p>Analyst point: lengthening useful lives, raising salvage values or switching from an accelerated method to straight-line all lower depreciation expense and raise reported earnings, so such changes deserve a close look when assessing earnings quality.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 170,
+        category: "Inventory methods",
+        stem: "<p>A company uses the FIFO method during a period of rising inventory purchase prices.<\/p>\n<p>Compared with using LIFO, which of the following is most likely?<\/p>",
+        options: [
+          "Lower ending inventory and lower gross profit.",
+          "Higher ending inventory and higher gross profit.",
+          "Higher ending inventory and lower gross profit."
+        ],
+        correct: 1,
+        explanation: "<p>When prices are rising:<\/p>\n<ul><li>FIFO assumes the oldest, cheaper inventory is sold first.<\/li><li>LIFO assumes the newest, more expensive inventory is sold first.<\/li><\/ul>\n<p>Under FIFO:<\/p>\n<ul><li>Cost of goods sold (COGS) is lower.<\/li><li>Ending inventory is higher.<\/li><li>Gross profit is higher.<\/li><\/ul>\n<p>Under LIFO:<\/p>\n<ul><li>COGS is higher.<\/li><li>Ending inventory is lower.<\/li><li>Gross profit is lower.<\/li><\/ul>\n<p>Therefore, compared with LIFO, FIFO gives higher ending inventory and higher gross profit.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 179,
+        category: "Gain or loss on early extinguishment of debt issued at a discount",
+        stem: "<p>On 1 January 2024, Brava SE issued bonds with a face value of €20,000,000, a 4% annual coupon paid each 31 December and a maturity of five years. The market yield at issuance was 5%, and Brava uses the effective interest method. On 31 December 2025, right after paying the second coupon, Brava repurchased the entire issue in the open market at a price of 98 (98% of face value), because market yields had fallen.<\/p>\n<p>The gain or loss Brava reports on the extinguishment is closest to a:<\/p>",
+        options: [
+          "gain of €400,000.",
+          "loss of €145,000.",
+          "loss of €466,000."
+        ],
+        correct: 1,
+        explanation: "<p>When a company retires debt before maturity, it removes the bond's <strong>carrying amount<\/strong> (amortized cost) from the balance sheet and pays the repurchase price. The difference is a gain or loss in profit or loss:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Gain (loss)<\/span> = <span class=\"mtext\">Carrying amount<\/span> - <span class=\"mtext\">Repurchase price<\/span><\/div>\n<p><strong>Carrying amount on 31 December 2025.<\/strong> Because the coupon (4%) is below the market yield at issuance (5%), the bonds were issued at a discount. Under the effective interest method, the carrying amount at any date equals the present value of the remaining cash flows discounted at the <em>original<\/em> market yield of 5%. Three coupons of €800,000 and the face value remain:<\/p>\n<div class=\"math-block\">CA<sub>2025<\/sub> = <span class=\"frac\"><span class=\"frac-num\">800,000<\/span><span class=\"frac-den\">1.05<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">800,000<\/span><span class=\"frac-den\">1.05<sup>2<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">20,800,000<\/span><span class=\"frac-den\">1.05<sup>3<\/sup><\/span><\/span> = 2,178,598 + 17,276,752 = €19,455,350<\/div>\n<p>You can confirm it by amortizing from the issue price of €19,134,105 (the PV of all five years' cash flows at 5%):<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Year<\/th><th>Opening carrying amount<\/th><th>Interest expense at 5%<\/th><th>Coupon paid<\/th><th>Discount amortized<\/th><th>Closing carrying amount<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">2024<\/td><td>19,134,105<\/td><td>956,705<\/td><td>800,000<\/td><td>156,705<\/td><td>19,290,810<\/td><\/tr><tr><td class=\"row-head\">2025<\/td><td>19,290,810<\/td><td>964,540<\/td><td>800,000<\/td><td>164,540<\/td><td>19,455,350<\/td><\/tr><\/tbody><\/table><\/div>\n<p><strong>Repurchase price:<\/strong> <span class=\"mi\">0.98 × 20,000,000 = €19,600,000<\/span>.<\/p>\n<div class=\"math-block\">19,455,350 - 19,600,000 = -€144,650 ≈ <span class=\"mtext\">loss of <\/span> €145,000<\/div>\n<p>The loss makes sense: yields fell after issuance, so the bonds' market value rose above their carrying amount, and buying them back costs more than the liability on the books. In the cash flow statement, the €19,600,000 paid is a financing outflow, and under the indirect method the loss is added back to net income in operating cash flow because it is a non-cash item.<\/p>\n<p>A compares the repurchase price with the <strong>face value<\/strong> (<span class=\"mi\">20,000,000 - 19,600,000 = €400,000<\/span>). The bonds are not carried at face value before maturity; the unamortized discount (€544,650 here) must be taken into account.<\/p>\n<p>C compares the repurchase price with the <strong>original issue price<\/strong> (<span class=\"mi\">19,134,105 - 19,600,000 = -€465,895<\/span>). It forgets that two years of discount amortization (€321,246) have already increased the carrying amount through interest expense.<\/p>"
+      },
+      {
+        id: 23,
+        ref: 193,
+        category: "Foreign currency translation",
+        stem: "<p>Nordica AG, which reports in euros, owns 100% of BritCo, a UK subsidiary that operates independently and keeps its books in pounds. BritCo's functional currency is the pound, and the pound is weakening against the euro. The following rates are in euros per pound:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th><\/th><th>EUR/GBP<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">1 January 2026<\/td><td>1.20<\/td><\/tr><tr><td class=\"row-head\">Average for 2026<\/td><td>1.16<\/td><\/tr><tr><td class=\"row-head\">31 December 2026, dividend payment date<\/td><td>1.10<\/td><\/tr><\/tbody><\/table><\/div>\n<p>BritCo's net assets (assets minus liabilities) were £50 million on 1 January 2026. During 2026 BritCo earned net income of £8 million and paid a dividend of £3 million on 31 December. Both the beginning and ending balance sheets show net assets, so BritCo has a net asset balance sheet exposure.<\/p>\n<p>The 2026 translation adjustment (CTA) that Nordica reports for BritCo, and where it is reported, are closest to:<\/p>",
+        options: [
+          "a loss of €5.48 million, reported in other comprehensive income.",
+          "a loss of €5.48 million, reported in net income.",
+          "a loss of €5.00 million, reported in other comprehensive income."
+        ],
+        correct: 0,
+        explanation: "<p>When a subsidiary keeps its books in a currency other than the parent's presentation currency, the parent must convert the subsidiary's statements into the presentation currency. Which method is used depends on the subsidiary's <strong>functional currency<\/strong>, the currency of the main economic environment in which it operates.<\/p>\n<ul><li>If the subsidiary is well integrated with the parent (for example, it mostly sells the parent's goods and sends cash back to the parent), its functional currency is the parent's currency. The subsidiary's books are then <strong>remeasured<\/strong> with the <strong>temporal method<\/strong>, and the gain or loss goes through <strong>net income<\/strong>.<\/li><li>If the subsidiary operates independently, as BritCo does, its functional currency is its local currency. Its statements are then <strong>translated<\/strong> with the <strong>current rate method<\/strong>, and the gain or loss, the <strong>cumulative translation adjustment (CTA)<\/strong>, goes to <strong>other comprehensive income (OCI)<\/strong>, a part of equity, bypassing net income.<\/li><\/ul>\n<p>Under the current rate method:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Item<\/th><th>Rate used<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Assets and liabilities<\/td><td>Current (closing) rate<\/td><\/tr><tr><td class=\"row-head\">Common stock<\/td><td>Historical rate at issuance<\/td><\/tr><tr><td class=\"row-head\">Revenues and expenses<\/td><td>Average rate for the period (or the rate on the transaction date)<\/td><\/tr><tr><td class=\"row-head\">Dividends<\/td><td>Rate on the declaration/payment date<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Because all assets and all liabilities are translated at the closing rate, the exposure is <strong>net assets<\/strong>. If the subsidiary's currency weakens, the parent's investment is worth fewer units of the presentation currency, so the CTA is a <strong>loss<\/strong>.<\/p>\n<p>The CTA for the year is the change in the euro value of the exposure caused by exchange-rate movements. Each part of net assets is measured against the rate at which it entered:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">CTA<\/span> = <span class=\"mtext\">Beginning net assets<\/span> × (E - B) + <span class=\"mtext\">Net income<\/span> × (E - A) - <span class=\"mtext\">Dividends<\/span> × (E - D)<\/div>\n<p>where <span class=\"mi\">B<\/span>, <span class=\"mi\">A<\/span>, <span class=\"mi\">E<\/span> and <span class=\"mi\">D<\/span> are the beginning, average, ending and dividend-date rates.<\/p>\n<ul><li>Beginning net assets: <span class=\"mi\">50 × (1.10 - 1.20) = 50 × (-0.10) = -€5.00<\/span> million<\/li><li>Net income: <span class=\"mi\">8 × (1.10 - 1.16) = 8 × (-0.06) = -€0.48<\/span> million<\/li><li>Dividends: <span class=\"mi\">3 × (1.10 - 1.10) = €0<\/span>, because they were paid at year-end at the closing rate<\/li><\/ul>\n<div class=\"math-block\"><span class=\"mtext\">CTA<\/span> = -5.00 - 0.48 - 0 = -€5.48 <span class=\"mtext\"> million (a loss, in OCI)<\/span><\/div>\n<p><strong>Check with a roll-forward of net assets<\/strong> (ending net assets = <span class=\"mi\">50 + 8 - 3 = £55<\/span> million):<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th><\/th><th>GBP million<\/th><th>Rate<\/th><th>EUR million<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Beginning net assets<\/td><td>50<\/td><td>1.20<\/td><td>60.00<\/td><\/tr><tr><td class=\"row-head\">Net income<\/td><td>8<\/td><td>1.16<\/td><td>9.28<\/td><\/tr><tr><td class=\"row-head\">Dividends<\/td><td>(3)<\/td><td>1.10<\/td><td>(3.30)<\/td><\/tr><tr><td class=\"row-head\">Ending net assets before CTA<\/td><td><\/td><td><\/td><td>65.98<\/td><\/tr><tr><td class=\"row-head\">Ending net assets translated<\/td><td>55<\/td><td>1.10<\/td><td>60.50<\/td><\/tr><tr><td class=\"row-head\">CTA (plug)<\/td><td><\/td><td><\/td><td>−5.48<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The plug of −€5.48 million is the amount needed to make the translated balance sheet balance, which confirms the result.<\/p>\n<p>B gets the amount right but reports it in the wrong place. Under the current rate method the CTA is reported in OCI. A remeasurement gain or loss under the temporal method would go to net income.<\/p>\n<p>C, €5.00 million, applies the rate change only to beginning net assets. It ignores that the year's net income was translated at the average rate of 1.16 but is part of ending net assets, which are translated at 1.10. That difference, €0.48 million, is also a translation loss.<\/p>"
+      },
+      {
+        id: 24,
+        ref: 205,
+        category: "Revenue recognized over time with a revised cost estimate",
+        stem: "<p>Lublin Construction SA reports under IFRS. In Year 1 it signed a fixed-price contract to build a warehouse for €12.0 million. The contract is a single performance obligation satisfied over time, and Lublin measures progress with the input (cost-to-cost) method. Data for the first two years:<\/p>\n<ul><li>Year 1: costs incurred €3.6 million; estimated total contract cost at year-end €9.0 million<\/li><li>Year 2: costs incurred €3.9 million (cumulative €7.5 million); estimated total contract cost revised at year-end to €10.0 million<\/li><\/ul>\n<p>The outcome of the contract can be measured reliably and the contract remains profitable. Lublin's gross profit on the contract for Year 2 is <em>closest to<\/em>:<\/p>",
+        options: [
+          "€0.30 million",
+          "€1.30 million",
+          "€0.78 million"
+        ],
+        correct: 0,
+        explanation: "<p>Under IFRS 15 (and ASC 606), when control of the asset passes to the customer as the work progresses, revenue is recognized over time in proportion to progress toward complete satisfaction of the performance obligation. With the cost-to-cost input method:<\/p>\n<div class=\"math-block\">%  complete = <span class=\"frac\"><span class=\"frac-num\">cumulative  costs  incurred<\/span><span class=\"frac-den\">estimated  total  costs<\/span><\/span><\/div>\n<p>Each year's revenue is the cumulative revenue earned to date minus the revenue already recognized in earlier years. A change in the estimated total cost is a change in accounting <em>estimate<\/em>, so it is applied prospectively: earlier years are not restated, and the whole catch-up falls into the current year.<\/p>\n<p>Year 1: progress is <span class=\"mi\">3.6 / 9.0 = 40%<\/span>, so revenue is <span class=\"mi\">0.40 × 12.0 = 4.8<\/span> and gross profit is <span class=\"mi\">4.8 - 3.6 = 1.2<\/span> (€ millions).<\/p>\n<p>Year 2: progress uses the <em>revised<\/em> estimate, <span class=\"mi\">7.5 / 10.0 = 75%<\/span>, so cumulative revenue is <span class=\"mi\">0.75 × 12.0 = 9.0<\/span>:<\/p>\n<div class=\"math-block\">Revenue<sub>2<\/sub> = 9.0 - 4.8 = 4.2    GP<sub>2<\/sub> = 4.2 - 3.9 = 0.3<\/div>\n<p>Check: the expected total profit fell from <span class=\"mi\">12 - 9 = 3.0<\/span> to <span class=\"mi\">12 - 10 = 2.0<\/span>. Cumulative profit to date should be <span class=\"mi\">0.75 × 2.0 = 1.5<\/span>, and <span class=\"mi\">1.5 - 1.2 = 0.3<\/span> is left for Year 2. The cost overrun squeezes Year 2 profit hard because Year 1 recognized profit at the old, more optimistic margin.<\/p>\n<p>B keeps the outdated €9.0 million total cost: progress <span class=\"mi\">7.5 / 9.0 = 83.3%<\/span>, cumulative revenue €10.0 million, Year 2 revenue €5.2 million and gross profit <span class=\"mi\">5.2 - 3.9 = 1.3<\/span>. IFRS requires the latest estimate.<\/p>\n<p>C measures progress with Year 2 costs alone, <span class=\"mi\">3.9 / 10.0 = 39%<\/span>, giving revenue <span class=\"mi\">0.39 × 12.0 = 4.68<\/span> and gross profit 0.78. The percentage of completion is cumulative, so Year 2 revenue must be derived from cumulative revenue minus what was already recognized.<\/p>\n<p>(Had the revised estimate exceeded €12.0 million, the contract would be onerous and the entire expected loss would be recognized immediately.)<\/p>"
+      },
+      {
+        id: 25,
+        ref: 215,
+        category: "Goodwill impairment",
+        stem: "<p>Wexford Group, which reports under IFRS, acquired a robotics business several years ago. The business is a single cash-generating unit (CGU) with the following carrying amounts at year-end (€ millions):<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Asset<\/th><th>Carrying amount<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Goodwill<\/td><td>150<\/td><\/tr><tr><td class=\"row-head\">Property, plant and equipment (PP&amp;E)<\/td><td>500<\/td><\/tr><tr><td class=\"row-head\">Patents<\/td><td>250<\/td><\/tr><tr><td class=\"row-head\">Total<\/td><td>900<\/td><\/tr><\/tbody><\/table><\/div>\n<p>After a key customer leaves, management tests the CGU for impairment. The CGU's fair value less costs of disposal is €680 million and its value in use is €700 million. No individual asset's carrying amount would fall below its own recoverable amount. After the impairment, the carrying amount of the CGU's PP&amp;E is <em>closest<\/em> to:<\/p>",
+        options: [
+          "€466.7 million",
+          "€453.3 million",
+          "€500.0 million"
+        ],
+        correct: 0,
+        explanation: "<p><strong>IFRS (IAS 36) test, one step.<\/strong> A CGU is impaired when its carrying amount exceeds its <strong>recoverable amount<\/strong>, which is the <strong>higher<\/strong> of fair value less costs of disposal and value in use:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Recoverable amount<\/span> = <span class=\"mtext\">max<\/span>(680, 700) = 700<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Impairment loss<\/span> = 900 - 700 = 200<\/div>\n<p><strong>Allocating the loss.<\/strong> IFRS allocates a CGU impairment loss in a fixed order:<\/p>\n<ol><li>First, reduce <strong>goodwill<\/strong> allocated to the CGU, down to zero if necessary: 150 of the 200 is absorbed, so goodwill falls to 0.<\/li><li>Then spread the rest (200 − 150 = 50) over the CGU's other assets <strong>in proportion to their carrying amounts<\/strong> (PP&amp;E 500 and patents 250, total 750):<\/li><\/ol>\n<div class=\"math-block\"><span class=\"mtext\">PPE write-down<\/span> = 50 × <span class=\"frac\"><span class=\"frac-num\">500<\/span><span class=\"frac-den\">750<\/span><\/span> = 33.3,    <span class=\"mtext\">Patents write-down<\/span> = 50 × <span class=\"frac\"><span class=\"frac-num\">250<\/span><span class=\"frac-den\">750<\/span><\/span> = 16.7<\/div>\n<p>So PP&amp;E falls to <span class=\"mi\">500 - 33.3 = 466.7<\/span> million (patents fall to 233.3 million). The whole 200 million loss goes to profit or loss. A goodwill impairment can never be reversed, though in later years the write-downs on the other assets can be reversed under IFRS.<\/p>\n<p>B uses the lower of the two measures (680) as the recoverable amount. That gives a loss of 220, leaves 70 after goodwill, and writes PP&amp;E down by <span class=\"mi\">70 × 500/750 = 46.7<\/span> to 453.3. IFRS uses the <strong>higher<\/strong> amount, because a rational owner would either sell the CGU or keep using it, whichever is worth more.<\/p>\n<p>C is what you get with the <strong>US GAAP<\/strong> approach to goodwill (after ASU 2017-04). The <strong>reporting unit's<\/strong> carrying amount is compared with its fair value, and the excess is charged to goodwill only, capped at the goodwill balance. Here the loss would be <span class=\"mi\"><span class=\"mtext\">min<\/span>(900 - 680, 150) = 150<\/span>, so goodwill goes to zero and PP&amp;E stays at 500. Under US GAAP, long-lived assets such as PP&amp;E have their own separate recoverability test. Wexford reports under IFRS, which pushes the excess loss down to the CGU's other assets.<\/p>"
+      },
+      {
+        id: 26,
+        ref: 274,
+        category: "The accounting equation",
+        stem: "<p>A retailer buys inventory for 40,000 on credit. Immediately after this purchase, which statement about the accounting equation is correct?<\/p>",
+        options: [
+          "Assets increase by 40,000 and liabilities increase by 40,000, so the equation remains balanced.",
+          "Assets increase by 40,000 and owners' equity increases by 40,000.",
+          "Liabilities increase by 40,000 and owners' equity decreases by 40,000."
+        ],
+        correct: 0,
+        explanation: "<p>Buying inventory on credit increases inventory, an asset, and increases accounts payable, a liability, by the same amount. Owners' equity does not change, and the accounting equation remains balanced.<\/p>"
+      },
+      {
+        id: 27,
+        ref: 275,
+        category: "Revenue recognition",
+        stem: "<p>A contractor has identified a signed agreement with a customer and has identified the promised services in that agreement. Under the converged revenue recognition model, the next step is most likely to:<\/p>",
+        options: [
+          "recognize revenue immediately, before considering the price.",
+          "determine the transaction price.",
+          "allocate the price to performance obligations before the price has been determined."
+        ],
+        correct: 1,
+        explanation: "<p>After identifying the contract and identifying the performance obligations, the next step in the five-step model is to determine the transaction price. Allocation comes after the price is determined, and revenue is recognized when or as performance obligations are satisfied.<\/p>"
+      },
+      {
+        id: 28,
+        ref: 276,
+        category: "Inventory methods: FIFO vs LIFO",
+        stem: "<p>In a period of rising inventory costs, a company that uses LIFO rather than FIFO, and that can use the same method for tax reporting, is most likely to report:<\/p>",
+        options: [
+          "higher taxable income and higher taxes.",
+          "lower taxable income and lower taxes.",
+          "the same taxable income, because cash purchases are unchanged."
+        ],
+        correct: 1,
+        explanation: "<p>When inventory costs are rising, LIFO assigns higher recent costs to cost of goods sold. Taxable income and taxes are therefore lower than under FIFO, provided the same method is used for tax reporting. Unchanged cash purchases do not make taxable income the same, because the cost allocated to goods sold differs.<\/p>"
+      },
+      {
+        id: 29,
+        ref: 277,
+        category: "Weighted average cost inventory valuation",
+        stem: "<p>A bakery uses the weighted average cost method. It began March with 50 kg of flour costing 4 per kg. It bought 150 kg at 6 per kg and later bought 100 kg at 9 per kg. During March it used 180 kg. The cost of the flour still on hand at the end of March is closest to:<\/p>",
+        options: [
+          "480",
+          "800",
+          "1,200"
+        ],
+        correct: 1,
+        explanation: "<p>Flour available is 50 + 150 + 100 = 300 kg, costing 50×4 + 150×6 + 100×9 = 200 + 900 + 900 = 2,000. The weighted average cost is 2,000 / 300 = 6.6667 per kg. Ending quantity is 300 − 180 = 120 kg, so ending inventory is 120 × 6.6667 = 800. The choice 1,200 is the cost of the 180 kg used. The choice 480 values the 120 kg still on hand at the beginning cost of 4 per kg.<\/p>"
+      },
+      {
+        id: 30,
+        ref: 278,
+        category: "Units-of-production depreciation",
+        stem: "<p>A machine costs 80,000 and has an estimated residual value of 8,000. It is expected to produce 12,000 hours of output and is depreciated by units of production. In a year when it is used for 3,000 hours, depreciation expense is closest to:<\/p>",
+        options: [
+          "18,000",
+          "20,000",
+          "6,000"
+        ],
+        correct: 0,
+        explanation: "<p>Depreciable cost is 80,000 − 8,000 = 72,000. Depreciation per hour is 72,000 / 12,000 = 6. For 3,000 hours, depreciation is 3,000 × 6 = 18,000. The choice 20,000 applies the same fraction to the full cost of 80,000 and ignores residual value. The choice 6,000 is the depreciation per hour multiplied by 1,000 rather than 3,000.<\/p>"
+      },
+      {
+        id: 31,
+        ref: 279,
+        category: "Double-declining balance depreciation",
+        stem: "<p>Equipment costs 90,000, has a residual value of 6,000, and has a useful life of 5 years. The company uses double-declining balance depreciation. The carrying amount at the end of the second year is closest to:<\/p>",
+        options: [
+          "32,400",
+          "36,000",
+          "54,000"
+        ],
+        correct: 0,
+        explanation: "<p>The double-declining rate is 2/5 = 40%. First-year depreciation is 90,000 × 40% = 36,000, leaving 54,000. Second-year depreciation is 54,000 × 40% = 21,600, leaving 54,000 − 21,600 = 32,400. The choice 54,000 is the carrying amount after one year. The choice 36,000 is first-year depreciation, not the ending carrying amount.<\/p>"
+      },
+      {
+        id: 32,
+        ref: 280,
+        category: "Impairment of long-lived assets under IFRS",
+        stem: "<p>Under IFRS, a long-lived asset held for use is impaired when its carrying amount exceeds:<\/p>",
+        options: [
+          "its undiscounted expected future cash flows.",
+          "the higher of its fair value less costs to sell and its value in use.",
+          "its historical cost, regardless of recoverable amount."
+        ],
+        correct: 1,
+        explanation: "<p>Under IFRS, the recoverable amount is the higher of fair value less costs to sell and value in use. An impairment loss is recognized when the carrying amount exceeds that recoverable amount. The undiscounted cash-flow test is the US GAAP recoverability test, not the IFRS measurement. Historical cost alone does not determine impairment.<\/p>"
+      },
+      {
+        id: 33,
+        ref: 281,
+        category: "Bonds issued at a discount: effective interest method",
+        stem: "<p>A company issued a bond at a discount. Over the bond's life, the discount is amortized under the effective interest method. The bond's carrying amount is most likely to:<\/p>",
+        options: [
+          "decrease toward par.",
+          "remain equal to the issue proceeds until maturity.",
+          "increase toward par."
+        ],
+        correct: 2,
+        explanation: "<p>For a bond issued at a discount, interest expense exceeds the cash coupon, and the difference is added to the carrying amount. The carrying amount therefore increases toward par as the discount is amortized. It does not stay at the issue proceeds, and it decreases toward par only for a premium bond.<\/p>"
+      },
+      {
+        id: 34,
+        ref: 282,
+        category: "Deferred tax assets",
+        stem: "<p>A deferred tax asset is most likely to arise when:<\/p>",
+        options: [
+          "taxable income is temporarily higher than accounting profit because revenue is taxed before it is recognized in the financial statements.",
+          "a company uses accelerated depreciation for tax and straight-line depreciation for financial reporting.",
+          "taxable income permanently exceeds accounting profit because of a nontaxable gain."
+        ],
+        correct: 0,
+        explanation: "<p>A deferred tax asset arises when taxes are paid before the related expense is recognized, or when revenue is taxed before it is recognized in accounting profit, creating a temporary difference that will reverse. Accelerated tax depreciation typically creates a deferred tax liability. A permanent difference does not create a deferred tax asset or liability.<\/p>"
+      },
+      {
+        id: 35,
+        ref: 283,
+        category: "Indirect method: changes in accounts payable",
+        stem: "<p>Under the indirect method, a decrease in accounts payable during the period is most likely:<\/p>",
+        options: [
+          "added to net income.",
+          "subtracted from net income.",
+          "ignored, because accounts payable is a financing item."
+        ],
+        correct: 1,
+        explanation: "<p>A decrease in accounts payable means cash paid to suppliers exceeded purchases included in expenses, so the decrease is subtracted from net income when computing cash flow from operations. An increase would be added. Accounts payable arises from operations, not from financing.<\/p>"
+      },
+      {
+        id: 36,
+        ref: 284,
+        category: "Cash flow from operations",
+        stem: "<p>A company reports net income of 200. Depreciation expense is 40, and the company recorded a gain of 10 on the sale of equipment. Inventory decreased by 15, accounts payable decreased by 8, and accounts receivable increased by 12. Cash flow from operations is closest to:<\/p>",
+        options: [
+          "225",
+          "245",
+          "205"
+        ],
+        correct: 0,
+        explanation: "<p>Start with net income of 200, add depreciation of 40, and subtract the gain of 10. Add the inventory decrease of 15, subtract the accounts payable decrease of 8, and subtract the accounts receivable increase of 12. Cash flow from operations is 200 + 40 − 10 + 15 − 8 − 12 = 225. Adding the gain instead of subtracting it gives 245. If depreciation is omitted and the gain is subtracted, the result is 185, which is not offered; 205 would require a different combination of omitted adjustments and is not the indirect-method result.<\/p>"
+      },
+      {
+        id: 37,
+        ref: 285,
+        category: "Cash ratio",
+        stem: "<p>A company has cash of 30, marketable securities of 20, accounts receivable of 50, inventory of 100, and current liabilities of 80. Its cash ratio is closest to:<\/p>",
+        options: [
+          "0.63",
+          "1.25",
+          "2.50"
+        ],
+        correct: 0,
+        explanation: "<p>The cash ratio is cash plus marketable securities, divided by current liabilities: (30 + 20) / 80 = 0.625, closest to 0.63. The quick ratio would also include receivables: (30 + 20 + 50) / 80 = 1.25. The current ratio includes inventory as well: 200 / 80 = 2.50.<\/p>"
+      },
+      {
+        id: 38,
+        ref: 286,
+        category: "Defensive interval ratio",
+        stem: "<p>A company has cash of 40, marketable securities of 20, and receivables of 60. Its average daily cash expenditures are 4. The defensive interval ratio, in days, is closest to:<\/p>",
+        options: [
+          "15",
+          "30",
+          "25"
+        ],
+        correct: 1,
+        explanation: "<p>The defensive interval ratio is cash, marketable securities, and receivables, divided by average daily cash expenditures: (40 + 20 + 60) / 4 = 30 days. Using only cash and securities gives 60 / 4 = 15. Using cash and receivables but omitting securities gives 100 / 4 = 25.<\/p>"
+      },
+      {
+        id: 39,
+        ref: 287,
+        category: "Debt-to-capital ratio",
+        stem: "<p>A company has interest-bearing debt of 450 and shareholders' equity of 300. Its debt-to-capital ratio is closest to:<\/p>",
+        options: [
+          "0.40",
+          "0.60",
+          "1.50"
+        ],
+        correct: 1,
+        explanation: "<p>Debt-to-capital is debt divided by debt plus equity: 450 / (450 + 300) = 450 / 750 = 0.60. The choice 1.50 is debt-to-equity, 450 / 300. The choice 0.40 is equity divided by debt plus equity.<\/p>"
+      },
+      {
+        id: 40,
+        ref: 288,
+        category: "Operating profit margin",
+        stem: "<p>A company reports revenue of 800, cost of goods sold of 480, and operating expenses of 160. Its operating profit margin is closest to:<\/p>",
+        options: [
+          "20%",
+          "40%",
+          "60%"
+        ],
+        correct: 0,
+        explanation: "<p>Operating profit is 800 − 480 − 160 = 160. The operating profit margin is 160 / 800 = 20%. Gross profit is 800 − 480 = 320, so the gross margin is 40%. The choice 60% is cost of goods sold divided by revenue.<\/p>"
+      },
+      {
+        id: 41,
+        ref: 289,
+        category: "Days of sales outstanding",
+        stem: "<p>A company reports annual revenue of 1,825 and average accounts receivable of 150. Using a 365-day year, days of sales outstanding is closest to:<\/p>",
+        options: [
+          "12",
+          "30",
+          "45"
+        ],
+        correct: 1,
+        explanation: "<p>Days of sales outstanding equals 365 × average receivables / revenue = 365 × 150 / 1,825 = 30 days. The receivables turnover is 1,825 / 150 = 12.17, closest to 12, which is a turnover, not a number of days. The choice 45 does not match the calculation.<\/p>"
+      },
+      {
+        id: 42,
+        ref: 290,
+        category: "ROE from ROA and financial leverage",
+        stem: "<p>A company has a return on assets of 6% and a financial leverage ratio, assets divided by equity, of 2.5. Its return on equity is closest to:<\/p>",
+        options: [
+          "2.4%",
+          "8.5%",
+          "15.0%"
+        ],
+        correct: 2,
+        explanation: "<p>Return on equity equals return on assets multiplied by financial leverage: 6% × 2.5 = 15.0%. Dividing 6% by 2.5 gives 2.4%. Adding 6% and 2.5 gives 8.5%, which mixes a percentage and a ratio.<\/p>"
+      },
+      {
+        id: 43,
+        ref: 291,
+        category: "Diluted EPS with stock options",
+        stem: "<p>Harbor Tools reports net income of 960,000. It has 240,000 weighted average common shares. Employees hold 30,000 options, outstanding all year, with an exercise price of 15. The average market price of the shares during the year is 25. No preferred dividends are paid. Using the treasury stock method, diluted EPS is closest to:<\/p>",
+        options: [
+          "3.81",
+          "4.00",
+          "3.69"
+        ],
+        correct: 0,
+        explanation: "<p>The options are dilutive because the average market price, 25, is above the exercise price, 15. Proceeds from exercise are 30,000 × 15 = 450,000, which would repurchase 450,000 / 25 = 18,000 shares. The incremental shares are 30,000 − 18,000 = 12,000. Diluted EPS is 960,000 / (240,000 + 12,000) = 960,000 / 252,000 = 3.81. Basic EPS is 960,000 / 240,000 = 4.00. The choice 3.69 is not the treasury-stock result.<\/p>"
+      },
+      {
+        id: 44,
+        ref: 292,
+        category: "Common-size balance sheet",
+        stem: "<p>An analyst restates a company's balance sheet so that cash is shown as 8% and inventory as 22%. The percentages are most likely based on:<\/p>",
+        options: [
+          "total revenue.",
+          "net income.",
+          "total assets."
+        ],
+        correct: 2,
+        explanation: "<p>On a common-size balance sheet, each asset, liability, and equity item is expressed as a percentage of total assets. Revenue and net income are bases used for common-size income statements, not for balance-sheet items such as cash and inventory.<\/p>"
+      },
+      {
+        id: 45,
+        ref: 293,
+        category: "Financial reporting quality: classification",
+        stem: "<p>A company repeatedly classifies ordinary operating costs as investing cash outflows. This classification most likely:<\/p>",
+        options: [
+          "improves cash flow from operations without changing total cash flow.",
+          "has no effect on cash flow from operations.",
+          "reduces cash flow from operations and reduces total cash flow."
+        ],
+        correct: 0,
+        explanation: "<p>Moving operating cash outflows into the investing section increases reported cash flow from operations. Total cash flow is unchanged because the cash was still spent. The classification does affect the operating subtotal.<\/p>"
+      },
+      {
+        id: 46,
+        ref: 294,
+        category: "Equity method",
+        stem: "<p>An investor has significant influence over an investee but does not control it. Under the equity method, the investor most likely:<\/p>",
+        options: [
+          "consolidates all of the investee's assets and liabilities.",
+          "recognizes its share of the investee's earnings as income and increases the investment's carrying amount.",
+          "recognizes income only when the investee pays a dividend, and never adjusts the carrying amount for earnings."
+        ],
+        correct: 1,
+        explanation: "<p>Under the equity method, the investor recognizes its proportionate share of the investee's earnings and increases the carrying amount of the investment. Dividends received reduce the carrying amount. Full consolidation applies when the investor controls the investee.<\/p>"
+      },
+      {
+        id: 47,
+        ref: 295,
+        category: "Share-based compensation: restricted stock",
+        stem: "<p>An employee receives restricted shares that vest only if the employee remains for three years. The grant-date fair value is recognized as compensation expense most likely:<\/p>",
+        options: [
+          "entirely on the grant date.",
+          "over the three-year vesting period.",
+          "only when the shares are sold by the employee."
+        ],
+        correct: 1,
+        explanation: "<p>For share-based awards with a service condition, compensation expense is recognized over the vesting period. It is not all recognized on the grant date, and it is not deferred until the employee sells the shares.<\/p>"
+      },
+      {
+        id: 48,
+        ref: 296,
+        category: "Financial modeling: top-down forecasting",
+        stem: "<p>An analyst forecasts a company's revenue by starting from expected industry sales and then applying an estimated market share. This approach is best described as:<\/p>",
+        options: [
+          "bottom-up forecasting.",
+          "top-down forecasting.",
+          "a historical cost measurement."
+        ],
+        correct: 1,
+        explanation: "<p>A top-down forecast starts from a broad measure, such as the economy or industry sales, and narrows to the company, often through market share. A bottom-up forecast builds revenue from company-level drivers such as units and prices. Historical cost is a measurement basis, not a forecasting approach.<\/p>"
+      },
+      {
+        id: 49,
+        ref: 315,
+        category: "Depreciation tax shield",
+        stem: "<p>A company has revenue of $1,000 and depreciation expense of $50, and its tax rate is 30%. Depreciation expense increases by $100 (to $150) for tax and reporting purposes, with no change in revenue, other expenses, working capital, investing or financing activities. The effects on net income, cash flow from operations (CFO) and cash are <em>most likely<\/em>:<\/p>",
+        options: [
+          "Net income −$100; CFO $0; cash $0",
+          "Net income −$70; CFO +$30; cash +$30",
+          "Net income −$70; CFO −$70; cash −$70"
+        ],
+        correct: 1,
+        explanation: "<p>The extra $100 of depreciation lowers pre-tax income by $100 and the tax bill by $30, so net income falls by:<\/p>\n<div class=\"math-block\">Δ NI = -100 × (1 - 0.30) = -70<\/div>\n<p>Depreciation is a non-cash expense, so under the indirect method the full $100 is added back:<\/p>\n<div class=\"math-block\">Δ CFO = -70 + 100 = +30 = 100 × 30%<\/div>\n<p>The +30 is the depreciation tax shield. With no change in investing or financing cash flows, cash also rises by 30. Option A ignores the tax effect (treating depreciation as having no cash impact at all). Option C forgets to add back the non-cash depreciation to CFO.<\/p>"
+      },
+      {
+        id: 50,
+        ref: 316,
+        category: "Impact of cash dividends on return on equity",
+        stem: "<p>Two otherwise identical companies earn the same net income. One pays a cash dividend; the other retains all its earnings. All else equal, which company will report the higher return on equity (ROE)?<\/p>",
+        options: [
+          "The company that pays a dividend",
+          "The company that does not pay a dividend",
+          "Both companies will have the same ROE"
+        ],
+        correct: 0,
+        explanation: "<p>ROE is net income divided by shareholders' equity:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">ROE<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Net income<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Shareholders' equity<\/span><\/span><\/span><\/div>\n<p>A cash dividend does not affect net income, but it reduces retained earnings and therefore shareholders' equity. The same numerator over a smaller denominator gives a higher ROE for the dividend payer. Option B reverses the effect: retaining earnings grows equity and lowers ROE. Option C ignores the effect of dividends on the equity base.<\/p>"
+      },
+      {
+        id: 51,
+        ref: 319,
+        category: "Free cash flow to the firm from CFO under US GAAP",
+        stem: "<p>An analyst is estimating free cash flow to the firm (FCFF) for a US manufacturing company that reports under US GAAP. Selected figures from the company's most recent annual financial statements (in $ millions) are:<\/p>\n<ul><li>Cash flow from operating activities (CFO): $420<\/li><li>Interest expense (equal to cash interest paid): $40<\/li><li>Purchases of property, plant, and equipment (CapEx): $150<\/li><li>Proceeds from sale of used long-term equipment: $25<\/li><li>Net new debt issued: $60<\/li><li>Cash dividends paid: $50<\/li><li>Effective and marginal corporate tax rate: 25%<\/li><\/ul>\n<p>The company's FCFF (in $ millions) is <em>closest<\/em> to:<\/p>",
+        options: [
+          "$300",
+          "$325",
+          "$355"
+        ],
+        correct: 1,
+        explanation: "<p>Free cash flow to the firm (FCFF) measures the cash flow generated by a company's operations that is available to <em>all<\/em> capital providers (both debt holders and equity holders) after paying operating expenses, taxes, working capital needs, and necessary fixed capital investments. Starting from cash flow from operating activities (CFO) under US GAAP, the formula is:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">FCFF<\/span> = <span class=\"mtext\">CFO<\/span> + <span class=\"mtext\">Int<\/span>(1 - t) - <span class=\"mtext\">FCInv<\/span><\/div>\n<p>Two adjustments are required here:<\/p>\n<ol><li><strong>Add back after-tax interest paid:<\/strong> Under US GAAP, cash interest paid must be classified as an operating cash outflow, so it has already reduced CFO. Because FCFF is the cash flow available <em>before<\/em> paying debt holders, we add back interest paid—but only on an <em>after-tax<\/em> basis, because interest is tax-deductible and its tax shield (<span class=\"mi\"><span class=\"mtext\">Int<\/span> × t<\/span>) reduced cash taxes paid inside CFO. Thus, <span class=\"mi\"><span class=\"mtext\">Int<\/span>(1 - t) = 40 × (1 - 0.25) = 30<\/span> ($30 million). (Note: under IFRS, a company may classify interest paid as a financing outflow instead; when it does, interest is not added back to CFO.)<\/li><li><strong>Subtract net fixed capital investment (<span class=\"mi\"><span class=\"mtext\">FCInv<\/span><\/span>):<\/strong> Fixed capital investment equals capital expenditures <em>net<\/em> of proceeds from sales of long-term assets: <span class=\"mi\"><span class=\"mtext\">FCInv<\/span> = 150 - 25 = 125<\/span> ($125 million).<\/li><\/ol>\n<p>Financing flows—net new debt issued ($60 million) and cash dividends paid ($50 million)—do not enter FCFF (net borrowing enters FCFE, and dividends are a discretionary distribution of free cash flow). Combining the terms (in $ millions):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">FCFF<\/span> = 420 + 40(1 - 0.25) - (150 - 25) = 420 + 30 - 125 = 325<\/div>\n<p>Option A ($300 million) uses gross CapEx ($150 million) without netting the $25 million proceeds from equipment disposals ($420 + $30 − $150 = $300 million). Option C ($355 million) computes free cash flow to equity (FCFE) instead of FCFF (CFO − FCInv + Net borrowing = $420 − $125 + $60 = $355 million).<\/p>"
+      },
+      {
+        id: 52,
+        ref: 329,
+        category: "FVOCI debt securities",
+        stem: "<p>On 1 January 2026, Meridian Corp. purchases a 5-year, 4% annual-coupon corporate bond with a face value of €1,000,000 for €956,705 (priced to yield an effective market interest rate of 5.0%). Meridian classifies the bond as fair value through other comprehensive income (FVOCI) under IFRS 9. On 31 December 2026, Meridian receives the €40,000 annual coupon, and the bond's fair value is €942,000 (with no expected credit loss). Ignoring income taxes, the amounts Meridian recognizes for 2026 in net income and in other comprehensive income (OCI) are <em>closest<\/em> to:<\/p>",
+        options: [
+          "Net income of €47,835 and OCI of −€22,540.",
+          "Net income of €47,835 and OCI of −€14,705.",
+          "Net income of €25,295 and OCI of €0."
+        ],
+        correct: 0,
+        explanation: "<p>Under IFRS 9 (and similarly for available-for-sale debt securities under US GAAP), a debt security classified as FVOCI is carried on the balance sheet at fair value, but its income statement treatment mirrors amortized cost: <strong>effective interest income<\/strong> flows through net income, while the difference between year-end <strong>fair value<\/strong> and year-end <strong>amortized cost<\/strong> is recognized as an unrealized gain or loss in OCI.<\/p>\n<p><strong>Step 1: Compute effective interest income recognized in 2026 net income.<\/strong> Multiply the beginning carrying value (purchase price) by the effective yield at purchase:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Interest income<\/span> = €956,705 × 5.0% = €47,835.25 ≈ €47,835<\/div>\n<p><strong>Step 2: Compute year-end amortized cost.<\/strong> Because the bond was bought at a discount, effective interest income exceeds the cash coupon received, and the difference amortizes the discount upward:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Discount amortization<\/span> = €47,835.25 - €40,000 = €7,835.25<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Amortized cost<\/span><sub>2026<\/sub> = €956,705 + €7,835.25 = €964,540.25<\/div>\n<p><strong>Step 3: Compute the unrealized gain or loss recognized in OCI.<\/strong> Compare year-end fair value to year-end amortized cost (not to the original purchase price):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">OCI<\/span> = <span class=\"mtext\">Fair value<\/span><sub>2026<\/sub> - <span class=\"mtext\">Amortized cost<\/span><sub>2026<\/sub> = €942,000 - €964,540.25 = -€22,540.25 ≈ -€22,540<\/div>\n<p>As a sanity check, total comprehensive income is <span class=\"mi\">€47,835.25 - €22,540.25 = €25,295<\/span>, which equals the €40,000 cash coupon received plus the <span class=\"mi\">-€14,705<\/span> raw fair-value decline (<span class=\"mi\">€942,000 - €956,705<\/span>).<\/p>\n<p>Option B incorrectly computes the OCI loss by comparing year-end fair value to the original purchase price (<span class=\"mi\">€942,000 - €956,705 = -€14,705<\/span>), omitting the €7,835 discount amortization that was already credited to net income—which would double-count that €7,835 in total comprehensive income. Option C reflects <strong>FVPL<\/strong> (fair value through profit or loss) accounting, where the entire €25,295 total return (interest plus unrealized fair-value change) hits net income and nothing goes to OCI.<\/p>"
+      },
+      {
+        id: 53,
+        ref: 367,
+        category: "Derecognition of long-lived assets",
+        stem: "<p>On 1 January 2023, Brookfield Tooling plc bought a machine for £800,000. It depreciates the machine straight-line over 8 years to an estimated residual value of £80,000, recording depreciation monthly. On 30 June 2026, Brookfield sells the machine for £420,000 in cash. Under the indirect method, which combination best describes how the sale affects Brookfield's 2026 financial statements?<\/p>",
+        options: [
+          "Loss on sale of £65,000; investing cash inflow of £420,000; the loss is added back to net income in cash flow from operations.",
+          "Loss on sale of £30,000; investing cash inflow of £420,000; the loss is added back to net income in cash flow from operations.",
+          "Loss on sale of £65,000; investing cash inflow of £485,000; the loss is deducted from net income in cash flow from operations."
+        ],
+        correct: 0,
+        explanation: "<p>When a long-lived asset is sold, the company <strong>derecognizes<\/strong> it: it removes the asset's cost and accumulated depreciation from the balance sheet and books a gain or loss equal to the sale proceeds minus the <strong>carrying amount<\/strong> at the sale date. So the first step is to bring depreciation up to the sale date.<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Annual depreciation<\/span> = <span class=\"frac\"><span class=\"frac-num\">800,000 - 80,000<\/span><span class=\"frac-den\">8<\/span><\/span> = 90,000<\/div>\n<p>From 1 January 2023 to 30 June 2026 is 3.5 years:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Accumulated depreciation<\/span> = 90,000 × 3.5 = 315,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Carrying amount<\/span> = 800,000 - 315,000 = 485,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Gain (loss)<\/span> = 420,000 - 485,000 = -65,000<\/div>\n<p>The £65,000 loss reduces net income on the income statement, but it involves no cash. In the cash flow statement:<\/p>\n<ul><li><strong>Investing activities<\/strong> show the <strong>actual cash received<\/strong>, £420,000. Proceeds from selling property, plant and equipment are always investing cash flows.<\/li><li><strong>Operating activities (indirect method):<\/strong> net income already contains the non-cash £65,000 loss, so it is <strong>added back<\/strong>. A gain would be subtracted. Either way the full proceeds appear only once, in investing.<\/li><\/ul>\n<ul><li>B ignores the residual value and depreciates the full £800,000 over 8 years: <span class=\"mi\">100,000 × 3.5 = 350,000<\/span> accumulated depreciation, a carrying amount of £450,000, and a loss of £30,000.<\/li><li>C gets the loss right but reports the carrying amount (£485,000) as the investing inflow, and deducts the loss in CFO. Investing cash flow is the £420,000 actually received. Deducting a loss would understate CFO, because the loss already lowered net income without any cash going out.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "05-financial-statement-analysis.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">The replacement questions taken from saequus/cfa-level1-eval v1.1.0 are AI-written and were reviewed by the owner. Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

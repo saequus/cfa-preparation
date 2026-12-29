@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Fixed Income: Practice Quiz (25 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Fixed Income: Practice Quiz</h1>
+          <p>25 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 25 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (25 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 25</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 25</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 25 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 25</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 25</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 25 CFA Level I Fixed Income practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 1,
+        category: "Duration and convexity",
+        stem: "<p>A bond has a modified duration of 6.5 and a convexity of 80. If its yield to maturity rises by 50 basis points, the approximate percentage change in the bond's price is closest to:<\/p>",
+        options: [
+          "−3.15%",
+          "−3.25%",
+          "−3.35%"
+        ],
+        correct: 0,
+        explanation: "<p>To estimate the price change, combine the duration effect with the convexity adjustment:<\/p>\n<div class=\"math-block\">%Δ P ≈ -<span class=\"mtext\">ModDur<\/span> × Δ y + <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">2<\/span><\/span> × <span class=\"mtext\">Convexity<\/span> × (Δ y)<sup>2<\/sup><\/div>\n<p>The duration effect is <span class=\"mi\">-6.5 × 0.005 = -3.25%<\/span>. The convexity effect is <span class=\"mi\">0.5 × 80 × 0.005<sup>2<\/sup> = +0.10%<\/span>. Together they give −3.15%. Option B uses duration alone and leaves out convexity. Option C subtracts the convexity effect, but convexity always helps an option-free bond, whichever way yields move.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 19,
+        category: "Forward rates and how the spot curve evolves",
+        stem: "<p>Today's annual-compounding spot rates are <span class=\"mi\">S<sub>1<\/sub> = 2.50%<\/span>, <span class=\"mi\">S<sub>2<\/sub> = 3.20%<\/span> and <span class=\"mi\">S<sub>3<\/sub> = 3.80%<\/span>. A 3-year bond with a 4% annual coupon and a par value of 100 has just been issued. Over the next year, the spot curve moves exactly as today's implied forward rates predict. One year from now, just after the first coupon is paid, the bond's price is closest to:<\/p>",
+        options: [
+          "99.17",
+          "100.65",
+          "101.55"
+        ],
+        correct: 0,
+        explanation: "<p>Today's price on the spot curve is <span class=\"mi\">4/1.025 + 4/1.032<sup>2<\/sup> + 104/1.038<sup>3<\/sup> = 100.65<\/span>. Here's the key idea. If forward rates turn out to be correct, every bond earns the current 1-year spot rate over the year, whatever its maturity. So:<\/p>\n<div class=\"math-block\">P<sub>1<\/sub> = 100.65 × 1.025 - 4 = 99.17<\/div>\n<p>If you discount the remaining cash flows at the forward rates, you get the same 99.17. B assumes the price doesn't move at all. C is the rolldown price, which assumes the curve stays where it is: <span class=\"mi\">4/1.025 + 104/1.032<sup>2<\/sup> = 101.55<\/span>. When the curve slopes upward, forward rates are higher than spot rates. If those forwards come true, the price ends up below the rolldown price.<\/p>"
+      },
+      {
+        id: 3,
+        ref: 29,
+        category: "Money market yields",
+        stem: "<p>A 180-day Treasury bill is quoted at a discount rate of 4.80% on a 360-day year. Its bond-equivalent yield, the add-on rate on a 365-day year, is closest to:<\/p>",
+        options: [
+          "4.87%",
+          "4.92%",
+          "4.99%"
+        ],
+        correct: 2,
+        explanation: "<p>First, get the price from the discount rate: <span class=\"mi\">PV = 100 × (1 - 0.048 × 180/360) = 97.60<\/span>. An add-on rate measures the interest against the price paid, not against face value, and annualizes it over 365 days:<\/p>\n<div class=\"math-block\">AOR = <span class=\"frac\"><span class=\"frac-num\">365<\/span><span class=\"frac-den\">180<\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">100 - 97.60<\/span><span class=\"frac-den\">97.60<\/span><\/span> = 2.02778 × 0.02459 ≈ 4.99%<\/div>\n<p>A just rescales the discount rate to a 365-day year and still measures interest against face value. B uses the right add-on calculation but annualizes over 360 days, which gives the money market yield rather than the bond-equivalent yield. A discount rate always understates the true yield because it divides by face value, not by the lower price you actually pay.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 39,
+        category: "ABS tranching and overcollateralization",
+        stem: "<p>An asset-backed securitization holds a collateral pool with a par value of $105 million. It issues $100 million of bonds in three tranches: senior $70 million, mezzanine $20 million and subordinated $10 million. Losses run through a standard waterfall. If the pool loses $18 million, what percentage of its principal does the mezzanine tranche lose?<\/p>",
+        options: [
+          "15%",
+          "18%",
+          "40%"
+        ],
+        correct: 0,
+        explanation: "<p>Two forms of credit enhancement absorb losses before the mezzanine tranche takes any.<\/p>\n<ol><li>Overcollateralization is the $5 million by which the collateral exceeds the bonds issued. It absorbs the first $5 million, leaving $13 million of losses.<\/li><li>The subordinated tranche takes the next $10 million and is wiped out, leaving $3 million.<\/li><li>The mezzanine tranche takes the last $3 million, which is <span class=\"mi\">3/20 = 15%<\/span> of its principal. The senior tranche loses nothing.<\/li><\/ol>\n<p>C ignores the overcollateralization. B spreads the losses evenly across all the bonds, which is exactly what subordination is designed to prevent.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 49,
+        category: "Flat vs. full price between coupon dates",
+        stem: "<p>A bond pays a 6% annual coupon semiannually. On its last coupon date it has exactly 5 years (10 periods) left to maturity. Its yield to maturity is 7% (stated annually, semiannual compounding). Settlement is 60 days after the last coupon date, and the coupon period has 182 days (actual/actual). What is the flat (clean) price per 100 of par?<\/p>",
+        options: [
+          "95.95",
+          "96.93",
+          "94.85"
+        ],
+        correct: 0,
+        explanation: "<p>Start by pricing the bond as of the last coupon date, at 3.5% per period with a coupon of 3:<\/p>\n<p><span class=\"mi\">3 × 8.3166 + 100/1.035<sup>10<\/sup> = 95.8417<\/span>.<\/p>\n<p>Compounding that forward to settlement gives the full price: <span class=\"mi\">95.8417 × 1.035<sup>60/182<\/sup> ≈ 96.9349<\/span>.<\/p>\n<p>Accrued interest is <span class=\"mi\">3 × 60/182 = 0.9890<\/span>, so the flat price is <span class=\"mi\">96.9349 - 0.9890 ≈ 95.95<\/span>.<\/p>\n<p>B is the full price, which is what the buyer actually pays but not the quoted price. C subtracts accrued interest without first compounding the price forward.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 59,
+        category: "CMO structures",
+        stem: "<p>A collateralized mortgage obligation (CMO) is backed by fixed-rate residential mortgages. It has a planned amortization class (PAC) tranche with an initial collar of 100 to 300 PSA, plus a support tranche. A separate deal from the same issuer is a plain sequential-pay CMO with tranches A (shortest) through D (longest). Which statement is most accurate?<\/p>",
+        options: [
+          "The support tranche absorbs both contraction and extension risk so the PAC gets more predictable cash flows, which is why the support tranche usually offers the higher yield.",
+          "The PAC's principal schedule is guaranteed at any prepayment speed, so PAC investors face no prepayment risk.",
+          "In the sequential-pay CMO, tranche D has the most protection against extension risk because it receives principal last."
+        ],
+        correct: 0,
+        explanation: "<p>A CMO doesn't remove the prepayment risk in the mortgage pool. It reallocates that risk among the tranches. The support tranche is the shock absorber. When prepayments are fast, it takes the extra principal, which is contraction risk. When prepayments are slow, it gets paid later so the PAC can stay on schedule, which is extension risk. It carries most of the uncertainty, so it pays a higher yield.<\/p>\n<p>B is wrong because the PAC schedule holds only while speeds stay within the collar and the support tranche still has principal outstanding. Once the support tranche is paid off, the PAC is \"busted.\" C reverses the logic. Tranche D is protected against contraction risk, but it carries the <em>most<\/em> extension risk.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 69,
+        category: "Yield-to-worst on a callable bond",
+        stem: "<p>A 5-year bond pays a 7% annual coupon and trades at 106.00 per 100 of par. It's callable at 103.0 at the end of Year 2, at 101.5 at the end of Year 3 and at 100.0 at the end of Year 4. What is the yield-to-worst?<\/p>",
+        options: [
+          "5.59%",
+          "5.30%",
+          "5.22%"
+        ],
+        correct: 2,
+        explanation: "<p>Yield-to-worst is the lowest of the yield to maturity and the yield to each call date.<\/p>\n<ul><li>Yield to maturity: about 5.59%<\/li><li>Yield to the Year-2 call at 103: about 5.22%. Check: <span class=\"mi\">7/1.0522 + 110/1.0522<sup>2<\/sup> ≈ 106.00<\/span>.<\/li><li>Yield to the Year-3 call at 101.5: about 5.26%<\/li><li>Yield to the Year-4 call at 100: about 5.30%<\/li><\/ul>\n<p>The worst is 5.22%. The 3-point premium over the call price is lost over only two years, which hurts the yield more than a lower call price spread over more years.<\/p>\n<p>A ignores the call, and B uses the first par call as a shortcut.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 79,
+        category: "Floating-rate notes",
+        stem: "<p>A floating-rate note has exactly 2 years left to maturity. It pays quarterly coupons at the market reference rate (MRR) plus a quoted margin of 50 bp. The issuer's credit quality has worsened, so investors now require a discount margin of 80 bp. Assume the MRR stays flat at 3.00% a year, and value the note on a coupon date. Its price per 100 of par is closest to:<\/p>",
+        options: [
+          "99.42",
+          "100.58",
+          "97.70"
+        ],
+        correct: 0,
+        explanation: "<p>An FRN is priced like a fixed-rate bond. The coupon is set at MRR plus the quoted margin, and cash flows are discounted at MRR plus the discount margin, with each rate divided by 4 for quarterly periods.<\/p>\n<ul><li>The coupon per quarter is <span class=\"mi\">3.50%/4 = 0.875<\/span>.<\/li><li>The discount rate per quarter is <span class=\"mi\">3.80%/4 = 0.95%<\/span>, over <span class=\"mi\">n = 8<\/span> quarters.<\/li><li>The final discount factor is <span class=\"mi\">1/1.0095<sup>8<\/sup> = 0.92715<\/span>, and the annuity factor is 7.6685.<\/li><li>The price is <span class=\"mi\">0.875 × 7.6685 + 92.715 = 99.42<\/span>.<\/li><\/ul>\n<p>As a quick check, the note pays 0.075 per quarter less than investors require, so its price is about <span class=\"mi\">100 - 0.075 × 7.6685 = 99.42<\/span>. Whenever the discount margin is above the quoted margin, the note trades below par.<\/p>\n<p>B mixes up the two margins and ends up with a premium price. C applies the full annual 30 bp shortfall every quarter instead of a quarter of it.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 89,
+        category: "Z-spread",
+        stem: "<p>A 2-year, 5% annual-pay corporate bond with a par of 100 is priced at 99.50. Benchmark spot rates are <span class=\"mi\">z<sub>1<\/sub> = 3%<\/span> and <span class=\"mi\">z<sub>2<\/sub> = 4%<\/span>. The bond's Z-spread is closest to:<\/p>",
+        options: [
+          "100 bps",
+          "130 bps",
+          "160 bps"
+        ],
+        correct: 1,
+        explanation: "<p>The Z-spread is the constant addition to each benchmark spot rate that makes the discounted cash flows equal the market price:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">5<\/span><span class=\"frac-den\">1.03 + z<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">105<\/span><span class=\"frac-den\">(1.04 + z)<sup>2<\/sup><\/span><\/span> = 99.50<\/div>\n<p>At <span class=\"mi\">z = 0.013<\/span> (130 bps): <span class=\"mi\">5/1.043 + 105/1.053<sup>2<\/sup> = 4.794 + 94.696 = 99.49<\/span>, which matches 99.50.<\/p>\n<p>At 100 bps the model price is about 100.05, which is too high. At 160 bps it's about 98.94, which is too low. A is a round guess near the G-spread, and C overstates the spread needed.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 99,
+        category: "Credit valuation adjustment",
+        stem: "<p>A 2-year zero-coupon corporate bond has a face value of 100. The risk-free spot curve is flat at 3% with annual compounding. In each year, the bond has a 2% chance of defaulting, provided it hasn't already defaulted. Default can only happen at the end of a year, and the recovery rate is 40%. At each date, the amount at risk is the bond's risk-free value. The bond's fair value is closest to:<\/p>",
+        options: [
+          "90.53",
+          "92.02",
+          "92.77"
+        ],
+        correct: 1,
+        explanation: "<p>Start with the risk-free value, <span class=\"mi\">100/1.03<sup>2<\/sup> = 94.260<\/span>. Then subtract the credit valuation adjustment (CVA), which is the present value of the expected credit losses.<\/p>\n<ul><li><strong>Year 1:<\/strong> The bond is worth <span class=\"mi\">100/1.03 = 97.087<\/span>, so the loss if it defaults is <span class=\"mi\">60% × 97.087 = 58.252<\/span>. The expected loss is <span class=\"mi\">2% × 58.252 = 1.165<\/span>, which is worth 1.131 today.<\/li><li><strong>Year 2:<\/strong> The loss if it defaults is 60. The probability of defaulting in Year 2 is <span class=\"mi\">98% × 2% = 1.96%<\/span>, because the bond has to survive Year 1 first. The expected loss is 1.176, which is worth 1.108 today.<\/li><\/ul>\n<p>The CVA is <span class=\"mi\">1.131 + 1.108 = 2.240<\/span>, so the fair value is <span class=\"mi\">94.260 - 2.240 = 92.02<\/span>. That implies a yield of about 4.25%, a credit spread of roughly 125 bp.<\/p>\n<p>A ignores recovery, so it assumes the whole amount is lost. C uses the 40% recovery rate as the loss rate instead.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 109,
+        category: "Yield to worst",
+        stem: "<p>A 5-year corporate bond with a 6% annual coupon has just paid a coupon and trades at 104.50, with par at 100. It's callable at 102 at the end of year 2, at 101 at the end of year 3, and at par at the end of year 4. What's the bond's yield to worst?<\/p>",
+        options: [
+          "4.96%",
+          "4.74%",
+          "4.57%"
+        ],
+        correct: 2,
+        explanation: "<p>Calculate the yield to each possible redemption date and take the lowest one, because that's the worst outcome for the investor. For each date, solve for <span class=\"mi\">r<\/span> in <span class=\"mi\">104.50 = Σ 6/(1+r)<sup>t<\/sup> + <span class=\"mtext\">Redemption<\/span>/(1+r)<sup>n<\/sup><\/span>:<\/p>\n<ul><li>A call at 102 in year 2 gives about 4.57%.<\/li><li>A call at 101 in year 3 gives about 4.68%.<\/li><li>A call at 100 in year 4 gives about 4.74%.<\/li><li>Holding to maturity in year 5 gives a yield to maturity of about 4.96%.<\/li><\/ul>\n<p>The bond trades well above every call price, so a call is likely. The earliest call is the worst case even with its 2-point premium, because it leaves the least time to earn back the 4.50-point purchase premium. A is the yield to maturity, which overstates the yield on a callable bond trading at a premium. B is the trap of assuming the call at par is always the worst case because its call price is the lowest.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 119,
+        category: "Repurchase agreement and haircut",
+        stem: "<p>A dealer needs 45-day financing for €20 million (market value) of government bonds and enters into a repurchase agreement. The lender applies a 4% haircut, and the repo rate is 3.2%, quoted on an actual/360 money-market basis. The repurchase price the dealer pays at maturity is closest to:<\/p>",
+        options: [
+          "€19,276,800",
+          "€20,080,000",
+          "€19,280,000"
+        ],
+        correct: 0,
+        explanation: "<p>In a repo, the dealer (the borrower, or repo seller) sells the collateral and agrees to buy it back later at a higher price. The haircut protects the lender, so the cash lent is less than the collateral's value:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cash lent<\/span> = 20,000,000 × (1 - 0.04) = €19,200,000<\/div>\n<p>Repo interest is charged on the cash actually lent, using the money-market day count:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Repurchase price<\/span> = 19,200,000 × (1 + 0.032 × <span class=\"frac\"><span class=\"frac-num\">45<\/span><span class=\"frac-den\">360<\/span><\/span>) = 19,200,000 × 1.004 = €19,276,800<\/div>\n<p>The repo interest is €76,800. Repo rates and haircuts are higher when the collateral is of weaker quality, the repo term is longer, or the borrower's credit is weaker. They are lower when the collateral is scarce and in high demand: a bond that is \"on special\" trades at a <em>lower<\/em> repo rate, because lenders of cash want that specific bond.<\/p>\n<p>B ignores the haircut, so it lends the full €20M. C charges interest on the full collateral value (<span class=\"mi\">20,000,000 × 0.004 = 80,000<\/span>) but adds it to the smaller cash amount after the haircut, which mixes two different bases.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 129,
+        category: "Bootstrapping spot rates from par rates",
+        stem: "<p>Annual-pay government par rates are 3.00% for 1 year, 4.00% for 2 years and 5.00% for 3 years. Using spot rates bootstrapped from this par curve, the arbitrage-free price per 100 of par of a 3-year government bond paying an 8% annual coupon is closest to:<\/p>",
+        options: [
+          "107.97",
+          "108.17",
+          "108.27"
+        ],
+        correct: 2,
+        explanation: "<p>A par rate is the coupon rate at which a bond prices at exactly 100 when each cash flow is discounted at its own spot rate. <strong>Bootstrapping<\/strong> solves for spot rates one maturity at a time, using spot rates already found for earlier cash flows.<\/p>\n<p><strong>Year 1:<\/strong> a 1-year par bond has one cash flow, so <span class=\"mi\">z<sub>1<\/sub> = 3.00%<\/span> and the discount factor is <span class=\"mi\">1/1.03 = 0.970874<\/span>.<\/p>\n<p><strong>Year 2:<\/strong> the 4% par bond prices at 100:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">4<\/span><span class=\"frac-den\">1.03<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">104<\/span><span class=\"frac-den\">(1+z<sub>2<\/sub>)<sup>2<\/sup><\/span><\/span> = 100   ⇒   (1+z<sub>2<\/sub>)<sup>2<\/sup> = <span class=\"frac\"><span class=\"frac-num\">104<\/span><span class=\"frac-den\">96.1165<\/span><\/span> = 1.082020,   z<sub>2<\/sub> = 4.020%<\/div>\n<p><strong>Year 3:<\/strong> the 5% par bond prices at 100:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">5<\/span><span class=\"frac-den\">1.03<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">5<\/span><span class=\"frac-den\">1.082020<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">105<\/span><span class=\"frac-den\">(1+z<sub>3<\/sub>)<sup>3<\/sup><\/span><\/span> = 100   ⇒   (1+z<sub>3<\/sub>)<sup>3<\/sup> = <span class=\"frac\"><span class=\"frac-num\">105<\/span><span class=\"frac-den\">90.5246<\/span><\/span> = 1.159905,   z<sub>3<\/sub> = 5.069%<\/div>\n<p>Because the curve slopes upward, each spot rate sits slightly above the par rate for that maturity.<\/p>\n<p><strong>Price the 8% bond with the spot rates:<\/strong><\/p>\n<div class=\"math-block\">P = <span class=\"frac\"><span class=\"frac-num\">8<\/span><span class=\"frac-den\">1.03<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">8<\/span><span class=\"frac-den\">1.082020<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">108<\/span><span class=\"frac-den\">1.159905<\/span><\/span> = 7.7670 + 7.3936 + 93.1111 = 108.27<\/div>\n<p>B (108.17) discounts every cash flow at the 3-year par rate of 5% as if it were the bond's yield. A par rate is the YTM only of a bond whose coupon equals that par rate. An 8% bond has larger early coupons, which should be discounted at the lower short-term spot rates, so its YTM is a bit below 5% and its price higher. A (107.97) discounts all three cash flows at <span class=\"mi\">z<sub>3<\/sub> = 5.069%<\/span>, so the coupons in Years 1 and 2 are discounted at a rate that is too high. Only the final cash flow belongs at <span class=\"mi\">z<sub>3<\/sub><\/span>.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 139,
+        category: "Mortgage pass-through prepayments",
+        stem: "<p>A mortgage pass-through security is backed by a pool with a beginning-of-month outstanding balance of €250.0 million. The scheduled principal repayment for the month is €1.2 million. The pool is assumed to prepay at a conditional prepayment rate (CPR) of 6% per year. The prepayment for the month is <em>closest<\/em> to:<\/p>",
+        options: [
+          "€1.244 million.",
+          "€1.280 million.",
+          "€1.286 million."
+        ],
+        correct: 1,
+        explanation: "<p>The <strong>CPR<\/strong> is an <em>annualized<\/em> prepayment rate, but mortgage pools pay monthly, so it must be converted to the <strong>single monthly mortality rate (SMM)<\/strong>: the share of the balance that is prepaid in one month. The conversion is geometric, not a simple division by 12, because surviving 12 months at the monthly rate must leave <span class=\"mi\">1 - <span class=\"mtext\">CPR<\/span><\/span> of the balance:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">SMM<\/span> = 1 - (1 - <span class=\"mtext\">CPR<\/span>)<sup>1/12<\/sup> = 1 - 0.94<sup>1/12<\/sup> = 0.005143  (0.5143%)<\/div>\n<p>The SMM applies to the balance that <em>could<\/em> be prepaid, which is the beginning balance <strong>less the scheduled principal<\/strong> already due that month (a borrower cannot prepay principal that is being paid on schedule):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Prepayment<\/span> = 0.005143 × (250.0 - 1.2) = 0.005143 × 248.8 = €1.280 <span class=\"mtext\"> million<\/span><\/div>\n<p>A divides the CPR by 12 (<span class=\"mi\">0.5% × 248.8 = €1.244<\/span> million); the simple division ignores compounding and understates the monthly rate. C uses the right SMM but applies it to the full €250.0 million beginning balance (<span class=\"mi\">€1.286<\/span> million), forgetting to deduct the scheduled principal first.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 149,
+        category: "Excess return on a corporate bond",
+        stem: "<p>A portfolio manager holds a BBB-rated corporate bond that trades at a yield spread of 250 bps over government bonds. Its modified spread duration is 6.5 and its spread convexity is 55. The manager expects that over the next year the spread will widen by 75 bps, and estimates the bond's annual probability of default at 1.2% with a loss given default of 60%. Assuming the duration and convexity figures apply at the end of the year, the bond's expected one-year excess return over government bonds is closest to:<\/p>",
+        options: [
+          "−2.22%",
+          "−2.94%",
+          "−5.44%"
+        ],
+        correct: 1,
+        explanation: "<p>The approximate excess return of a credit-risky bond over a government bond of similar duration has three parts: the spread earned over the holding period, the price change from the spread change, and the expected credit loss.<\/p>\n<div class=\"math-block\">XR ≈ (s × t) - (<span class=\"mtext\">ModDur<\/span><sub><span class=\"mtext\">spread<\/span><\/sub> × Δ s) + <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">2<\/span><\/span> <span class=\"mtext\">Conv<\/span><sub><span class=\"mtext\">spread<\/span><\/sub> × (Δ s)<sup>2<\/sup> - (PD × LGD)<\/div>\n<p>Plugging in, with <span class=\"mi\">Δ s = 0.0075<\/span>:<\/p>\n<ul><li>Spread carry: <span class=\"mi\">2.50% × 1 = 2.50%<\/span><\/li><li>Duration effect: <span class=\"mi\">-6.5 × 0.75% = -4.875%<\/span><\/li><li>Convexity effect: <span class=\"mi\"><span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">2<\/span><\/span> × 55 × 0.0075<sup>2<\/sup> = +0.155%<\/span><\/li><li>Expected loss: <span class=\"mi\">1.2% × 60% = -0.72%<\/span><\/li><\/ul>\n<div class=\"math-block\">XR ≈ 2.50% - 4.875% + 0.155% - 0.72% = -2.94%<\/div>\n<p>The spread widening wipes out more than the year's carry, and the expected loss makes the result worse still.<\/p>\n<p>A leaves out the expected credit loss: <span class=\"mi\">2.50 - 4.875 + 0.155 = -2.22%<\/span>. The spread is only compensation for default risk; on average, part of it is lost to defaults. C leaves out the spread carry, counting only the price change and the expected loss: <span class=\"mi\">-4.875 + 0.155 - 0.72 = -5.44%<\/span>.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 159,
+        category: "Realized horizon yield after a rate rise",
+        stem: "<p>An investor with a two-year investment horizon buys a 3-year, 5% annual-coupon bond at par (yield to maturity 5.00%). Immediately after the purchase, the yield curve shifts up in parallel to a flat 6.00% and stays there. The investor reinvests coupons at the prevailing rate and sells the bond at the end of Year 2. The investor's annualized realized horizon yield is closest to:<\/p>",
+        options: [
+          "4.57%",
+          "4.68%",
+          "5.05%"
+        ],
+        correct: 0,
+        explanation: "<p>The horizon yield is the annual rate that turns the purchase price into the total value at the horizon: the sale price plus the coupons and the interest earned by reinvesting them.<\/p>\n<p>Coupons reinvested at 6%: the Year 1 coupon earns one year of interest and the Year 2 coupon none.<\/p>\n<div class=\"math-block\">5 × 1.06 + 5 = €10.30<\/div>\n<p>Sale price at the end of Year 2: the bond has one year left and pays 105 at maturity, discounted at 6%.<\/p>\n<div class=\"math-block\">P<sub>2<\/sub> = <span class=\"frac\"><span class=\"frac-num\">105<\/span><span class=\"frac-den\">1.06<\/span><\/span> = €99.06<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Horizon yield<\/span> = (<span class=\"frac\"><span class=\"frac-num\">10.30 + 99.06<\/span><span class=\"frac-den\">100<\/span><\/span>)<sup>1/2<\/sup> - 1 = (1.09357)<sup>1/2<\/sup> - 1 = 4.57%<\/div>\n<p>The realized yield is <strong>below<\/strong> the 5.00% YTM at purchase because of the mismatch between the horizon and the bond's Macaulay duration (about 2.86 years at 5%). When the horizon is shorter than the Macaulay duration, <strong>market price risk<\/strong> (the capital loss on the sale, 100 → 99.06) outweighs <strong>coupon reinvestment risk<\/strong> (the gain from reinvesting at 6%), so a rate rise hurts. Had the horizon matched the Macaulay duration, the two effects would roughly offset and the investor would earn about the original 5% YTM; with a horizon longer than the duration, a rate rise would help.<\/p>\n<p>B divides the total two-year return of 9.36% by 2, a simple average that ignores compounding. C is the realized yield for holding to maturity (<span class=\"mi\">[(5 × 1.06<sup>2<\/sup> + 5 × 1.06 + 105)/100]<sup>1/3<\/sup> - 1 = 5.05%<\/span>): with no sale there is no price loss, so only the reinvestment gain shows up, but that is not this investor's two-year horizon.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 171,
+        category: "Yield spread measures",
+        stem: "<p>An analyst looks at a 7-year euro-denominated corporate bond with a yield to maturity of 5.40%. No 7-year government bond is on the run, so she uses the following market data (all rates use the same periodicity):<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Maturity<\/th><th>Government bond yield<\/th><th>Swap rate<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">5 years<\/td><td>3.80%<\/td><td>4.00%<\/td><\/tr><tr><td class=\"row-head\">10 years<\/td><td>4.30%<\/td><td>4.50%<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Using linear interpolation, the bond's G-spread is closest to:<\/p>",
+        options: [
+          "120 bps.",
+          "135 bps.",
+          "140 bps."
+        ],
+        correct: 2,
+        explanation: "<p>The G-spread is the bond's yield minus the yield of a government bond with the same maturity. When no government bond matches the maturity, interpolate linearly between the two nearest maturities. Seven years is 2/5 of the way from 5 to 10 years:<\/p>\n<div class=\"math-block\">y<sub>gov,7<\/sub> = 3.80% + <span class=\"frac\"><span class=\"frac-num\">7-5<\/span><span class=\"frac-den\">10-5<\/span><\/span>×(4.30% - 3.80%) = 3.80% + 0.4 × 0.50% = 4.00%<\/div>\n<div class=\"math-block\"><span class=\"mtext\">G-spread<\/span> = 5.40% - 4.00% = 1.40% = 140 <span class=\"mtext\"> bps<\/span><\/div>\n<p>A, 120 bps, is the I-spread (interpolated spread). It uses the swap curve as the benchmark: the interpolated 7-year swap rate is <span class=\"mi\">4.00% + 0.4 × 0.50% = 4.20%<\/span>, so <span class=\"mi\">5.40% - 4.20% = 1.20%<\/span>. Swap rates sit above government yields because they include bank credit risk, so the I-spread is usually smaller than the G-spread.<\/p>\n<p>B, 135 bps, takes the simple midpoint of the 5- and 10-year government yields (4.05%). That would be right only for a 7.5-year bond.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 181,
+        category: "Effective duration and effective convexity of a callable bond",
+        stem: "<p>A portfolio manager holds a callable corporate bond that is currently callable at par within a year. Using a binomial interest rate tree calibrated to the benchmark curve and holding the credit spread constant, she obtains the following full prices per 100 of par value:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Benchmark yield curve shift<\/th><th>Bond price<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">None (current)<\/td><td>101.25<\/td><\/tr><tr><td class=\"row-head\">Down 30 bps<\/td><td>102.10<\/td><\/tr><tr><td class=\"row-head\">Up 30 bps<\/td><td>100.10<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Which statement about the bond's interest rate risk is most accurate?<\/p>",
+        options: [
+          "The effective duration is about 3.29, and the effective convexity is negative.",
+          "The effective duration is about 6.58, and the effective convexity is negative.",
+          "The effective duration is about 3.29, and the effective convexity is positive."
+        ],
+        correct: 0,
+        explanation: "<p>For a bond with an embedded option, the cash flows change when rates change (the issuer calls the bond when rates fall), so yield-based modified duration is not appropriate. Effective duration and effective convexity use prices from a valuation model after parallel shifts of the <strong>benchmark curve<\/strong>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">EffDur<\/span> = <span class=\"frac\"><span class=\"frac-num\">PV<sub>-<\/sub> - PV<sub>+<\/sub><\/span><span class=\"frac-den\">2 × PV<sub>0<\/sub> × Δ<span class=\"mtext\">Curve<\/span><\/span><\/span>    <span class=\"mtext\">EffCon<\/span> = <span class=\"frac\"><span class=\"frac-num\">PV<sub>-<\/sub> + PV<sub>+<\/sub> - 2 × PV<sub>0<\/sub><\/span><span class=\"frac-den\">PV<sub>0<\/sub> × (Δ<span class=\"mtext\">Curve<\/span>)<sup>2<\/sup><\/span><\/span><\/div>\n<p>With <span class=\"mi\">Δ<span class=\"mtext\">Curve<\/span> = 0.0030<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">EffDur<\/span> = <span class=\"frac\"><span class=\"frac-num\">102.10 - 100.10<\/span><span class=\"frac-den\">2 × 101.25 × 0.0030<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">2.00<\/span><span class=\"frac-den\">0.6075<\/span><\/span> = 3.29<\/div>\n<div class=\"math-block\"><span class=\"mtext\">EffCon<\/span> = <span class=\"frac\"><span class=\"frac-num\">102.10 + 100.10 - 2 × 101.25<\/span><span class=\"frac-den\">101.25 × 0.0030<sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">-0.30<\/span><span class=\"frac-den\">0.000911<\/span><\/span> = -329<\/div>\n<p>The convexity is negative because the price gain when rates fall (+0.85) is smaller than the price loss when rates rise (−1.15). That is the typical behaviour of a callable bond trading near its call price: as rates fall, the call option becomes more valuable to the issuer, and the bond's price is capped near the call price (price compression).<\/p>\n<p>B divides by <span class=\"mi\">PV<sub>0<\/sub> × Δ<span class=\"mtext\">Curve<\/span><\/span> only, forgetting the 2 in the denominator. The numerator covers a total rate change of 60 bps, so it must be divided by <span class=\"mi\">2 × 30<\/span> bps: <span class=\"mi\">2.00 / 0.30375 = 6.58<\/span> is double the correct figure.<\/p>\n<p>C gets the duration right but the convexity sign wrong. Positive convexity requires <span class=\"mi\">PV<sub>-<\/sub> + PV<sub>+<\/sub> &gt; 2 × PV<sub>0<\/sub><\/span>, but here <span class=\"mi\">202.20 &lt; 202.50<\/span>. Positive convexity would be expected from an option-free or a putable bond, not from a callable bond near its call price.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 195,
+        category: "Term structure theories",
+        stem: "<p>An analyst observes that the government yield curve is upward sloping. She believes that investors generally prefer shorter maturities and demand extra compensation for holding longer-term bonds, and she expects short-term rates to stay roughly unchanged over the coming years.<\/p>\n<p>Which statement is most accurate?<\/p>",
+        options: [
+          "The pure expectations theory is consistent with this view, because an upward-sloping curve reflects investors' preference for lending short and borrowing long.",
+          "The segmented markets theory explains the upward slope through a liquidity premium that increases with maturity, independent of supply and demand in each maturity segment.",
+          "The liquidity preference theory is consistent with this view, because a liquidity premium that rises with maturity can produce an upward-sloping curve even when short-term rates are expected to remain unchanged."
+        ],
+        correct: 2,
+        explanation: "<p>Theories of the term structure try to explain why yields differ by maturity, that is, the shape of the yield curve.<\/p>\n<ul><li><strong>Pure (unbiased) expectations theory.<\/strong> The long-term rate is the geometric average of the current short-term rate and the expected future short-term rates. Forward rates are unbiased estimates of expected future spot rates. The curve slopes up only if short-term rates are expected to rise, is flat if they are expected to stay the same, and slopes down if they are expected to fall. It can explain any shape, but only through rate expectations.<\/li><li><strong>Liquidity preference theory.<\/strong> Investors prefer to lend for short periods, and borrowers prefer to borrow for long periods. To persuade investors to lend long, borrowers must pay a <strong>liquidity premium<\/strong> that grows with maturity. The forward rate equals the expected future spot rate plus this premium. So an upward-sloping curve can appear even if rates are expected to be flat, or even to fall slightly, as long as the premium is large enough. Only a large expected fall in rates produces a downward-sloping curve. This matches the analyst's view, so C is correct.<\/li><li><strong>Segmented markets theory.<\/strong> Each maturity segment has its own supply and demand from borrowers and lenders with preferred maturities, and yields in each segment are set independently. An upward slope means demand for long-term funds is high relative to supply compared with the short-term segment.<\/li><li><strong>Preferred habitat theory.<\/strong> Like segmented markets, but investors will leave their preferred maturity if the extra yield is enough, so premiums can be positive or negative.<\/li><\/ul>\n<p>A is wrong because the pure expectations theory assumes no risk or liquidity premiums. Under that theory, a curve that is upward sloping because of preferences, while rates are expected to be unchanged, cannot occur. Preferences for short maturities are the basis of the liquidity preference theory, not pure expectations.<\/p>\n<p>B is wrong because it mixes up the theories. The liquidity premium belongs to the liquidity preference theory. Segmented markets explains yields through supply and demand within each maturity segment, not through a premium tied to maturity.<\/p>"
+      },
+      {
+        id: 20,
+        ref: 207,
+        category: "Matrix pricing of an illiquid bond",
+        stem: "<p>A portfolio manager must value a privately placed, unrated 4-year bond issued by Kraków Components. It pays a 5.00% annual coupon, and its next coupon is exactly one year away. The bond has not traded, so she uses matrix pricing with two actively traded bonds of issuers with the same credit quality, both with annual coupons:<\/p>\n<ul><li>3-year bond, 4.00% coupon, price 98.50 per 100 of par<\/li><li>5-year bond, 5.50% coupon, price 100.80 per 100 of par<\/li><\/ul>\n<p>Using linear interpolation, the price of the Kraków Components bond per 100 of par is <em>closest<\/em> to:<\/p>",
+        options: [
+          "99.65",
+          "100.25",
+          "101.63"
+        ],
+        correct: 1,
+        explanation: "<p>Matrix pricing values a bond that does not trade by using the <em>yields<\/em> (not the prices) of comparable bonds with similar credit quality and maturity. The steps are: (1) find the yield to maturity of each comparable bond, (2) interpolate those yields to the maturity of the bond being valued, (3) discount the bond's cash flows at the interpolated yield.<\/p>\n<p>Step 1, yields of the comparables (solve with a calculator):<\/p>\n<div class=\"math-block\">98.50 = <span class=\"frac\"><span class=\"frac-num\">4<\/span><span class=\"frac-den\">(1+y<sub>3<\/sub>)<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">4<\/span><span class=\"frac-den\">(1+y<sub>3<\/sub>)<sup>2<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">104<\/span><span class=\"frac-den\">(1+y<sub>3<\/sub>)<sup>3<\/sup><\/span><\/span> ⇒ y<sub>3<\/sub> ≈ 4.546%<\/div>\n<div class=\"math-block\">100.80 = Σ<sub>t=1<\/sub><sup>4<\/sup> <span class=\"frac\"><span class=\"frac-num\">5.5<\/span><span class=\"frac-den\">(1+y<sub>5<\/sub>)<sup>t<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">105.5<\/span><span class=\"frac-den\">(1+y<sub>5<\/sub>)<sup>5<\/sup><\/span><\/span> ⇒ y<sub>5<\/sub> ≈ 5.314%<\/div>\n<p>Step 2, interpolate. Four years is halfway between three and five years:<\/p>\n<div class=\"math-block\">y<sub>4<\/sub> = 4.546% + <span class=\"frac\"><span class=\"frac-num\">4-3<\/span><span class=\"frac-den\">5-3<\/span><\/span> × (5.314% - 4.546%) ≈ 4.930%<\/div>\n<p>Step 3, price the 4-year 5% bond at 4.930%:<\/p>\n<div class=\"math-block\">P = <span class=\"frac\"><span class=\"frac-num\">5<\/span><span class=\"frac-den\">1.0493<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">5<\/span><span class=\"frac-den\">1.0493<sup>2<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">5<\/span><span class=\"frac-den\">1.0493<sup>3<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">105<\/span><span class=\"frac-den\">1.0493<sup>4<\/sup><\/span><\/span> ≈ 100.25<\/div>\n<p>The bond's coupon (5.00%) is slightly above its required yield (4.93%), so it should price slightly above par, which is a quick sanity check.<\/p>\n<p>A averages the two <em>prices<\/em>: <span class=\"mi\">(98.50 + 100.80)/2 = 99.65<\/span>. Prices depend on each bond's coupon, so they cannot be interpolated; only yields can. Notice it even puts the bond below par although its coupon exceeds the interpolated yield.<\/p>\n<p>C discounts the bond at the 3-year yield of 4.546% (taking the nearest comparable instead of interpolating). Using too low a yield for a longer bond overstates its price.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 217,
+        category: "Convertible bonds",
+        stem: "<p>A 5-year convertible corporate bond has a par value of $1,000, a conversion price of $40, and currently trades at $1,180. The issuer's common stock trades at $42 per share, and an otherwise identical non-convertible (straight) bond from the same issuer trades at $960.<\/p>\n<p>The bond's market conversion premium ratio is <em>closest<\/em> to:<\/p>",
+        options: [
+          "11.02%",
+          "12.38%",
+          "22.92%"
+        ],
+        correct: 1,
+        explanation: "<p>Start with the conversion ratio, which is the number of common shares received upon converting one bond:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Conversion ratio<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Par value<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Conversion price<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1,000<\/span><span class=\"frac-den\">40<\/span><\/span> = 25<span class=\"mtext\"> shares<\/span><\/div>\n<p>From the conversion ratio, compute the <strong>market conversion price<\/strong>—the effective price paid per share if an investor buys the convertible bond at its market price and immediately converts it:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Market conversion price<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Market price of convertible bond<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Conversion ratio<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1,180<\/span><span class=\"frac-den\">25<\/span><\/span> = 47.20<\/div>\n<p>The <strong>market conversion premium per share<\/strong> is the excess of the market conversion price over the current market price of the stock:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Market conversion premium per share<\/span> = 47.20 - 42.00 = 5.20<\/div>\n<p>Expressing this premium as a percentage of the <strong>current share price<\/strong> gives the <strong>market conversion premium ratio<\/strong>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Market conversion premium ratio<\/span> = <span class=\"frac\"><span class=\"frac-num\">5.20<\/span><span class=\"frac-den\">42.00<\/span><\/span> = 0.1238 = 12.38%<\/div>\n<p>Equivalently, using bond-level values: the conversion value is <span class=\"mi\">25 × 42 = 1,050<\/span> (which exceeds the $960 straight value, so the bond's minimum value is $1,050), and the percentage premium of the bond's market price over its conversion value is <span class=\"mi\">(1,180 - 1,050) / 1,050 = 130 / 1,050 = 12.38%<\/span>.<\/p>\n<p>A divides the $5.20 market conversion premium per share by the $47.20 market conversion price (equivalently <span class=\"mi\">130 / 1,180 = 11.02%<\/span>) instead of the $42.00 current stock price. The market conversion premium ratio always uses the current share price (or conversion value) in the denominator.<\/p>\n<p>C computes the <strong>premium over straight value<\/strong>: <span class=\"mi\">(1,180 - 960) / 960 = 22.92%<\/span>. That metric measures the downside risk to the straight-bond floor rather than the market conversion premium ratio.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 307,
+        category: "Bond price quotes",
+        stem: "<p>A dealer quotes a corporate bond at 96.40. Relative to its par amount, the bond is most likely trading:<\/p>",
+        options: [
+          "at a premium.",
+          "at par.",
+          "at a discount."
+        ],
+        correct: 2,
+        explanation: "<p>A bond quotation is a percentage of par. A quote below 100 means the bond is trading at a discount to par. A quote above 100 is a premium, and 100 is par.<\/p>"
+      },
+      {
+        id: 23,
+        ref: 321,
+        category: "Key rate duration and non-parallel yield curve shifts",
+        stem: "<p>A 10-year fixed-rate corporate bond has an effective duration of 7.60, decomposed into three key rate durations along the benchmark par curve:<\/p>\n<ul><li>2-year key rate duration (<span class=\"mi\"><span class=\"mtext\">KeyRateDur<\/span><sub>2<\/sub><\/span>): 0.80<\/li><li>5-year key rate duration (<span class=\"mi\"><span class=\"mtext\">KeyRateDur<\/span><sub>5<\/sub><\/span>): 2.10<\/li><li>10-year key rate duration (<span class=\"mi\"><span class=\"mtext\">KeyRateDur<\/span><sub>10<\/sub><\/span>): 4.70<\/li><\/ul>\n<p>Suppose the benchmark yield curve undergoes a non-parallel steepening twist: the 2-year par rate falls by 30 bps, the 5-year par rate rises by 15 bps, and the 10-year par rate rises by 45 bps. Ignoring convexity, the approximate percentage change in the bond's full price is <em>closest<\/em> to:<\/p>",
+        options: [
+          "−0.76%",
+          "−2.19%",
+          "−2.67%"
+        ],
+        correct: 1,
+        explanation: "<p>Key rate duration (partial duration) measures a bond's price sensitivity to a shift at a single maturity point on the benchmark yield curve while holding all other key rates constant. For a non-parallel shift, the approximate percentage change in full price is the sum of each key rate duration times its corresponding rate change (with a negative sign):<\/p>\n<div class=\"math-block\">%Δ PV<sup><span class=\"mtext\">Full<\/span><\/sup> ≈ -(<span class=\"mtext\">KeyRateDur<\/span><sub>2<\/sub> Δ r<sub>2<\/sub> + <span class=\"mtext\">KeyRateDur<\/span><sub>5<\/sub> Δ r<sub>5<\/sub> + <span class=\"mtext\">KeyRateDur<\/span><sub>10<\/sub> Δ r<sub>10<\/sub>)<\/div>\n<p>Substituting <span class=\"mi\">Δ r<sub>2<\/sub> = -0.0030<\/span>, <span class=\"mi\">Δ r<sub>5<\/sub> = +0.0015<\/span>, and <span class=\"mi\">Δ r<sub>10<\/sub> = +0.0045<\/span>:<\/p>\n<div class=\"math-block\">%Δ PV<sup><span class=\"mtext\">Full<\/span><\/sup> ≈ -[0.80(-0.0030) + 2.10(0.0015) + 4.70(0.0045)] = -(-0.00240 + 0.00315 + 0.02115) = -0.02190 = -2.19%<\/div>\n<p>Notice that the 30 bps drop in the 2-year rate <em>increases<\/em> the bond's value by <span class=\"mi\">+0.240%<\/span>, partially offsetting the price declines from the 5-year (<span class=\"mi\">-0.315%<\/span>) and 10-year (<span class=\"mi\">-2.115%<\/span>) rate increases.<\/p>\n<p>Option A (−0.76%) misapplies the overall effective duration of 7.60 to the simple average of the three rate changes, <span class=\"mi\">(-30 + 15 + 45)/3 = +10<span class=\"mtext\"> bps<\/span><\/span>, giving <span class=\"mi\">-7.60 × 0.0010 = -0.76%<\/span>; effective duration assumes a <em>parallel<\/em> shift and misses that the bond's sensitivity is heavily concentrated at the 10-year point. Option C (−2.67%) gets the sign wrong on the 2-year rate drop, treating it as a <span class=\"mi\">-0.240%<\/span> price loss instead of a <span class=\"mi\">+0.240%<\/span> gain (<span class=\"mi\">-0.240% - 0.315% - 2.115% = -2.67%<\/span>).<\/p>"
+      },
+      {
+        id: 24,
+        ref: 331,
+        category: "Capital-indexed inflation-linked bonds and deflation floor",
+        stem: "<p>A US Treasury Inflation-Protected Security (TIPS) with a par value of $1,000, an annual real coupon rate of 4.0% paid semiannually, and exactly one year (two semiannual periods) remaining to maturity currently has an inflation-adjusted principal of $1,000.00. Over the first six-month period, the Consumer Price Index (CPI) increases by 2.0%. Over the second six-month period, the economy enters deflation and the CPI falls by 6.0%. The final semiannual coupon payment and the principal repayment at maturity are <em>closest<\/em> to:<\/p>",
+        options: [
+          "$19.18 and $958.80.",
+          "$19.18 and $1,000.00.",
+          "$20.00 and $1,000.00."
+        ],
+        correct: 1,
+        explanation: "<p>US TIPS are capital-indexed inflation-linked bonds: the real coupon rate stays fixed (here <span class=\"mi\">4.0% / 2 = 2.0%<\/span> per six-month period), while the bond's principal is adjusted each period for realized inflation or deflation.<\/p>\n<p><strong>Step 1: Compute the inflation-adjusted principal after each six-month period.<\/strong><\/p>\n<div class=\"math-block\"><span class=\"mtext\">Adjusted Principal<\/span><sub>0.5<\/sub> = 1,000.00 × (1 + 0.02) = 1,020.00<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Adjusted Principal<\/span><sub>1.0<\/sub> = 1,020.00 × (1 - 0.06) = 958.80<\/div>\n<p><strong>Step 2: Compute the final semiannual coupon payment.<\/strong> Each semiannual coupon equals half the annual real coupon rate multiplied by that period's inflation-adjusted principal—even when deflation pushes the adjusted principal below original par:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Final Coupon<\/span> = <span class=\"frac\"><span class=\"frac-num\">0.04<\/span><span class=\"frac-den\">2<\/span><\/span> × 958.80 = 19.176 ≈ 19.18<\/div>\n<p><strong>Step 3: Apply the TIPS deflation floor to principal repayment at maturity.<\/strong> Unlike interim and final coupons, the principal repaid at maturity on a US TIPS is protected by a non-negative deflation (par) floor, so the investor receives the greater of the inflation-adjusted principal or original par value:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Principal at Maturity<\/span> = <span class=\"mtext\">max<\/span>(1,000.00,  958.80) = 1,000.00<\/div>\n<p>Therefore, the final coupon is $19.18 and the maturity principal repayment is $1,000.00, making Option B correct.<\/p>\n<p>Option A correctly computes the deflation-adjusted coupon of $19.18 but forgets the par deflation floor on the principal repaid at maturity, erroneously using $958.80.<\/p>\n<p>Option C correctly applies the $1,000.00 deflation floor to maturity principal but mistakenly applies that floor to the coupon payment as well (or ignores principal indexing on coupons), computing <span class=\"mi\">0.02 × 1,000.00 = 20.00<\/span>.<\/p>"
+      },
+      {
+        id: 25,
+        ref: 369,
+        category: "Money duration and price value of a basis point",
+        stem: "<p>A portfolio manager holds €20 million par of a corporate bond that pays coupons semiannually. The bond's yield to maturity is 5.00% (stated annually, semiannual compounding), its annual Macaulay duration is 6.56, and its full price is 102.50 per 100 of par. Which pair best describes the position's price value of a basis point (PVBP) and the estimated change in its value if the yield rises by 25 basis points?<\/p>",
+        options: [
+          "PVBP of €12,800; value change of −€320,000",
+          "PVBP of €13,120; value change of −€328,000",
+          "PVBP of €13,448; value change of −€336,200"
+        ],
+        correct: 1,
+        explanation: "<p>First convert Macaulay duration to modified duration, using the yield per period (5.00% / 2 = 2.5%):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">ModDur<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">MacDur<\/span><\/span><span class=\"frac-den\">1 + r/m<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">6.56<\/span><span class=\"frac-den\">1.025<\/span><\/span> = 6.40<\/div>\n<p>Duration measures apply to the market value of the position, which uses the <strong>full<\/strong> price, not par:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Market value<\/span> = 20,000,000 × 1.025 = €20,500,000<\/div>\n<p>Money duration is modified duration times the full market value, and PVBP is money duration times one basis point:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">MoneyDur<\/span> = 6.40 × 20,500,000 = €131,200,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">PVBP<\/span> = 131,200,000 × 0.0001 = €13,120<\/div>\n<p>For a 25 bp rise, the duration estimate is <span class=\"mi\">-<span class=\"mtext\">MoneyDur<\/span> × Δ y<\/span>:<\/p>\n<div class=\"math-block\">Δ V ≈ -131,200,000 × 0.0025 = -€328,000<\/div>\n<p>(Equivalently, <span class=\"mi\">25 × 13,120 = 328,000<\/span>. Convexity would make the actual loss slightly smaller, but the question asks for the duration estimate.)<\/p>\n<ul><li>A uses the right modified duration but applies it to par (€20,000,000) instead of the full market value: <span class=\"mi\">6.40 × 20,000,000 × 0.0001 = €12,800<\/span> and <span class=\"mi\">-€320,000<\/span>.<\/li><li>C skips the conversion and uses Macaulay duration as if it measured price sensitivity: <span class=\"mi\">6.56 × 20,500,000 × 0.0001 = €13,448<\/span> and <span class=\"mi\">-€336,200<\/span>. Macaulay duration is a weighted-average time to cash flows; it must be divided by <span class=\"mi\">1 + r/m<\/span> to give the percentage price change per unit change in yield.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "07-fixed-income.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">The replacement questions taken from saequus/cfa-level1-eval v1.1.0 are AI-written and were reviewed by the owner. Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

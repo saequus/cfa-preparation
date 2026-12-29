@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Equity Investments: Practice Quiz (24 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Equity Investments: Practice Quiz</h1>
+          <p>24 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 24 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (24 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 24</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 24</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 24 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 24</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 24</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 24 CFA Level I Equity Investments practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 2,
+        category: "Gordon growth model",
+        stem: "<p>A company just paid a dividend of $2.00 per share. Dividends are expected to grow at a constant 4% a year, and the required return on equity is 9%. Using the Gordon growth model, the intrinsic value per share today is closest to:<\/p>",
+        options: [
+          "$40.00",
+          "$41.60",
+          "$43.26"
+        ],
+        correct: 1,
+        explanation: "<p>The Gordon growth model values a stock using next year's dividend:<\/p>\n<div class=\"math-block\">V<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">D<sub>1<\/sub><\/span><span class=\"frac-den\">r - g<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">D<sub>0<\/sub>(1+g)<\/span><span class=\"frac-den\">r - g<\/span><\/span><\/div>\n<p><span class=\"mi\">D<sub>1<\/sub> = 2.00 × 1.04 = 2.08<\/span>, so <span class=\"mi\">V<sub>0<\/sub> = 2.08 / 0.05 = 41.60<\/span>. Option A plugs in the dividend just paid (<span class=\"mi\">D<sub>0<\/sub><\/span>) instead of <span class=\"mi\">D<sub>1<\/sub><\/span>, which is the most common slip. Option C grows the dividend one year too many by using <span class=\"mi\">D<sub>2<\/sub><\/span>.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 18,
+        category: "Return on a margin purchase",
+        stem: "<p>An investor buys 1,000 shares at $40 on margin. Initial margin is 40%, the call money rate is 6% a year, commission is $0.05 per share on both the purchase and the sale, and the stock pays a $0.80 dividend during the year. Exactly one year later the investor sells at $46. The return on the investor's equity is closest to:<\/p>",
+        options: [
+          "26.8%",
+          "32.8%",
+          "42.5%"
+        ],
+        correct: 1,
+        explanation: "<ul><li>Equity invested: <span class=\"mi\">16,000 + 50 = $16,050<\/span>, because the commission is paid from the investor's own cash.<\/li><li>Loan: $24,000, so interest is $1,440.<\/li><li>Ending equity: <span class=\"mi\">45,950 + 800 - 24,000 - 1,440 = $21,310<\/span><\/li><\/ul>\n<div class=\"math-block\">HPR = 21,310 / 16,050 - 1 ≈ 32.8%<\/div>\n<p>Without margin, the return would be 17%. Borrowing 2.5 times the equity magnifies the gain, and the interest and commissions take back part of it. A charges interest on the whole $40,000 position instead of just the $24,000 loan. C ignores interest and commissions entirely.<\/p>"
+      },
+      {
+        id: 3,
+        ref: 28,
+        category: "Price-weighted index and a stock split",
+        stem: "<p>A price-weighted index has three stocks. At the end of Day 0 their prices are X $60, Y $30 and Z $90, and the divisor is 3. After the close on Day 0, Stock X does a 3-for-1 split and the index provider adjusts the divisor. At the end of Day 1 the prices are X $22 (post-split), Y $33 and Z $87. The index's price return for Day 1 is closest to:<\/p>",
+        options: [
+          "1.43%",
+          "3.33%",
+          "5.56%"
+        ],
+        correct: 0,
+        explanation: "<p>A price-weighted index is the sum of prices divided by a divisor. When a stock splits, the divisor is changed so the index level doesn't move. Before the split the index is <span class=\"mi\">180 / 3 = 60<\/span>. After the split, X is worth $20, so the price sum is 140, and the new divisor solves <span class=\"mi\">140 / d = 60<\/span>, which gives <span class=\"mi\">d = 2.3333<\/span>. On Day 1 the price sum is <span class=\"mi\">22 + 33 + 87 = 142<\/span>, so the index is <span class=\"mi\">142 / 2.3333 = 60.857<\/span>. The return is:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">60.857<\/span><span class=\"frac-den\">60<\/span><\/span> - 1 = 1.43%<\/div>\n<p>This is the same as <span class=\"mi\">142/140 - 1<\/span>. The key point is that after the split, X has a third of its old weight in the index. B and C come from using the wrong weights or ignoring the divisor change.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 38,
+        category: "EV/EBITDA relative valuation",
+        stem: "<p>An analyst values Kestrel Corp. using comparable companies, whose average EV/EBITDA multiple is 8.0×. Kestrel's figures are:<\/p>\n<ul><li>EBITDA: $180 million<\/li><li>Market value of debt: $400 million<\/li><li>Preferred stock: $100 million<\/li><li>Cash and short-term investments: $150 million<\/li><li>Shares outstanding: 40 million<\/li><\/ul>\n<p>Kestrel's implied value per share is:<\/p>",
+        options: [
+          "$19.75",
+          "$27.25",
+          "$29.75"
+        ],
+        correct: 1,
+        explanation: "<p>Enterprise value (EV) is the value of the whole business to everyone who finances it, less cash: <span class=\"mi\">EV = <span class=\"mtext\">equity<\/span> + <span class=\"mtext\">debt<\/span> + <span class=\"mtext\">preferred<\/span> - <span class=\"mtext\">cash<\/span><\/span>. To get back to common equity, reverse each step.<\/p>\n<ol><li>Implied EV: <span class=\"mi\">8.0 × 180 = 1,440<\/span><\/li><li>Common equity: <span class=\"mi\">1,440 - 400 - 100 + 150 = 1,090<\/span><\/li><li>Per share: <span class=\"mi\">1,090 / 40 = $27.25<\/span><\/li><\/ol>\n<p>Cash gets added back because EV is measured net of cash, and the shareholders own that cash on top of the operating business. Preferred stock has a claim ahead of common shareholders, so it's subtracted just like debt. A subtracts cash instead of adding it. C forgets to subtract the preferred stock.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 48,
+        category: "Justified P/E from fundamentals",
+        stem: "<p>Veltra Inc. just reported EPS of $4.00, and its stock trades at $84.00. It pays out 40% of earnings as dividends and expects to keep a 15% ROE indefinitely. Investors require an 11% return. Which choice best states Veltra's justified trailing P/E and the valuation conclusion?<\/p>",
+        options: [
+          "20.0, so the stock is overvalued",
+          "21.8, so the stock is undervalued",
+          "8.5, so the stock is overvalued"
+        ],
+        correct: 1,
+        explanation: "<p>Retention is <span class=\"mi\">b = 0.60<\/span>, so sustainable growth is <span class=\"mi\">g = 0.60 × 15% = 9%<\/span>. The justified trailing P/E from the Gordon growth model is:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">P<sub>0<\/sub><\/span><span class=\"frac-den\">E<sub>0<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">(1-b)(1+g)<\/span><span class=\"frac-den\">r-g<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.40 × 1.09<\/span><span class=\"frac-den\">0.11 - 0.09<\/span><\/span> = 21.8<\/div>\n<p>The actual trailing P/E is <span class=\"mi\">84 / 4.00 = 21.0<\/span>, which is below 21.8, so the stock looks undervalued (implied price about $87.20).<\/p>\n<p>A is the justified <em>forward<\/em> P/E (<span class=\"mi\">0.40 / 0.02 = 20<\/span>), which should be compared with price over next year's EPS, not trailing. Mixing the two flips the conclusion. C calculates growth with the payout ratio instead of retention.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 58,
+        category: "Multistage dividend discount model",
+        stem: "<p>Kestrel Industries just paid a dividend of <span class=\"mi\">D<sub>0<\/sub> = $2.00<\/span>. Dividends are expected to grow at 15% a year for three years, then at a constant 5% forever. The required return is 11%. What is the intrinsic value per share today, to the nearest cent?<\/p>",
+        options: [
+          "$41.51",
+          "$44.53",
+          "$45.36"
+        ],
+        correct: 2,
+        explanation: "<p>Start with the high-growth dividends: <span class=\"mi\">D<sub>1<\/sub> = 2.300<\/span>, <span class=\"mi\">D<sub>2<\/sub> = 2.645<\/span>, <span class=\"mi\">D<sub>3<\/sub> = 3.0418<\/span>. The terminal value at Year 3 uses the <em>next<\/em> dividend, <span class=\"mi\">D<sub>4<\/sub> = 3.0418 × 1.05 = 3.1938<\/span>, so <span class=\"mi\">P<sub>3<\/sub> = 3.1938/0.06 = 53.23<\/span>.<\/p>\n<p>Now discount everything at 11%. The three dividends are worth 2.072, 2.147 and 2.224 today, and <span class=\"mi\">P<sub>3<\/sub><\/span> is worth <span class=\"mi\">53.23/1.11<sup>3<\/sup> = 38.922<\/span>. The total is about <strong>$45.36<\/strong>.<\/p>\n<p>B plugs <span class=\"mi\">D<sub>3<\/sub><\/span> instead of <span class=\"mi\">D<sub>4<\/sub><\/span> into the Gordon formula, which understates the terminal value. A gets the terminal value right but discounts it four periods instead of three. Because the Gordon formula with <span class=\"mi\">D<sub>4<\/sub><\/span> gives the price at <span class=\"mi\">t = 3<\/span>, you discount it with <span class=\"mi\">1.11<sup>3<\/sup><\/span>.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 68,
+        category: "Forms of market efficiency",
+        stem: "<p>A risk-adjusted study of one equity market finds three things:<\/p>\n<ol><li>Trading rules based only on past prices and volume earn no abnormal returns after costs.<\/li><li>Stocks with large positive earnings surprises keep earning abnormal returns for several weeks after the public announcement.<\/li><li>Corporate insiders earn abnormal returns on their trades.<\/li><\/ol>\n<p>Which conclusion is most consistent with these findings?<\/p>",
+        options: [
+          "The market is weak-form efficient but neither semi-strong-form nor strong-form efficient.",
+          "The market is semi-strong-form efficient. Earnings news is public, so only the insider result shows inefficiency.",
+          "The market fails only the strong form. Weak-form efficiency implies semi-strong-form efficiency, so the drift must reflect risk."
+        ],
+        correct: 0,
+        explanation: "<p>The forms are nested. Strong-form efficiency implies semi-strong, and semi-strong implies weak, but not the other way around. Finding 1 fits weak-form efficiency. Finding 2 is post-earnings-announcement drift: prices adjust slowly to <em>public<\/em> news, which rejects semi-strong efficiency. Finding 3 rejects strong-form efficiency, which has already failed once semi-strong fails.<\/p>\n<p>B is wrong because the news being public is exactly why the drift breaks semi-strong efficiency. C reverses the nesting, and the study already adjusts for risk.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 78,
+        category: "Industry life cycle",
+        stem: "<p>An analyst covering residential solar installers notes the following:<\/p>\n<ul><li>Demand is still growing, but the growth rate has dropped sharply over the last two years.<\/li><li>Many firms entered during the boom, so there's a lot of spare capacity.<\/li><li>Price competition is intensifying, and margins across the industry are falling.<\/li><li>Several smaller installers have gone bankrupt or been bought by rivals.<\/li><\/ul>\n<p>Which life-cycle stage best describes this industry?<\/p>",
+        options: [
+          "Growth",
+          "Shakeout",
+          "Mature"
+        ],
+        correct: 1,
+        explanation: "<p>The shakeout stage sits between growth and maturity. Demand growth slows, and the capacity built during the boom becomes excess supply. Firms then fight for market share by cutting prices, profits fall, and weaker players fail or get bought. Every detail in the question fits that stage.<\/p>\n<p>A is wrong because in the growth stage, demand is rising quickly and new customers are plentiful. Firms can grow without taking share from each other, so price competition is mild and profits tend to rise. C is wrong because a mature industry has little or no growth and has already consolidated into a few established firms. Its capacity roughly matches demand, and prices are fairly stable. Here, consolidation is still underway.<\/p>\n<p>The usual trap is reading \"growth is slowing\" as \"mature\" and missing the overcapacity and exits that signal a shakeout.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 88,
+        category: "Residual income valuation",
+        stem: "<p>An analyst forecasts next year's EPS at €5.00 and the dividend at €1.50. Book value per share today is €40.00, and the required return on equity is 10%. Residual income is expected to fall to zero after Year 1. The stock's intrinsic value today is closest to:<\/p>",
+        options: [
+          "€40.91",
+          "€43.50",
+          "€50.00"
+        ],
+        correct: 0,
+        explanation: "<p>Residual income in Year 1 is EPS minus the charge for equity capital: <span class=\"mi\">RI<sub>1<\/sub> = 5.00 - 0.10 × 40.00 = 1.00<\/span>. With no residual income after that, intrinsic value is current book value plus the present value of that single residual income:<\/p>\n<div class=\"math-block\">V<sub>0<\/sub> = 40.00 + <span class=\"frac\"><span class=\"frac-num\">1.00<\/span><span class=\"frac-den\">1.10<\/span><\/span> = 40.91<\/div>\n<p>As a check under the clean-surplus relation, <span class=\"mi\">B<sub>1<\/sub> = 40 + 5 - 1.50 = 43.50<\/span>, so <span class=\"mi\">V<sub>0<\/sub> = (1.50 + 43.50)/1.10 = 40.91<\/span> as well.<\/p>\n<p>B is Year-1 book value, not today's price. C capitalizes the €1 of residual income forever (<span class=\"mi\">40 + 1/0.10<\/span>), which the vignette rules out.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 98,
+        category: "Valuing a share with EV/EBITDA",
+        stem: "<p>An analyst values Kestrel AG against comparable companies, whose median EV/EBITDA is 8.0×. Kestrel's forecast EBITDA is €150 million. It has €400 million of debt, €50 million of cash, €30 million of preferred stock at market value and €20 million of noncontrolling interest. It has 40 million common shares outstanding. What's the estimated value per common share?<\/p>",
+        options: [
+          "€17.50",
+          "€20.00",
+          "€21.25"
+        ],
+        correct: 1,
+        explanation: "<p>Enterprise value (EV) is what the whole firm is worth to all its capital providers: <span class=\"mi\">8.0 × 150 = €1,200<\/span>M.<\/p>\n<p>To get from EV to the common equity, take out every claim that isn't common equity, meaning debt, preferred stock and noncontrolling interest. Then add back cash, because EV is measured net of cash:<\/p>\n<div class=\"math-block\">1,200 - 400 - 30 - 20 + 50 = €800<span class=\"mtext\">M<\/span><\/div>\n<p>That works out to <span class=\"mi\">800/40 = €20.00<\/span> per share.<\/p>\n<p>A subtracts the cash instead of adding it back, which gives €700M. C forgets the preferred stock and the noncontrolling interest, which gives €850M.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 108,
+        category: "Index return calculation and weighting",
+        stem: "<p>An index holds three stocks. Over one year:<\/p>\n<ul><li>Stock X: price rises from €50 to €55, 10M shares, dividend of €1.00 per share<\/li><li>Stock Y: price falls from €20 to €18, 50M shares, dividend of €0.50 per share<\/li><li>Stock Z: price rises from €100 to €104, 4M shares, no dividend<\/li><\/ul>\n<p>What is the index's market-capitalization-weighted total return for the year, closest to?<\/p>",
+        options: [
+          "−1.79%",
+          "+0.05%",
+          "+2.83%"
+        ],
+        correct: 1,
+        explanation: "<p>Market-cap weights use market values at the start of the period: X €500M, Y €1,000M and Z €400M, for a total of €1,900M.<\/p>\n<p>The combined change in market value is <span class=\"mi\">+50 - 100 + 16 = -€34M<\/span>, and dividends total <span class=\"mi\">10 + 25 = €35M<\/span>. The total return is <span class=\"mi\">(-34 + 35)/1,900 ≈ +0.05%<\/span>.<\/p>\n<p>Y dominates because it's more than half the index. Its 10% price drop nearly wipes out the gains on X and Z. But its 2.5% dividend yield, on that large weight, lifts the total return just above zero.<\/p>\n<p>A is the cap-weighted price return, <span class=\"mi\">-34/1,900<\/span>, which leaves out dividends. C is the equal-weighted total return, the simple average of 12%, −7.5% and 4%, which ignores Y's weight.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 118,
+        category: "Single-stage FCFE valuation",
+        stem: "<p>An analyst values Brenna AG with a constant-growth free cash flow to equity (FCFE) model. Data for the year just ended, in € millions: net income 120, depreciation and amortization 40, fixed capital investment 70, investment in working capital 15, and net borrowing 25. FCFE is expected to grow at 4% a year indefinitely, and the required return on equity is 10%. Brenna has 50 million shares outstanding. The intrinsic value per share is closest to:<\/p>",
+        options: [
+          "€33.33",
+          "€26.00",
+          "€34.67"
+        ],
+        correct: 2,
+        explanation: "<p>FCFE is the cash available to shareholders after the company pays for its capital spending and working capital and after net debt flows:<\/p>\n<div class=\"math-block\">FCFE = NI + D&amp;A - FCInv - WCInv + <span class=\"mtext\">Net borrowing<\/span><\/div>\n<p><span class=\"mi\">FCFE<sub>0<\/sub> = 120 + 40 - 70 - 15 + 25 = €100<\/span>M. The single-stage model works like the Gordon growth model, but it uses <em>next year's<\/em> FCFE:<\/p>\n<div class=\"math-block\">V<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">FCFE<sub>0<\/sub>(1+g)<\/span><span class=\"frac-den\">r - g<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">100 × 1.04<\/span><span class=\"frac-den\">0.10 - 0.04<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">104<\/span><span class=\"frac-den\">0.06<\/span><\/span> = €1,733.3<span class=\"mtext\">M<\/span><\/div>\n<p>Per share: <span class=\"mi\">1,733.3 / 50 = €34.67<\/span>. Because FCFE goes to shareholders, you discount it at the cost of equity, not WACC. The model also assumes that net borrowing of this size can continue as the company grows.<\/p>\n<p>A divides the <em>current<\/em> FCFE by <span class=\"mi\">r - g<\/span> and skips the growth step (<span class=\"mi\">100/0.06/50<\/span>). B leaves out net borrowing, which gives <span class=\"mi\">FCFE = 75<\/span> and <span class=\"mi\">75 × 1.04 / 0.06 / 50 = €26.00<\/span>. That is closer to an FCFF-style cash flow, but it is still discounted at the cost of equity, so it mixes two different frameworks.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 128,
+        category: "Margin call price on a short sale",
+        stem: "<p>An investor sells short 1,000 shares of Kampinos SA at €60.00. The broker requires an initial margin of 50% and a maintenance margin of 30%. Both are measured as equity divided by the current market value of the shorted shares. The short sale proceeds and the initial margin stay in the account as cash and earn no interest. Shortly after the sale, Kampinos pays a dividend of €1.50 per share, which the broker charges to the investor's account. The share price above which the investor will receive a margin call is closest to:<\/p>",
+        options: [
+          "€68.08",
+          "€69.23",
+          "€70.50"
+        ],
+        correct: 0,
+        explanation: "<p>In a short sale the account holds cash (the sale proceeds plus the investor's initial margin), and the liability is the obligation to buy back the shares at the current price. Equity rises when the price falls and shrinks when the price rises.<\/p>\n<p><strong>Cash in the account:<\/strong> proceeds €60,000 + initial margin <span class=\"mi\">50% × 60,000 =<\/span> €30,000 = €90,000. The short seller must pay the lender any dividend, so cash falls by <span class=\"mi\">1,000 × 1.50 =<\/span> €1,500 to €88,500.<\/p>\n<p><strong>Margin call condition<\/strong>, with <span class=\"mi\">P<\/span> the share price:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Equity<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Value of short position<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">88,500 - 1,000P<\/span><span class=\"frac-den\">1,000P<\/span><\/span> = 0.30<\/div>\n<div class=\"math-block\">88,500 = 1.30 × 1,000P   ⇒   P = <span class=\"frac\"><span class=\"frac-num\">88.50<\/span><span class=\"frac-den\">1.30<\/span><\/span> = 68.08<\/div>\n<p>Without a dividend, the general short-sale formula is <span class=\"mi\">P = P<sub>0<\/sub>(1 + IM)/(1 + MM)<\/span>. Compare it with the long-position formula <span class=\"mi\">P = P<sub>0<\/sub>(1 - IM)/(1 - MM)<\/span>, which gives a trigger <em>below<\/em> the purchase price.<\/p>\n<p>B (€69.23) is <span class=\"mi\">60 × 1.5 / 1.3<\/span>, which ignores the dividend. A short seller is responsible for paying out dividends on the borrowed shares, and that payment reduces equity and lowers the trigger price. C (€70.50) includes the dividend but measures maintenance margin against the <em>initial<\/em> position value: <span class=\"mi\">88,500 - 1,000P = 0.30 × 60,000<\/span>. The ratio must use the <em>current<\/em> market value of the shorted shares, which grows as the price rises.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 138,
+        category: "Limit order book and order execution",
+        stem: "<p>The limit order book for Varta Industrial shares on a continuous order-driven exchange shows the following standing orders:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Bids (buy)<\/th><th>Size<\/th><th>Asks (sell)<\/th><th>Size<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">€19.95<\/td><td>500<\/td><td>€20.05<\/td><td>300<\/td><\/tr><tr><td class=\"row-head\">€19.90<\/td><td>1,000<\/td><td>€20.10<\/td><td>800<\/td><\/tr><tr><td class=\"row-head\">€19.85<\/td><td>2,000<\/td><td>€20.20<\/td><td>1,500<\/td><\/tr><\/tbody><\/table><\/div>\n<p>A trader then submits a day order to <strong>buy 1,000 shares with a limit price of €20.10<\/strong>. Assuming no other orders arrive, which statement best describes the outcome?<\/p>",
+        options: [
+          "All 1,000 shares are bought at €20.10; the best ask afterwards is €20.10.",
+          "All 1,000 shares are bought at an average price of €20.085; the best ask afterwards is €20.20.",
+          "All 1,000 shares are bought at an average price of €20.085; the best ask afterwards is €20.10, for 100 shares."
+        ],
+        correct: 2,
+        explanation: "<p>A <strong>limit order<\/strong> sets the worst price the trader will accept: for a buy, the maximum. A buy limit at or above the best ask is <strong>marketable<\/strong> and executes at once against standing sell orders. Order-driven markets match orders by <strong>price priority<\/strong> (best price first, then time priority at the same price), and a trade executes at the price of the <strong>standing<\/strong> order, so the incoming buyer gets any better price that is available.<\/p>\n<p><strong>Walking the book.<\/strong> The best ask is €20.05 for 300 shares, which is within the limit, so 300 shares fill there. The next level is €20.10 for 800 shares, still within the limit, so the remaining 700 shares fill there. The €20.20 level is above the limit and is not touched.<\/p>\n<div class=\"math-block\"><span class=\"mbar\">P<\/span> = <span class=\"frac\"><span class=\"frac-num\">300 × 20.05 + 700 × 20.10<\/span><span class=\"frac-den\">1,000<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">6,015 + 14,070<\/span><span class=\"frac-den\">1,000<\/span><\/span> = €20.085<\/div>\n<p><strong>The book afterwards.<\/strong> The €20.05 level is gone and 800 − 700 = 100 shares remain at €20.10, which becomes the new best ask. The best bid stays at €19.95, so the market is now €19.95 bid / €20.10 offered (the spread widened from €0.10 to €0.15). Nothing is left of the buy order to rest in the book.<\/p>\n<p>A treats the limit price as the execution price; the limit is only a ceiling, and the first 300 shares trade at the better €20.05. B gets the average right but assumes the whole €20.10 level was consumed, overlooking the 100 shares still offered there.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 148,
+        category: "Share repurchase effects on book value per share and ROE",
+        stem: "<p>Vistula Brands has 50 million shares outstanding, shareholders' equity of €500 million and net income of €60 million. Its shares trade at €20, a price-to-book ratio of 2.0. Vistula uses €100 million of cash, which currently earns 3% pre-tax interest, to repurchase 5 million shares at the market price. The tax rate is 25%, operating income is unaffected, and ROE is measured on the post-repurchase equity. Ignoring retained earnings for the year, Vistula's book value per share and ROE after the buyback are closest to:<\/p>",
+        options: [
+          "Book value per share €8.89; ROE 14.4%",
+          "Book value per share €10.00; ROE 12.8%",
+          "Book value per share €8.89; ROE 15.0%"
+        ],
+        correct: 0,
+        explanation: "<p>A buyback reduces equity by the <strong>price paid<\/strong>, not by the book value of the shares retired. Paying €20 for shares carried at €10 of book value each takes €100 million out of equity:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">BVPS<\/span> = <span class=\"frac\"><span class=\"frac-num\">500 - 100<\/span><span class=\"frac-den\">50 - 5<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">400<\/span><span class=\"frac-den\">45<\/span><\/span> = €8.89<\/div>\n<p>When shares are repurchased above book value, book value per share <strong>falls<\/strong> (it would rise if the P/B ratio were below 1).<\/p>\n<p>Net income also changes, because the cash used no longer earns interest. The forgone after-tax interest is <span class=\"mi\">100 × 3% × (1 - 0.25) = €2.25<\/span> million, so net income falls to €57.75 million:<\/p>\n<div class=\"math-block\">ROE = <span class=\"frac\"><span class=\"frac-num\">57.75<\/span><span class=\"frac-den\">400<\/span><\/span> = 14.4%<\/div>\n<p>ROE rises from 12.0% (60/500) because equity shrinks by more, proportionally, than income. EPS also rises, from €1.20 to <span class=\"mi\">57.75 / 45 = €1.28<\/span>, but the higher ROE and EPS come with higher financial leverage, not better operations.<\/p>\n<p>B removes only the book value of the repurchased shares (<span class=\"mi\">5 × €10 = €50<\/span> million), which leaves equity at €450 million and BVPS unchanged at €10.00. C gets BVPS right but ignores the interest income lost on the cash used, so it overstates ROE at 15.0%.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 158,
+        category: "Present value of growth opportunities",
+        stem: "<p>Narew Industrial just reported earnings per share of €5.00 for the year that has ended. It retains 50% of its earnings and expects to earn a 14% return on equity on reinvested capital indefinitely. Its required return on equity is 10%. Assuming the constant-growth dividend discount model applies, the present value of Narew's growth opportunities (PVGO) per share is closest to:<\/p>",
+        options: [
+          "€29.83",
+          "€35.67",
+          "€39.17"
+        ],
+        correct: 1,
+        explanation: "<p>A share's value can be split into the value of its current earnings as a perpetuity with no growth and the value added by future reinvestment:<\/p>\n<div class=\"math-block\">V<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">E<sub>1<\/sub><\/span><span class=\"frac-den\">r<\/span><\/span> + <span class=\"mtext\">PVGO<\/span><\/div>\n<p>First find the growth rate from the sustainable growth formula, <span class=\"mi\">g = b × ROE = 0.50 × 14% = 7%<\/span>. Next-year figures are <span class=\"mi\">E<sub>1<\/sub> = 5.00 × 1.07 = €5.35<\/span> and <span class=\"mi\">D<sub>1<\/sub> = 0.50 × 5.35 = €2.675<\/span>.<\/p>\n<div class=\"math-block\">V<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">D<sub>1<\/sub><\/span><span class=\"frac-den\">r - g<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">2.675<\/span><span class=\"frac-den\">0.10 - 0.07<\/span><\/span> = €89.17    <span class=\"frac\"><span class=\"frac-num\">E<sub>1<\/sub><\/span><span class=\"frac-den\">r<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">5.35<\/span><span class=\"frac-den\">0.10<\/span><\/span> = €53.50<\/div>\n<div class=\"math-block\"><span class=\"mtext\">PVGO<\/span> = 89.17 - 53.50 = €35.67<\/div>\n<p>PVGO is positive because ROE (14%) is above the required return (10%): every euro retained earns more than shareholders require. If ROE equalled <span class=\"mi\">r<\/span>, PVGO would be zero and the payout policy would not affect value; if ROE were below <span class=\"mi\">r<\/span>, retaining earnings would destroy value. Here PVGO is about 40% of the share price, so a large part of Narew's value depends on its growth prospects, which is also why its justified forward P/E (<span class=\"mi\">89.17 / 5.35 = 16.7×<\/span>) is well above <span class=\"mi\">1/r = 10×<\/span>.<\/p>\n<p>A uses the current dividend <span class=\"mi\">D<sub>0<\/sub> = €2.50<\/span> instead of <span class=\"mi\">D<sub>1<\/sub><\/span> in the numerator (<span class=\"mi\">2.50/0.03 = €83.33<\/span>; <span class=\"mi\">83.33 - 53.50 = €29.83<\/span>). C uses current earnings for the no-growth value (<span class=\"mi\">E<sub>0<\/sub>/r = €50.00<\/span>; <span class=\"mi\">89.17 - 50.00 = €39.17<\/span>); the no-growth perpetuity must use next year's earnings, <span class=\"mi\">E<sub>1<\/sub><\/span>, to be consistent with the DDM value.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 168,
+        category: "Valuing cumulative preferred stock with a fixed redemption date and dividends in arrears",
+        stem: "<p>Halden SE has cumulative preferred shares with a par value of €100 and an annual dividend of 7% of par, paid at the end of each year. The shares must be redeemed at par in exactly 5 years. Because of a temporary cash shortage, Halden skipped the last two annual dividends; it has announced that the €14 of dividends in arrears will be paid in one year, together with that year's regular dividend, and that all later dividends will be paid on schedule. Investors require a 9% annual return on these shares. The value of one preferred share today is closest to:<\/p>",
+        options: [
+          "€90.62",
+          "€92.22",
+          "€105.06"
+        ],
+        correct: 2,
+        explanation: "<p>A non-callable, non-convertible preferred share with a fixed redemption date is valued like a bond: the present value of the fixed dividends plus the present value of the redemption price, discounted at the required return. Because the shares are <strong>cumulative<\/strong>, the skipped dividends remain an obligation and must be paid before any common dividend, so the €14 of arrears is an extra cash flow at the end of Year 1.<\/p>\n<p>Regular dividends of €7 for 5 years plus €100 at redemption, at 9%:<\/p>\n<div class=\"math-block\">V<sub>regular<\/sub> = 7 × <span class=\"frac\"><span class=\"frac-num\">1 - 1.09<sup>-5<\/sup><\/span><span class=\"frac-den\">0.09<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">100<\/span><span class=\"frac-den\">1.09<sup>5<\/sup><\/span><\/span> = 7 × 3.8897 + 64.9931 = 27.2276 + 64.9931 = 92.2207<\/div>\n<p>Dividends in arrears received at the end of Year 1:<\/p>\n<div class=\"math-block\">V<sub>arrears<\/sub> = <span class=\"frac\"><span class=\"frac-num\">14<\/span><span class=\"frac-den\">1.09<\/span><\/span> = 12.8440<\/div>\n<div class=\"math-block\">V<sub>0<\/sub> = 92.2207 + 12.8440 = 105.06<\/div>\n<p>The share is worth more than par even though the 7% dividend rate is below the 9% required return, because of the €14 catch-up payment it is owed.<\/p>\n<p>A is wrong: <span class=\"mi\">7/0.09 + 12.84 = 77.78 + 12.84 = 90.62<\/span> values the regular dividends as a <strong>perpetuity<\/strong>. That formula (<span class=\"mi\">D/r<\/span>) is only for perpetual preferred shares; these shares are redeemed at par in 5 years, and that redemption must be valued instead.<\/p>\n<p>B is wrong: €92.22 values the regular dividends and the redemption correctly but <strong>ignores the arrears<\/strong>. With cumulative preferred, missed dividends accumulate and are owed to the holders; they would be lost only for non-cumulative preferred.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 180,
+        category: "Justified price-to-book multiple from ROE, required return and sustainable growth",
+        stem: "<p>An analyst is valuing Halden ASA with a justified price-to-book approach. Halden's current book value per share is €30.00, and its forecast earnings per share for next year are €4.20. Management expects to keep a 40% dividend payout ratio indefinitely, and the analyst expects Halden's return on equity to remain at its forecast level. The required return on Halden's equity is 11%.<\/p>\n<p>Using the justified P/B multiple, Halden's intrinsic value per share is closest to:<\/p>",
+        options: [
+          "€34.62.",
+          "€46.67.",
+          "€64.62."
+        ],
+        correct: 2,
+        explanation: "<p>The justified P/B multiple comes from the Gordon growth model rewritten with ROE. Because <span class=\"mi\">E<sub>1<\/sub> = ROE × B<sub>0<\/sub><\/span> and <span class=\"mi\">D<sub>1<\/sub> = E<sub>1<\/sub> × (1-b)<\/span>, where <span class=\"mi\">b<\/span> is the retention ratio:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">P<sub>0<\/sub><\/span><span class=\"frac-den\">B<sub>0<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">ROE - g<\/span><span class=\"frac-den\">r - g<\/span><\/span> = 1 + <span class=\"frac\"><span class=\"frac-num\">ROE - r<\/span><span class=\"frac-den\">r - g<\/span><\/span><\/div>\n<p><strong>Step 1: ROE.<\/strong> <span class=\"mi\">ROE = E<sub>1<\/sub> / B<sub>0<\/sub> = 4.20 / 30.00 = 14%<\/span>.<\/p>\n<p><strong>Step 2: sustainable growth.<\/strong> The retention ratio is <span class=\"mi\">b = 1 - 0.40 = 0.60<\/span>, so <span class=\"mi\">g = b × ROE = 0.60 × 14% = 8.4%<\/span>.<\/p>\n<p><strong>Step 3: justified P/B and value.<\/strong><\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">P<sub>0<\/sub><\/span><span class=\"frac-den\">B<sub>0<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.14 - 0.084<\/span><span class=\"frac-den\">0.11 - 0.084<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.056<\/span><span class=\"frac-den\">0.026<\/span><\/span> = 2.1538  ⇒  V<sub>0<\/sub> = 2.1538 × 30.00 = €64.62<\/div>\n<p>Check with the dividend discount model: <span class=\"mi\">D<sub>1<\/sub> = 0.40 × 4.20 = €1.68<\/span> and <span class=\"mi\">V<sub>0<\/sub> = 1.68 / (0.11 - 0.084) = €64.62<\/span>, the same answer. The second form of the formula shows the intuition: a firm earning exactly its cost of equity is worth book value (<span class=\"mi\">P/B = 1<\/span>), and Halden trades at a premium because <span class=\"mi\">ROE &gt; r<\/span> and that excess return is reinvested and grows.<\/p>\n<p>A uses only the excess-return term <span class=\"mi\">(ROE - r)/(r - g) = 0.03/0.026 = 1.1538<\/span> and forgets the \"1 +\" that represents the book value itself: <span class=\"mi\">1.1538 × 30 = €34.62<\/span>.<\/p>\n<p>B computes growth with the <strong>payout<\/strong> ratio instead of the retention ratio: <span class=\"mi\">g = 0.40 × 14% = 5.6%<\/span>, giving <span class=\"mi\">P/B = (0.14 - 0.056)/(0.11 - 0.056) = 1.5556<\/span> and <span class=\"mi\">V<sub>0<\/sub> = €46.67<\/span>. Growth comes from the earnings that are retained, not from the ones paid out.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 194,
+        category: "H-model for a firm with linearly declining growth",
+        stem: "<p>An analyst is valuing a company whose earnings and dividends have been growing at 16% a year. She expects growth to decline linearly over the next 6 years to a long-run rate of 5%, which she expects to continue indefinitely. The company just paid a dividend of €2.40 per share, and the required return on equity is 11%.<\/p>\n<p>Using the H-model, the value per share today is closest to:<\/p>",
+        options: [
+          "€42.00.",
+          "€55.20.",
+          "€68.40."
+        ],
+        correct: 1,
+        explanation: "<p>The H-model is an approximation to a two-stage dividend discount model. Instead of growth dropping suddenly from the high rate to the long-run rate, it assumes growth falls in a straight line from <span class=\"mi\">g<sub>S<\/sub><\/span> to <span class=\"mi\">g<sub>L<\/sub><\/span> over a transition period of <span class=\"mi\">2H<\/span> years. <span class=\"mi\">H<\/span> is half the length of that period, so here <span class=\"mi\">H = 6/2 = 3<\/span>. The value is the Gordon growth value at the long-run rate plus the extra value from the above-normal growth during the transition:<\/p>\n<div class=\"math-block\">V<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">D<sub>0<\/sub>(1 + g<sub>L<\/sub>) + D<sub>0<\/sub> × H × (g<sub>S<\/sub> - g<sub>L<\/sub>)<\/span><span class=\"frac-den\">r - g<sub>L<\/sub><\/span><\/span><\/div>\n<div class=\"math-block\">V<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">2.40 × 1.05 + 2.40 × 3 × (0.16 - 0.05)<\/span><span class=\"frac-den\">0.11 - 0.05<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">2.52 + 0.792<\/span><span class=\"frac-den\">0.06<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">3.312<\/span><span class=\"frac-den\">0.06<\/span><\/span> = €55.20<\/div>\n<p>The first term, <span class=\"mi\">D<sub>0<\/sub>(1 + g<sub>L<\/sub>)<\/span>, is the dividend expected next year <em>if<\/em> growth were already at the long-run rate. The second term adds the extra dividends from growth above <span class=\"mi\">g<sub>L<\/sub><\/span>. Because growth declines linearly, the extra growth averages about half of the initial gap over the transition, which is why <span class=\"mi\">H<\/span>, half the transition length, is used. The H-model slightly understates the value from a full two-stage model with a linear decline, but the error is small for realistic inputs.<\/p>\n<p>A, €42.00, is the Gordon growth value using only the long-run growth rate, <span class=\"mi\">2.52 / 0.06 = 42.00<\/span>. It ignores the extra value from the high growth that fades over the next 6 years.<\/p>\n<p>C, €68.40, uses <span class=\"mi\">H = 6<\/span>, the full transition length, instead of half of it: <span class=\"mi\">(2.52 + 2.40 × 6 × 0.11) / 0.06 = 4.104 / 0.06 = €68.40<\/span>. This roughly doubles the extra-growth term.<\/p>\n<p>(Another common slip is to grow <span class=\"mi\">D<sub>0<\/sub><\/span> at the high rate: <span class=\"mi\">2.40 × 1.16 = 2.784<\/span> gives <span class=\"mi\">(2.784 + 0.792) / 0.06 = €59.60<\/span>. The formula uses <span class=\"mi\">1 + g<sub>L<\/sub><\/span>.)<\/p>"
+      },
+      {
+        id: 20,
+        ref: 206,
+        category: "Porter's five forces",
+        stem: "<p>An analyst is assessing the pricing power of producers in the European containerboard (packaging paper) industry. Her notes:<\/p>\n<ul><li>Four producers control about 85% of industry capacity.<\/li><li>The product is largely undifferentiated and is sold mainly on price to large packaging converters that negotiate annual contracts and can switch suppliers easily.<\/li><li>Mills have very high fixed costs and are profitable only when run near full capacity; after recent capacity additions, industry utilization is 82%.<\/li><li>Demand grows about 1% a year.<\/li><li>Closing a mill requires large environmental remediation and severance payments, so owners tend to keep weak mills running.<\/li><li>A new mill costs more than €1 billion and takes three years to build.<\/li><\/ul>\n<p>Which conclusion is <em>most<\/em> consistent with Porter's five forces framework?<\/p>",
+        options: [
+          "Producers' pricing power is likely weak, because excess capacity in a high-fixed-cost commodity industry with slow growth, high exit barriers and powerful buyers encourages price competition despite the high concentration and high barriers to entry.",
+          "Producers' pricing power is likely strong, because the high exit barriers discourage new firms from entering the industry.",
+          "Producers' pricing power is likely strong, because the high concentration and the high cost of building a new mill outweigh the other forces."
+        ],
+        correct: 0,
+        explanation: "<p>Porter's framework judges industry profitability by five forces: the threat of new entrants, the threat of substitutes, the bargaining power of buyers, the bargaining power of suppliers, and the intensity of rivalry among existing competitors. Concentration and entry barriers both help incumbents, but they are not sufficient on their own. Here the other forces are strongly negative:<\/p>\n<ul><li><strong>Rivalry is intense.<\/strong> High fixed costs plus 18% spare capacity give every producer a strong incentive to cut prices to fill its mills, because any price above variable cost contributes to fixed costs. An undifferentiated product means buyers choose on price, so a price cut wins volume quickly. Slow demand growth makes it a zero-sum game for market share instead of everyone growing with the market.<\/li><li><strong>High exit barriers worsen rivalry.<\/strong> Because closing a mill is so costly, weak capacity is not removed, so the overcapacity persists and continues to pressure prices.<\/li><li><strong>Buyer power is high.<\/strong> A few large converters buy in volume, negotiate annually, and face low switching costs for a commodity product.<\/li><\/ul>\n<p>The positive forces (four-firm concentration of 85% and €1 billion entry costs) limit new competition, but they cannot prevent incumbents from competing away margins when capacity is idle and the product is a commodity. That is why capital-intensive commodity industries with high concentration (paper, steel, airlines, cement in downturns) often still show weak, cyclical pricing.<\/p>\n<p>B confuses barriers to <em>exit<\/em> with barriers to <em>entry<\/em>. High exit barriers keep existing capacity in the industry and intensify rivalry; they say nothing directly about new entrants and are a negative for pricing power.<\/p>\n<p>C points to genuine positives, but treats concentration and entry barriers as decisive. Concentration only tends to reduce rivalry when products are differentiated, capacity is tight and firms have little to gain from price cuts, none of which holds here.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 216,
+        category: "Asset-based valuation",
+        stem: "<p>Alderbrook Manufacturing Ltd. is a distressed industrial firm whose board is evaluating an orderly break-up liquidation. An analyst gathers the following balance sheet data (in $ millions) as of the valuation date:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Balance Sheet Item<\/th><th>Carrying Value ($M)<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Cash and cash equivalents<\/td><td>12.0<\/td><\/tr><tr><td class=\"row-head\">Accounts receivable (net)<\/td><td>28.0<\/td><\/tr><tr><td class=\"row-head\">Inventory<\/td><td>45.0<\/td><\/tr><tr><td class=\"row-head\">Property, plant, and equipment (net)<\/td><td>110.0<\/td><\/tr><tr><td class=\"row-head\">Goodwill<\/td><td>25.0<\/td><\/tr><tr><td class=\"row-head\"><strong>Total assets<\/strong><\/td><td><strong>220.0<\/strong><\/td><\/tr><tr><td class=\"row-head\">Total liabilities<\/td><td>118.0<\/td><\/tr><tr><td class=\"row-head\">Preferred stock (non-convertible)<\/td><td>20.0<\/td><\/tr><tr><td class=\"row-head\">Common shareholders' equity<\/td><td>82.0<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The analyst estimates the following liquidation realizations:<\/p>\n<ul><li>Cash is realizable at 100% of carrying value.<\/li><li>Accounts receivable are collectible at 85% of carrying value.<\/li><li>Inventory can be liquidated at 70% of carrying value.<\/li><li>Property, plant, and equipment has an appraised liquidation value of $92.0 million.<\/li><li>Goodwill has no realizable value in liquidation.<\/li><li>All liabilities will be settled at carrying value, and preferred shareholders hold a liquidation preference of $22.0 million that must be paid in full before common shareholders receive any distribution.<\/li><\/ul>\n<p>Alderbrook has 10.0 million common shares outstanding. Based on an asset-based valuation, the estimated liquidation value per common share is <em>closest<\/em> to:<\/p>",
+        options: [
+          "$1.93",
+          "$2.13",
+          "$4.43"
+        ],
+        correct: 0,
+        explanation: "<p>In an asset-based valuation (specifically, liquidation value), common equity value equals the estimated realizable value of tangible and separable assets minus the settlement value of all senior claims—both liabilities and the liquidation preference of preferred stock.<\/p>\n<p><strong>Step 1: estimate total realizable asset value.<\/strong><\/p>\n<ul><li>Cash: $12.0 million (<span class=\"mi\">12.0 × 100%<\/span>)<\/li><li>Accounts receivable: $23.8 million (<span class=\"mi\">28.0 × 85%<\/span>)<\/li><li>Inventory: $31.5 million (<span class=\"mi\">45.0 × 70%<\/span>)<\/li><li>PP&amp;E: $92.0 million<\/li><li>Goodwill: $0.0 million (goodwill is non-separable and has no standalone value in liquidation)<\/li><\/ul>\n<div class=\"math-block\"><span class=\"mtext\">Total realizable assets<\/span> = 12.0 + 23.8 + 31.5 + 92.0 + 0 = 159.3<span class=\"mtext\"> million<\/span><\/div>\n<p><strong>Step 2: deduct senior claims and divide by common shares.<\/strong><\/p>\n<div class=\"math-block\"><span class=\"mtext\">Liquidation value to common equity<\/span> = 159.3 - 118.0 - 22.0 = 19.3<span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">Liquidation value per common share<\/span> = <span class=\"frac\"><span class=\"frac-num\">19.3<\/span><span class=\"frac-den\">10.0<\/span><\/span> = 1.93<\/div>\n<p>B deducts the preferred stock's <em>book value<\/em> ($20.0 million) rather than its contractual <em>liquidation preference<\/em> ($22.0 million), giving <span class=\"mi\">(159.3 - 118.0 - 20.0) / 10.0 = 2.13<\/span> per share. In a liquidation, preferred shareholders are entitled to their liquidation preference before common shareholders receive anything.<\/p>\n<p>C fails to write off the $25.0 million of goodwill, giving <span class=\"mi\">(159.3 + 25.0 - 118.0 - 22.0) / 10.0 = 4.43<\/span> per share. Unlike separable intangibles (such as patents or trademarks that can be sold individually), goodwill cannot be realized in a break-up liquidation and must be excluded.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 320,
+        category: "Index rebalancing, reconstitution, and weighting biases",
+        stem: "<p>An investment committee is comparing three equity indexes covering the same 100 large-cap stocks: a market-capitalization-weighted index, an equal-weighted index, and a fundamentally weighted index (weighted by trailing five-year average earnings). After a sustained rally in high-P/E growth stocks, which of the following statements about index management is <em>most<\/em> accurate?<\/p>",
+        options: [
+          "At the scheduled rebalancing date, both the equal-weighted index and the fundamentally weighted index will trim positions in stocks whose prices rose faster than their target weights, producing a contrarian rebalance.",
+          "Because a market-capitalization-weighted index automatically adjusts constituent weights as share prices move, it requires more frequent rebalancing than an equal-weighted index to curb concentration in outperforming stocks.",
+          "Index reconstitution—adding or removing constituent securities—is unique to market-capitalization-weighted indexes because price drift in equal-weighted indexes is already corrected through periodic rebalancing."
+        ],
+        correct: 0,
+        explanation: "<p>Rebalancing adjusts the weights of <em>existing<\/em> constituent securities back to their target weights. In an equal-weighted index, stocks that outperform grow above the <span class=\"mi\">1/N<\/span> target weight, so at rebalancing the index sells winners and buys laggards (a contrarian rebalance). In a fundamentally weighted index (weighted by earnings, sales, or book value rather than market price), stocks whose market prices rise faster than their fundamentals—such as high-P/E growth stocks during a rally—drift above their fundamental target weights; rebalancing trims them and adds to lower-multiple stocks, creating a contrarian, value-tilted rebalance.<\/p>\n<p>Option B is incorrect: automatic weight adjustment is precisely why market-capitalization-weighted indexes require <em>less<\/em> rebalancing (lower turnover), not more, and they do not rebalance to cap winners—instead, they exhibit a momentum tilt as outperforming stocks grow to larger weights. Option C is incorrect: reconstitution (adding or removing securities due to mergers, delistings, or changes in eligibility criteria) applies to <em>all<\/em> index weighting methods, not just market-capitalization-weighted indexes.<\/p>"
+      },
+      {
+        id: 23,
+        ref: 330,
+        category: "Depository receipts and global registered shares",
+        stem: "<p>A European industrial manufacturer wants its common shares to be accessible to US investors. An analyst compares three cross-border equity structures: an unsponsored American Depository Receipt (ADR), a sponsored Level III ADR, and a Global Registered Share (GRS). Which of the following statements is <em>most accurate<\/em>?<\/p>",
+        options: [
+          "In an unsponsored ADR, the foreign issuer is directly involved in the issuance and the ADR holders retain the same voting rights as direct shareholders.",
+          "A sponsored Level III ADR allows the foreign issuer to raise new equity capital on a US exchange and requires full SEC registration and financial reporting.",
+          "A Global Registered Share is issued by a depository bank in each target market, so shares bought on one exchange must be converted through that bank before being sold on another exchange."
+        ],
+        correct: 1,
+        explanation: "<p>Cross-border equity structures differ in issuer involvement, voting rights, capital-raising ability, and how shares trade across markets.<\/p>\n<p>A <strong>sponsored Level III ADR<\/strong> is the highest tier of ADR program: it lists on a major US exchange (such as the NYSE or Nasdaq), allows the foreign issuer to <strong>raise new equity capital<\/strong> through a US public offering, and requires full SEC registration and ongoing financial reporting (US GAAP or IFRS). By contrast, Level I ADRs trade over the counter without raising capital, Level II ADRs list on a US exchange without raising new capital, and Rule 144A ADRs raise capital only privately from qualified institutional buyers. Thus, Option B is correct.<\/p>\n<p>Option A reverses the rules for sponsored and unsponsored ADRs. In an <strong>unsponsored ADR<\/strong>, a depository bank creates the receipts without the foreign company's direct involvement, and the <strong>depository bank<\/strong> (not the ADR investor) retains the voting rights. Only in a <strong>sponsored ADR<\/strong> is the issuer directly involved with investors holding the same voting rights as direct shareholders.<\/p>\n<p>Option C confuses a Global Registered Share with a depository receipt. A <strong>Global Registered Share (GRS)<\/strong> is an ordinary share issued directly by the company (not by a depository bank) that trades on multiple exchanges worldwide in different currencies. Because it is the exact same security everywhere, a GRS bought on one exchange can be sold directly on another exchange with no conversion required.<\/p>"
+      },
+      {
+        id: 24,
+        ref: 368,
+        category: "Company analysis",
+        stem: "<p>An analyst is building a 2027 revenue forecast for Norvik Appliances AG. The domestic appliance industry had sales of €5.0 billion in 2026. The analyst expects 2027 real GDP growth of 2.0% and inflation of 2.5%, and expects industry sales to grow 1.5 percentage points faster than <strong>nominal<\/strong> GDP. Norvik held a 12.0% market share in 2026, and after a new product launch the analyst expects its share to rise to 12.6% in 2027. Using the \"growth relative to GDP\" and market-share approach, Norvik's forecast 2027 revenue is <em>closest to<\/em>:<\/p>",
+        options: [
+          "€636.3 million",
+          "€652.1 million",
+          "€668.1 million"
+        ],
+        correct: 2,
+        explanation: "<p>The top-down revenue forecast has three steps: forecast nominal GDP growth, forecast industry growth relative to it, then apply the company's expected market share.<\/p>\n<p>Nominal GDP growth combines real growth and inflation:<\/p>\n<div class=\"math-block\">g<sub><span class=\"mtext\">nominal<\/span><\/sub> = (1.020)(1.025) - 1 = 4.55%<\/div>\n<p>Industry sales grow 1.5 percentage points faster:<\/p>\n<div class=\"math-block\">g<sub><span class=\"mtext\">industry<\/span><\/sub> = 4.55% + 1.50% = 6.05%<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Industry sales<\/span><sub>2027<\/sub> = 5,000 × 1.0605 = €5,302.5<span class=\"mtext\"> million<\/span><\/div>\n<p>Apply the expected 2027 market share, not the 2026 share:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Norvik revenue<\/span><sub>2027<\/sub> = 5,302.5 × 0.126 = €668.1<span class=\"mtext\"> million<\/span><\/div>\n<p>(The simple additive approximation <span class=\"mi\">2.0% + 2.5% = 4.5%<\/span> gives <span class=\"mi\">5,000 × 1.060 × 0.126 = €667.8<\/span> million, so it doesn't change the answer.)<\/p>\n<ul><li>A uses the right industry forecast but keeps the 2026 market share: <span class=\"mi\">5,302.5 × 0.120 = €636.3<\/span> million. The whole point of the share forecast is that Norvik grows faster than its industry.<\/li><li>B builds industry growth on <strong>real<\/strong> GDP instead of nominal GDP: <span class=\"mi\">5,000 × 1.035 × 0.126 = €652.1<\/span> million. Revenue is a nominal amount, so inflation must be included.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "06-equity-investments.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Alternative Investments: Practice Quiz (23 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Alternative Investments: Practice Quiz</h1>
+          <p>23 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 23 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (23 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 23</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 23</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 23 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 23</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 23</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 23 CFA Level I Alternative Investments practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 21,
+        category: "Hedge fund fees with a high-water mark",
+        stem: "<p>A hedge fund charges a 2% management fee on end-of-year assets and a 20% incentive fee. The incentive fee is calculated after the management fee and only on gains above the high-water mark, with no hurdle rate. The investor's stake was worth $100 million at the start of the year. Because of losses last year, the high-water mark is $110 million. This year the fund earns a gross return of 25%. The investor's net return is closest to:<\/p>",
+        options: [
+          "18.0%",
+          "19.5%",
+          "20.0%"
+        ],
+        correct: 2,
+        explanation: "<p>The stake is worth 125 at year-end before fees. The management fee is <span class=\"mi\">2% × 125 = 2.5<\/span>. The incentive fee only applies to value above the high-water mark, after the management fee: <span class=\"mi\">20% × (125 - 2.5 - 110) = 2.5<\/span>. Total fees are 5.0, so the investor ends with 120, a net return of 20.0%.<\/p>\n<p>A ignores the high-water mark and charges the incentive fee on the whole gain. The high-water mark is there so investors don't pay twice for recovering the same losses. B respects the high-water mark but calculates the incentive fee before taking out the management fee. Whether the incentive is \"net of\" or \"independent of\" the management fee is a classic exam trap.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 31,
+        category: "Commodity futures returns",
+        stem: "<p>An investor holds a fully collateralized long position in crude oil futures for a year. The spot price goes from $70.00 to $73.50. At the end of the year the investor rolls the position: the expiring contract settles at $73.50 and the next contract is bought at $75.00. The cash collateral earns 3.0% over the year. Using the CFA Program's breakdown of spot, roll and collateral returns, the total return for the year is closest to:<\/p>",
+        options: [
+          "2.96%",
+          "5.96%",
+          "10.04%"
+        ],
+        correct: 1,
+        explanation: "<p>The total return has three parts.<\/p>\n<ul><li>Spot return: <span class=\"mi\">(73.50 - 70.00)/70.00 = 5.00%<\/span><\/li><li>Roll return: <span class=\"mi\">(73.50 - 75.00)/73.50 = -2.04%<\/span>. The curve is in contango, so rolling means selling the cheaper near contract and buying the more expensive far one, which gives a negative roll return.<\/li><li>Collateral return: 3.00%<\/li><\/ul>\n<p>The total is <span class=\"mi\">5.00 - 2.04 + 3.00 = 5.96%<\/span>. A leaves out the interest on the collateral. C treats the roll return as positive, as if the curve were in backwardation. Only backwardation, with the later contract cheaper, gives a positive roll return.<\/p>"
+      },
+      {
+        id: 3,
+        ref: 41,
+        category: "Real estate direct capitalization",
+        stem: "<p>An analyst values an office building with the direct capitalization method. Next year's figures are:<\/p>\n<ul><li>Gross potential rent: $1,200,000<\/li><li>Vacancy and collection loss: 5% of gross potential rent<\/li><li>Operating expenses: $380,000<\/li><li>Depreciation: $90,000<\/li><li>Mortgage interest: $150,000<\/li><\/ul>\n<p>A comparable building nearby just sold for $15,000,000 and is expected to generate net operating income (NOI) of $975,000. What is the estimated value of the office building?<\/p>",
+        options: [
+          "$8,000,000",
+          "$11,692,308",
+          "$12,615,385"
+        ],
+        correct: 1,
+        explanation: "<p>First, get the cap rate from the comparable sale: <span class=\"mi\">975,000 / 15,000,000 = 6.5%<\/span>. Next, build the building's NOI. Effective gross income is <span class=\"mi\">1,200,000 × 0.95 = 1,140,000<\/span>, and subtracting operating expenses gives NOI of <span class=\"mi\">760,000<\/span>. The value is <span class=\"mi\">760,000 / 0.065 = $11,692,308<\/span>.<\/p>\n<p>NOI is measured before depreciation, which is a non-cash charge, and before financing costs like interest. That's because the cap rate values the property itself, regardless of how it's financed. A subtracts depreciation and interest, and C ignores the vacancy loss.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 51,
+        category: "Carried interest and clawback",
+        stem: "<p>A private equity fund has $100 million of committed capital, all called and invested: $50 million in Deal X and $50 million in Deal Y. Carried interest is 20% of profits with no hurdle rate. Carry is paid deal by deal (an American waterfall), and a clawback is based on whole-of-fund profit. Deal X exits first for $80 million, and the general partner (GP) takes carry then. Deal Y later exits for $30 million, and the fund winds up. How much must the GP return to the limited partners (LPs) under the clawback?<\/p>",
+        options: [
+          "$0",
+          "$6.0 million",
+          "$4.0 million"
+        ],
+        correct: 2,
+        explanation: "<p>Under the deal-by-deal waterfall, the GP took <span class=\"mi\">20% × 30 = $6.0<\/span> million of carry when Deal X exited.<\/p>\n<p>Across the whole fund, proceeds are $110 million against $100 million invested. That's a $10 million profit, so the GP is entitled to only $2.0 million of carry.<\/p>\n<p>The clawback recovers the excess: <span class=\"mi\">6.0 - 2.0 = $4.0<\/span> million.<\/p>\n<p>A ignores the clawback. B returns all of the GP's carry, but the fund still made a profit overall, so the GP keeps 20% of it.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 61,
+        category: "REIT valuation using NAV",
+        stem: "<p>An analyst is valuing Harbor Logistics REIT with the net asset value (NAV) approach. Its net operating income (NOI) over the last 12 months was $45.0 million, and it's expected to grow 4% next year. The market cap rate for comparable industrial properties is 6.0%. The REIT holds $30 million of cash and receivables, has $350 million of total debt and $20 million of other liabilities, and has 20 million shares outstanding. NAV per share is closest to:<\/p>",
+        options: [
+          "$20.50",
+          "$22.00",
+          "$23.00"
+        ],
+        correct: 1,
+        explanation: "<p>Direct capitalization divides <em>next year's<\/em> NOI by the cap rate. Next year's NOI is <span class=\"mi\">45.0 × 1.04 = 46.8<\/span> million, so the property is worth <span class=\"mi\">46.8 / 0.06 = 780<\/span> million. NAV adds the other tangible assets and subtracts <em>all<\/em> liabilities: <span class=\"mi\">780 + 30 - 350 - 20 = 440<\/span> million. That's $22.00 per share.<\/p>\n<p>A capitalizes trailing NOI instead of next year's. C leaves out the $20 million of other liabilities.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 71,
+        category: "A \"1 or 30\" hedge fund fee",
+        stem: "<p>A hedge fund starts the year with $500 million in assets. It charges a \"1 or 30\" fee: the investor pays the greater of a 1% management fee on beginning assets or 30% of the alpha over the benchmark. This year the fund earns 12% gross, and the benchmark returns 6%. What is the investor's net return?<\/p>",
+        options: [
+          "9.2%",
+          "10.2%",
+          "11.0%"
+        ],
+        correct: 1,
+        explanation: "<ul><li>The gross gain is <span class=\"mi\">0.12 × 500 = $60<\/span>M.<\/li><li>Alpha is <span class=\"mi\">6% × 500 = $30<\/span>M, and 30% of that is $9M.<\/li><li>The 1% management fee would be $5M.<\/li><\/ul>\n<p>The fee is the <em>greater<\/em> of the two, not their sum, so it's $9M. The net gain is $51M, and <span class=\"mi\">51/500 = 10.2%<\/span>.<\/p>\n<p>A stacks both fees: <span class=\"mi\">60 - 14 = 46<\/span>, which gives 9.2%. That's how a \"2 and 20\" fee works, not this one. C charges only the 1% fee, even though the alpha-based fee is bigger here. The point of this structure is that the manager earns more than a flat fee only by beating the benchmark.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 81,
+        category: "The venture capital method",
+        stem: "<p>A VC fund plans to invest €4 million today in a start-up. It expects to exit in 5 years at a company value of €60 million and requires a 40% annual return. Assuming no further financing rounds, the ownership stake the fund should ask for is closest to:<\/p>",
+        options: [
+          "35.9%",
+          "6.7%",
+          "55.9%"
+        ],
+        correct: 0,
+        explanation: "<p>The VC method discounts the exit value at the fund's required return to get today's post-money valuation. The fund's stake is its investment divided by that post-money value.<\/p>\n<ul><li>The discount factor is <span class=\"mi\">1.40<sup>5<\/sup> = 5.37824<\/span>.<\/li><li>The post-money value is <span class=\"mi\">60/5.37824 = €11.16<\/span> million, so the pre-money value is €7.16 million.<\/li><li>The stake is <span class=\"mi\">4/11.16 = 35.9%<\/span>.<\/li><\/ul>\n<p>B divides by the undiscounted exit value, which ignores both the time value of money and the risk built into the 40% rate. C divides by the pre-money value. The stake has to be measured against the company's value after the fund's cash goes in.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 91,
+        category: "Appraisal smoothing",
+        stem: "<p>A private real estate fund reports appraisal-based quarterly returns. Its reported annualized standard deviation is 6%, its correlation with global equities is 0.15, and its Sharpe ratio is 1.10. After “desmoothing” the returns, an analyst estimates annualized standard deviation at 15%. Assume the average return and risk-free rate are unchanged. The adjusted Sharpe ratio is closest to:<\/p>",
+        options: [
+          "0.44",
+          "1.10",
+          "2.75"
+        ],
+        correct: 0,
+        explanation: "<p>Appraisals respond slowly to market changes, smoothing reported returns. This typically understates volatility and correlation with listed markets, making risk-adjusted performance and diversification benefits look better than they are.<\/p>\n<p>The reported Sharpe ratio implies an annual excess return of <span class=\"mi\">1.10 × 6% = 6.6%<\/span>. Using the adjusted volatility:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Sharpe ratio<\/span> = <span class=\"frac\"><span class=\"frac-num\">6.6%<\/span><span class=\"frac-den\">15%<\/span><\/span> = 0.44<\/div>\n<p>B ignores the change in the denominator. C reverses the adjustment, as though higher volatility improved the ratio. The reported equity correlation of 0.15 may also understate the fund's underlying market exposure.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 101,
+        category: "Private equity, leveraged buyout returns",
+        stem: "<p>A private equity fund buys a company for 8.0× EBITDA of €75 million. It finances the deal with 60% debt and 40% equity. Over five years, EBITDA grows to €100 million and free cash flow pays debt down to €200 million. The fund then exits at the same 8.0× multiple. Ignoring fees and interim distributions, what is the fund's annualised equity IRR?<\/p>",
+        options: [
+          "12.9%",
+          "20.1%",
+          "30.0%"
+        ],
+        correct: 1,
+        explanation: "<p>The purchase price is <span class=\"mi\">8.0 × 75 = €600<\/span>M. That is financed with €360M of debt (60%) and €240M of equity (40%). The exit enterprise value is <span class=\"mi\">8.0 × 100 = €800<\/span>M. Subtracting the remaining €200M of debt leaves equity of €600M. That gives an equity multiple of <span class=\"mi\">600 / 240 = 2.5×<\/span> and an IRR of <span class=\"mi\">2.5<sup>1/5<\/sup> - 1 ≈ 20.1%<\/span>.<\/p>\n<p>The returns come from three sources: EBITDA growth (enterprise value rises from 600 to 800), debt paydown (€160M of value moves from lenders to equity holders), and leverage, which concentrates both of those gains on a small equity cheque. Multiple expansion would be a fourth source, but here the multiple stays at 8.0×.<\/p>\n<p>A forgets the debt paydown. It subtracts the original €360M of debt, giving exit equity of €440M, a multiple of 1.83× and an IRR of about 12.9%. C divides the total 150% gain by five years as a simple average and ignores compounding.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 111,
+        category: "Commodity futures total return",
+        stem: "<p>An investor holds a fully collateralized long position in crude oil futures for one year. The futures price rises from 60.00 to 63.00 before the roll. At the roll, the expiring contract is at 63.00 and the next contract is at 61.74, so the market is in backwardation. The collateral earns 3% in T-bills. Using the curriculum's additive breakdown, what's the approximate total return?<\/p>",
+        options: [
+          "10%",
+          "6%",
+          "7%"
+        ],
+        correct: 0,
+        explanation: "<p>Total return is the sum of the price return, the roll return and the collateral return:<\/p>\n<ul><li>The price return is <span class=\"mi\">(63 - 60)/60 = 5%<\/span>.<\/li><li>The roll return is <span class=\"mi\">(63.00 - 61.74)/63.00 = 2%<\/span>. It's positive because in backwardation the investor sells the expiring contract high and buys the next one cheaper.<\/li><li>The collateral return is the 3% earned on the T-bills backing the position.<\/li><\/ul>\n<p>So the total is <span class=\"mi\">5% + 2% + 3% = 10%<\/span>. Backwardation usually shows up when the convenience yield is high relative to storage costs, for example when inventories are tight.<\/p>\n<p>B treats the roll as a cost, which happens only in contango, giving <span class=\"mi\">5 - 2 + 3 = 6%<\/span>. C leaves out the collateral return, a real part of the return on a fully collateralized position.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 121,
+        category: "Levered private debt fund returns",
+        stem: "<p>A direct-lending fund has €100M of investor equity. It borrows a further €100M through a credit facility at 5% a year and invests the full €200M in senior secured loans that yield 9% a year. Each year, 2% of the loan book is expected to default, with a 40% recovery rate. The manager charges a 1.25% management fee on <strong>gross assets<\/strong>. Ignoring incentive fees and taxes, the fund's expected annual net return on investor equity is closest to:<\/p>",
+        options: [
+          "6.5%",
+          "8.1%",
+          "9.35%"
+        ],
+        correct: 1,
+        explanation: "<p>Leverage boosts the return on equity when the loans earn more than the borrowing costs. It also magnifies credit losses and fees charged on gross assets. Work in euros on the €200M book:<\/p>\n<ul><li>Interest income: <span class=\"mi\">200 × 9% = €18.0<span class=\"mtext\">M<\/span><\/span><\/li><li>Expected credit loss = default rate × loss given default: <span class=\"mi\">200 × 2% × (1 - 0.40) = €2.4<span class=\"mtext\">M<\/span><\/span><\/li><li>Interest on the facility: <span class=\"mi\">100 × 5% = €5.0<span class=\"mtext\">M<\/span><\/span><\/li><li>Management fee on gross assets: <span class=\"mi\">200 × 1.25% = €2.5<span class=\"mtext\">M<\/span><\/span><\/li><\/ul>\n<div class=\"math-block\"><span class=\"mtext\">Net return on equity<\/span> = <span class=\"frac\"><span class=\"frac-num\">18.0 - 2.4 - 5.0 - 2.5<\/span><span class=\"frac-den\">100<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">8.1<\/span><span class=\"frac-den\">100<\/span><\/span> = 8.1%<\/div>\n<p>Without leverage, the same loans would return about <span class=\"mi\">9% - 1.2% - 1.25% = 6.55%<\/span>. The 1:1 leverage adds the spread of net loan yield over borrowing cost, <span class=\"mi\">(9% - 1.2%) - 5% = 2.8%<\/span>. The fee charged on gross rather than net assets then takes back an extra 1.25% of equity. This is why private-debt investors look closely at the fee base.<\/p>\n<p>A treats every defaulted loan as a total loss (<span class=\"mi\">200 × 2% = €4.0<span class=\"mtext\">M<\/span><\/span>) and ignores the 40% recovery. C charges the 1.25% fee on the €100M of equity instead of the €200M of gross assets.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 131,
+        category: "Real estate DCF valuation with a terminal cap rate",
+        stem: "<p>An investor is valuing a fully let office building using a discounted cash flow model with a five-year holding period. Net operating income (NOI) is expected to be €4.0 million in Year 1 and to grow at 3% a year after that. The building is assumed to be sold at the end of Year 5 at a terminal (exit) capitalization rate of 7.0%. The investor's required return is 9%. Ignoring selling costs, the value of the property today is closest to:<\/p>",
+        options: [
+          "€55.94 million",
+          "€58.24 million",
+          "€59.49 million"
+        ],
+        correct: 2,
+        explanation: "<p>A real estate DCF discounts the NOI for each year of the holding period plus the expected sale price (the terminal value) at the end of the holding period. The terminal value is estimated with direct capitalization, and the key convention is that a cap rate is applied to the <strong>next<\/strong> year's NOI: the buyer in Year 5 pays for the income stream starting in Year 6.<\/p>\n<p><strong>NOI:<\/strong> Year 1 = 4.0000, Year 2 = 4.1200, Year 3 = 4.2436, Year 4 = 4.3709, Year 5 = 4.5020, Year 6 = 4.6371 (€ millions).<\/p>\n<p><strong>PV of NOI in Years 1–5 at 9%:<\/strong><\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">4.0000<\/span><span class=\"frac-den\">1.09<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">4.1200<\/span><span class=\"frac-den\">1.09<sup>2<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">4.2436<\/span><span class=\"frac-den\">1.09<sup>3<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">4.3709<\/span><span class=\"frac-den\">1.09<sup>4<\/sup><\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">4.5020<\/span><span class=\"frac-den\">1.09<sup>5<\/sup><\/span><\/span> = 3.6697 + 3.4677 + 3.2769 + 3.0965 + 2.9260 = 16.437<\/div>\n<p><strong>Terminal value at the end of Year 5, and its present value:<\/strong><\/p>\n<div class=\"math-block\">TV<sub>5<\/sub> = <span class=\"frac\"><span class=\"frac-num\">NOI<sub>6<\/sub><\/span><span class=\"frac-den\"><span class=\"mtext\">terminal cap rate<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">4.6371<\/span><span class=\"frac-den\">0.07<\/span><\/span> = 66.244,    PV = <span class=\"frac\"><span class=\"frac-num\">66.244<\/span><span class=\"frac-den\">1.09<sup>5<\/sup><\/span><\/span> = 43.054<\/div>\n<p><strong>Value:<\/strong> <span class=\"mi\">16.437 + 43.054 = 59.49<\/span>, so about €59.49 million.<\/p>\n<p>B (€58.24 million) capitalizes Year 5 NOI instead of Year 6 NOI (<span class=\"mi\">4.5020/0.07 = 64.31<\/span>), so the terminal value is one year of growth too low. A (€55.94 million) uses the correct terminal value but discounts it over six years. The sale happens at the end of Year 5, so it is discounted for five years, even though it is based on Year 6 income.<\/p>\n<p>Note that the terminal cap rate (7%) is above <span class=\"mi\">r - g = 9% - 3% = 6%<\/span>. An exit cap rate above the implied going-in rate is a common conservative assumption that allows for the building being older at the time of sale. Using 6% would give €66.67 million, the same as capitalizing Year 1 NOI at 6% under constant growth.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 141,
+        category: "Fund of funds",
+        stem: "<p>An investor puts €100 million into a fund of funds (FoF) that charges a 1% management fee on beginning-of-year assets and a 10% incentive fee on its return net of its own management fee. The FoF invests all of the money in hedge funds that charge \"2 and 20\": a 2% management fee on beginning-of-year assets and a 20% incentive fee on returns net of the management fee. There are no hurdle rates or high-water mark issues. The underlying hedge funds earn a <strong>gross<\/strong> return of 18% for the year. The investor's net return is <em>closest<\/em> to:<\/p>",
+        options: [
+          "10.26%.",
+          "10.50%.",
+          "10.62%."
+        ],
+        correct: 2,
+        explanation: "<p>A fund of funds adds diversification, manager selection and due diligence, but the investor pays <strong>two layers of fees<\/strong>. Work through them in order, each time computing the incentive fee on the return <em>after<\/em> that layer's management fee.<\/p>\n<p><strong>Underlying hedge funds<\/strong> (on €100 million):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Mgmt fee<\/span> = 0.02 × 100 = 2.0,   <span class=\"mtext\">Incentive<\/span> = 0.20 × (18 - 2.0) = 3.2<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Value to FoF<\/span> = 118 - 2.0 - 3.2 = €112.8 <span class=\"mtext\"> million<\/span>  (12.8%)<\/div>\n<p><strong>Fund of funds layer<\/strong> (its gross return is the 12.8% it receives):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Mgmt fee<\/span> = 0.01 × 100 = 1.0,   <span class=\"mtext\">Incentive<\/span> = 0.10 × (12.8 - 1.0) = 1.18<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Ending value<\/span> = 112.8 - 1.0 - 1.18 = €110.62 <span class=\"mtext\"> million<\/span> ⇒ 10.62%<\/div>\n<p>Fees take 7.38 percentage points of the 18% gross return, about 41% of it.<\/p>\n<p>A computes both incentive fees on returns <em>before<\/em> the management fee (underlying <span class=\"mi\">0.20 × 18 = 3.6<\/span>, leaving 12.4%; then FoF <span class=\"mi\">1.0 + 0.10 × 11.4 = 2.14<\/span>), which overstates the fees. B simply adds the fees up as \"3 and 30\" on one layer (<span class=\"mi\">(18 - 3) × 0.70 = 10.5%<\/span>); the layers must be applied one after the other, because the FoF's fees are charged on what is left after the underlying funds' fees.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 151,
+        category: "REIT valuation with FFO and AFFO multiples",
+        stem: "<p>An analyst values Baltic Logistics REIT using a price-to-AFFO multiple. For the most recent year the REIT reports (in € millions):<\/p>\n<ul><li>Net income: 60<\/li><li>Depreciation of real estate: 40<\/li><li>Gain on sale of a warehouse (included in net income): 10<\/li><li>Straight-line rent adjustment (non-cash rental income included in net income): 5<\/li><li>Recurring maintenance capital expenditures: 15<\/li><\/ul>\n<p>The REIT has 50 million shares outstanding, and comparable logistics REITs trade at 16× AFFO. The estimated value per share is <em>closest to<\/em>:<\/p>",
+        options: [
+          "€24.00",
+          "€22.40",
+          "€28.80"
+        ],
+        correct: 1,
+        explanation: "<p>Start with <strong>funds from operations (FFO)<\/strong>, which adds back real estate depreciation (a non-cash charge that overstates economic decline in property value) and removes gains or losses on property sales (non-recurring):<\/p>\n<div class=\"math-block\">FFO = 60 + 40 - 10 = €90<span class=\"mtext\">M<\/span><\/div>\n<p><strong>Adjusted FFO (AFFO)<\/strong> is a better proxy for distributable cash: it also removes non-cash rent (the straight-line adjustment) and deducts the recurring capital expenditures needed to keep the properties competitive:<\/p>\n<div class=\"math-block\">AFFO = 90 - 5 - 15 = €70<span class=\"mtext\">M<\/span>  ⇒  <span class=\"frac\"><span class=\"frac-num\">70<\/span><span class=\"frac-den\">50<\/span><\/span> = €1.40 <span class=\"mtext\"> per share<\/span><\/div>\n<div class=\"math-block\">V = 16 × 1.40 = €22.40<\/div>\n<p>A forgets to strip out the straight-line rent adjustment: AFFO <span class=\"mi\">= 90 - 15 = 75<\/span>, or €1.50 per share, giving €24.00. Straight-lining smooths contractual rent increases over the lease term, so reported rent exceeds the cash actually received early in the lease. C applies the AFFO multiple to FFO per share (<span class=\"mi\">90/50 = €1.80<\/span>, <span class=\"mi\">16 × 1.80 = €28.80<\/span>); the multiple and the earnings measure must match, and FFO ignores the maintenance capex that the REIT must spend.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 161,
+        category: "Infrastructure",
+        stem: "<p>The investment committee of a Polish defined benefit pension plan wants to add a direct infrastructure investment. Its goals are long-term income that is stable and linked to inflation, with as little exposure as possible to construction risk and to the risk that usage of the asset falls short of forecasts. Liquidity is not a priority. Which of the following investments best meets these goals?<\/p>",
+        options: [
+          "An equity stake in a greenfield toll motorway to be built under a 30-year concession, with tolls set by the operator and capped at the rate of inflation",
+          "An equity stake in an existing hospital run under a public–private partnership, paid by the government through availability payments indexed to CPI as long as the building meets agreed service standards",
+          "Units of a listed infrastructure fund that owns existing regional airports earning landing and passenger fees"
+        ],
+        correct: 1,
+        explanation: "<p>Infrastructure investments are classified along a few dimensions that drive their risk:<\/p>\n<ul><li><strong>Stage of development.<\/strong> <em>Greenfield<\/em> assets are still to be built, so the investor bears construction risk (cost overruns, delays) and there are no operating cash flows yet. <em>Brownfield<\/em> assets already exist and have an operating history, so cash flows are more predictable.<\/li><li><strong>Source of revenue.<\/strong> With <strong>availability payments<\/strong>, the public partner pays a fixed, often inflation-indexed amount as long as the asset is available and meets service standards; usage does not matter. With <strong>demand-based<\/strong> (volume) revenue, such as tolls or passenger fees, income rises and falls with traffic, so the investor bears demand risk.<\/li><li><strong>Form of investment.<\/strong> Direct or unlisted stakes are illiquid but give control and returns closer to the underlying asset. Listed infrastructure funds and shares are liquid but trade with the equity market, so their values are more volatile and correlated with stocks.<\/li><\/ul>\n<p>B is a brownfield asset (no construction risk) paid by availability payments (no demand risk) indexed to CPI (inflation link): the profile closest to a long-dated, inflation-linked bond, which suits a pension plan's liabilities.<\/p>\n<p>A carries both risks the committee wants to avoid: it is greenfield, so construction risk applies, and toll revenue depends on traffic. The inflation cap limits toll increases rather than guaranteeing them. C is brownfield, but airport fees depend on passenger volumes (demand risk), and a listed fund adds equity market volatility; its main advantage, liquidity, is not something the plan needs.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 173,
+        category: "Private equity performance multiples",
+        stem: "<p>A private equity fund has total committed capital of €250 million. To date, limited partners have paid in €200 million (management fees included). The fund has distributed €140 million to them, and its current NAV, net of accrued carried interest, is €190 million.<\/p>\n<p>The fund's distributed to paid-in (DPI) and total value to paid-in (TVPI) multiples are closest to:<\/p>",
+        options: [
+          "DPI 0.56×, TVPI 1.32×.",
+          "DPI 0.70×, TVPI 1.65×.",
+          "DPI 0.70×, TVPI 0.95×."
+        ],
+        correct: 1,
+        explanation: "<p>Private equity performance is often reported with multiples of paid-in capital (PIC), meaning the capital the LPs have actually contributed, not the amount they committed:<\/p>\n<ul><li>DPI (distributed to paid-in) is cumulative distributions ÷ PIC. It measures realized cash returned, the \"cash-on-cash\" part.<\/li><li>RVPI (residual value to paid-in) is NAV after distributions ÷ PIC. It measures unrealized value still held in the fund.<\/li><li>TVPI (total value to paid-in) is DPI + RVPI.<\/li><\/ul>\n<div class=\"math-block\"><span class=\"mtext\">DPI<\/span> = <span class=\"frac\"><span class=\"frac-num\">140<\/span><span class=\"frac-den\">200<\/span><\/span> = 0.70×    <span class=\"mtext\">RVPI<\/span> = <span class=\"frac\"><span class=\"frac-num\">190<\/span><span class=\"frac-den\">200<\/span><\/span> = 0.95×    <span class=\"mtext\">TVPI<\/span> = 0.70 + 0.95 = 1.65×<\/div>\n<p>Using NAV net of accrued carry is correct, because that carry belongs to the GP and not to the LPs.<\/p>\n<p>A divides by committed capital (€250 million): <span class=\"mi\">140/250 = 0.56<\/span> and <span class=\"mi\">330/250 = 1.32<\/span>. Uncalled commitments have not been invested yet, so they are not in the denominator.<\/p>\n<p>C reports RVPI (0.95×) as if it were TVPI. It leaves out the €140 million already distributed.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 183,
+        category: "Digital assets",
+        stem: "<p>An investment committee is reviewing a proposal to add digital-asset exposure to a multi-asset fund. A junior analyst makes three statements:<\/p>\n<ul><li>Statement 1: \"Proof of stake secures a blockchain by having miners compete to solve computationally intensive puzzles, so it uses far more energy than proof of work.\"<\/li><li>Statement 2: \"Shares of a closed-end cryptocurrency trust can trade at a large premium or discount to the value of the coins the trust holds.\"<\/li><li>Statement 3: \"A stablecoin backed by U.S. dollar reserves carries no counterparty risk, because its peg is enforced by the smart-contract code on the blockchain.\"<\/li><\/ul>\n<p>Which of the analyst's statements is most accurate?<\/p>",
+        options: [
+          "Statement 1",
+          "Statement 2",
+          "Statement 3"
+        ],
+        correct: 1,
+        explanation: "<p>Each statement targets a different idea from the digital assets reading.<\/p>\n<p><strong>Consensus mechanisms.<\/strong> In a permissionless distributed ledger, the network needs a way to agree on which block of transactions is valid. Under <strong>proof of work<\/strong> (Bitcoin), miners compete to solve a computationally intensive puzzle, and the winner adds the block and earns the reward; it is secure but very energy-intensive. Under <strong>proof of stake<\/strong> (Ethereum since 2022), validators lock up (stake) their own coins as collateral and are chosen to validate blocks, losing part of the stake if they act dishonestly; it uses far less energy. Statement 1 describes proof of work and attaches it to proof of stake, so it is wrong on both counts.<\/p>\n<p><strong>Investment vehicles.<\/strong> Besides holding coins directly, investors can gain exposure through futures, exchange-traded funds and <strong>cryptocurrency trusts<\/strong>. A closed-end trust issues a fixed number of shares, and when shares cannot be freely created and redeemed against the underlying coins, arbitrage cannot close the gap between the share price and the trust's net asset value. Such trusts have historically traded at large premiums and large discounts to NAV. Statement 2 is therefore accurate.<\/p>\n<p><strong>Stablecoins.<\/strong> A fiat-backed stablecoin keeps its peg only because the issuer holds reserves and honors redemptions. The holder is exposed to the issuer's credit, custody and operational risk, and to the quality and transparency of the reserves; the blockchain records transfers but cannot force the issuer to hold the dollars. Statement 3 confuses the ledger with the collateral, so it is wrong.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 199,
+        category: "Hedge fund index biases",
+        stem: "<p>At the start of the year, 10 hedge funds report to a commercial database, and each could have been bought by an investor. During the year, 2 of them are liquidated after losing an average of 15%, stop reporting and are removed from the database. The other 8 earn an average of 9%. At year-end, 2 new funds that had been incubated privately join the database and backfill their returns for the year, 18% and 22%. The database's equal-weighted average return for the year is computed over the 10 funds it lists at year-end. Compared with the equal-weighted return actually available to investors in the 10 funds that existed at the start of the year, the database return is overstated by approximately:<\/p>",
+        options: [
+          "7.0 percentage points.",
+          "4.8 percentage points.",
+          "2.2 percentage points."
+        ],
+        correct: 0,
+        explanation: "<p>Hedge fund reporting is voluntary, so database indices carry two well-known upward biases:<\/p>\n<ul><li><strong>Survivorship bias:<\/strong> funds that fail (or simply stop reporting after poor results) drop out, so the index keeps only the winners.<\/li><li><strong>Backfill (instant history) bias:<\/strong> a fund that joins the database adds its past returns, and funds tend to join only after a strong track record built while incubated.<\/li><\/ul>\n<p>Both biases make reported returns too high and reported risk too low.<\/p>\n<p><strong>Return actually available to investors<\/strong> (the 10 funds that existed at the start, including the failures):<\/p>\n<div class=\"math-block\"><span class=\"mbar\">R<\/span><sub><span class=\"mtext\">true<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">8(9%) + 2(-15%)<\/span><span class=\"frac-den\">10<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">72% - 30%<\/span><span class=\"frac-den\">10<\/span><\/span> = 4.2%<\/div>\n<p><strong>Return the database reports<\/strong> (8 survivors plus 2 backfilled newcomers):<\/p>\n<div class=\"math-block\"><span class=\"mbar\">R<\/span><sub><span class=\"mtext\">database<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">8(9%) + 18% + 22%<\/span><span class=\"frac-den\">10<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">112%<\/span><span class=\"frac-den\">10<\/span><\/span> = 11.2%<\/div>\n<p>Total overstatement: <span class=\"mi\">11.2% - 4.2% = 7.0<\/span> percentage points.<\/p>\n<p>B measures only survivorship bias: the survivors' 9.0% minus the true 4.2%. It ignores the backfilled newcomers that pushed the index from 9.0% up to 11.2%.<\/p>\n<p>C measures only backfill bias: 11.2% minus the survivors' 9.0%. It treats the survivors' average as the true return, which is exactly the survivorship mistake.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 209,
+        category: "Hard vs. soft hurdle rate in a hedge fund fee calculation",
+        stem: "<p>A hedge fund starts the year with €200 million of assets under management, which is also its high-water mark. Its terms are a 2% management fee on beginning-of-year assets and a 20% incentive fee with an 8% hurdle rate. The incentive fee is calculated on the gain net of the management fee, and the hurdle is <em>soft<\/em>. Before any fees, the portfolio earns 18% during the year. There are no subscriptions or redemptions.<\/p>\n<p>The investors' net return for the year is <em>closest<\/em> to:<\/p>",
+        options: [
+          "12.4%",
+          "12.8%",
+          "14.4%"
+        ],
+        correct: 1,
+        explanation: "<p>Work from gross value to net value in the order the terms specify.<\/p>\n<ul><li>Gross year-end value: <span class=\"mi\">200 × 1.18 = 236<\/span> (€ million).<\/li><li>Management fee: <span class=\"mi\">0.02 × 200 = 4<\/span>, leaving <span class=\"mi\">232<\/span>. The return net of the management fee is <span class=\"mi\">32/200 = 16%<\/span>.<\/li><li>Hurdle test: 16% exceeds the 8% hurdle, and €232 million is above the €200 million high-water mark, so an incentive fee is earned.<\/li><\/ul>\n<p>With a <strong>soft<\/strong> hurdle, the hurdle only decides <em>whether<\/em> an incentive fee is paid. Once it is cleared, the manager earns 20% of the <em>entire<\/em> gain net of the management fee:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Incentive fee<\/span> = 0.20 × (232 - 200) = 6.4<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Net return<\/span> = <span class=\"frac\"><span class=\"frac-num\">232 - 6.4 - 200<\/span><span class=\"frac-den\">200<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">25.6<\/span><span class=\"frac-den\">200<\/span><\/span> = 12.8%<\/div>\n<p>C uses a <strong>hard<\/strong> hurdle, where the manager earns the incentive fee only on the gain <em>above<\/em> the hurdle: <span class=\"mi\">0.20 × (32 - 0.08 × 200) = 0.20 × 16 = 3.2<\/span>, giving a net value of <span class=\"mi\">228.8<\/span> and a return of 14.4%. That would be right for a hard hurdle, but this fund's hurdle is soft, which is more favourable to the manager.<\/p>\n<p>A computes the incentive fee on the gross gain before the management fee: <span class=\"mi\">0.20 × 36 = 7.2<\/span>, then <span class=\"mi\">(232 - 7.2 - 200)/200 = 12.4%<\/span>. That charges the incentive fee on money already paid out as the management fee, which contradicts the stated terms (\"net of the management fee\").<\/p>"
+      },
+      {
+        id: 20,
+        ref: 309,
+        category: "Hedge fund strategies",
+        stem: "<p>Nordic Grid ASA announces a friendly stock-for-stock acquisition of Baltic Wind Ltd., offering 0.80 shares of Nordic Grid for each share of Baltic Wind. Immediately after the announcement, Nordic Grid trades at $60.00 per share and Baltic Wind trades at $45.00 per share. An event-driven hedge fund establishes a merger arbitrage position based on 10,000 shares of Baltic Wind by purchasing the target shares and shorting the appropriate number of acquirer shares at the exchange ratio. Six months later, the merger closes on the announced terms when Nordic Grid is trading at $55.00 per share. Ignoring transaction costs, dividends, and financing or short-rebate interest, the hedge fund's net profit upon closing is <em>closest<\/em> to:<\/p>",
+        options: [
+          "-$10,000.",
+          "+$30,000.",
+          "+$40,000."
+        ],
+        correct: 1,
+        explanation: "<p>In a stock-for-stock merger arbitrage trade, the hedge fund buys the target's shares and simultaneously shorts the acquirer's shares in proportion to the exchange ratio so that the position is hedged against movements in the acquirer's share price. Here, buying <span class=\"mi\">10,000<\/span> shares of Baltic Wind requires shorting <span class=\"mi\">0.80 × 10,000 = 8,000<\/span> shares of Nordic Grid.<\/p>\n<p>At initiation, the implied offer value per target share is <span class=\"mi\">0.80 × $60.00 = $48.00<\/span>, creating a merger spread of <span class=\"mi\">$48.00 - $45.00 = $3.00<\/span> per target share:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Initial long cost<\/span> = 10,000 × $45.00 = $450,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Initial short proceeds<\/span> = 8,000 × $60.00 = $480,000<\/div>\n<p>When the deal closes with Nordic Grid at $55.00, the <span class=\"mi\">10,000<\/span> Baltic Wind shares convert into <span class=\"mi\">8,000<\/span> shares of Nordic Grid (worth <span class=\"mi\">8,000 × $55.00 = $440,000<\/span>), which are delivered directly to close the <span class=\"mi\">8,000<\/span>-share short position:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Long leg P&amp;L<\/span> = $440,000 - $450,000 = -$10,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Short leg P&amp;L<\/span> = $480,000 - $440,000 = +$40,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Net profit<\/span> = -$10,000 + $40,000 = +$30,000<\/div>\n<p>Because the short hedge eliminates exposure to the acquirer's share price, the net profit equals the initial spread (<span class=\"mi\">$3.00 × 10,000 = $30,000<\/span>) regardless of where Nordic Grid trades at closing, provided the deal completes. Option A (-$10,000) reflects only the unhedged long target position and ignores the gain on the short acquirer leg. Option C (+$40,000) reflects either only the short leg's gain or an improperly sized 1-for-1 short of <span class=\"mi\">10,000<\/span> acquirer shares (<span class=\"mi\">$50,000<\/span> short gain minus <span class=\"mi\">$10,000<\/span> long loss).<\/p>"
+      },
+      {
+        id: 21,
+        ref: 323,
+        category: "Theories of commodity futures returns",
+        stem: "<p>An analyst is examining the futures curve for an industrial metal whose physical warehouse inventories have fallen to multi-year lows following a mine disruption, while industrial fabricators have aggressively entered long futures contracts to lock in input costs. Which of the following statements about the theories of commodity futures returns is <em>most accurate<\/em>?<\/p>",
+        options: [
+          "Under the theory of storage, scarce physical inventories increase the convenience yield; if the convenience yield exceeds storage costs plus the risk-free financing cost, the futures curve will be in backwardation (<span class=\"mi\">F<sub>0<\/sub>(T) &lt; S<sub>0<\/sub><\/span>).",
+          "Under the insurance theory, strong long-hedging demand by industrial consumers pushes the futures price above the expected future spot price (<span class=\"mi\">F<sub>0<\/sub>(T) &gt; E(S<sub>T<\/sub>)<\/span>), producing contango to compensate short speculators.",
+          "Under the hedging pressure hypothesis, low physical inventories directly drive the futures price below the current spot price by eliminating storage costs, regardless of whether producers or consumers dominate hedging activity."
+        ],
+        correct: 0,
+        explanation: "<p>Three classic theories explain the shape of commodity futures curves and expected futures returns:<\/p>\n<ul><li><strong>Theory of storage:<\/strong> Links the futures price to the spot price through the risk-free financing cost, physical storage costs, and the <em>convenience yield<\/em>—the non-monetary benefit of holding physical inventory (such as avoiding production stoppages when supplies are tight). When inventories are scarce, the convenience yield rises. If the convenience yield exceeds storage costs plus the risk-free rate, the futures price trades below the current spot price (<span class=\"mi\">F<sub>0<\/sub>(T) &lt; S<sub>0<\/sub><\/span>), putting the curve in <strong>backwardation<\/strong> (and generating a positive roll return). Conversely, abundant inventories imply a low convenience yield, so storage and financing costs dominate and the curve is in <strong>contango<\/strong> (<span class=\"mi\">F<sub>0<\/sub>(T) &gt; S<sub>0<\/sub><\/span>). Option A states this accurately.<\/li><li><strong>Insurance theory (Keynes):<\/strong> Assumes commodity <em>producers<\/em> are predominantly net short hedgers who sell futures to lock in revenue and are willing to accept a futures price <em>below<\/em> the expected future spot price (<span class=\"mi\">F<sub>0<\/sub>(T) &lt; E(S<sub>T<\/sub>)<\/span>, or normal backwardation) to induce speculators to take the long side. It does <em>not<\/em> incorporate consumer long hedging.<\/li><li><strong>Hedging pressure hypothesis:<\/strong> Extends the insurance theory to include <em>both<\/em> producers (short hedgers) and consumers (long hedgers). When consumer long-hedging demand exceeds producer short-hedging demand, futures prices trade <em>above<\/em> the expected future spot price (<span class=\"mi\">F<sub>0<\/sub>(T) &gt; E(S<sub>T<\/sub>)<\/span>, contango) to compensate speculators who take the short side.<\/li><\/ul>\n<p>Option B misattributes the hedging pressure hypothesis to the insurance theory. Option C confuses the hedging pressure hypothesis (which depends on the net balance of producer versus consumer hedging relative to <span class=\"mi\">E(S<sub>T<\/sub>)<\/span>) with the theory of storage, and also errs in claiming that low inventories eliminate storage costs rather than raising the convenience yield.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 333,
+        category: "Natural resources",
+        stem: "<p>An institutional endowment is evaluating direct investments in timberland and farmland to diversify its equity-heavy portfolio and hedge against inflation. While comparing the operational and return characteristics of both natural resource asset classes, the investment committee makes three statements. Which of the following statements is <em>most accurate<\/em>?<\/p>",
+        options: [
+          "Farmland offers greater harvest-timing flexibility than timberland because annual row crops can be left unharvested in the field during price downturns without significant loss of value.",
+          "Because direct timberland and farmland investments trade on centralized public exchanges with standardized contracts, their primary risk is high mark-to-market volatility rather than illiquidity.",
+          "Biological growth is a distinct return driver for both timberland and farmland that is largely uncorrelated with traditional financial markets, and timberland owners can defer harvesting during weak price environments while trees continue to appreciate in volume."
+        ],
+        correct: 2,
+        explanation: "<p>Direct investments in timberland and farmland share three fundamental return drivers: biological growth, land price appreciation, and changes in underlying commodity (timber or crop) prices. Biological growth—trees increasing in volume and value or crops growing each season—occurs largely independently of equity and fixed-income market cycles, which gives both asset classes low correlation with traditional financial assets and inflation-hedging potential.<\/p>\n<p>A key operational distinction between the two is <strong>harvest-timing flexibility<\/strong>. Timberland allows owners to \"store value on the stump\": when lumber or pulp prices are depressed, managers can postpone harvesting while the trees remain standing and continue growing into higher-value timber grades. Option C accurately describes both the biological-growth return driver and timberland's harvest-timing flexibility.<\/p>\n<p>Option A reverses timberland and farmland. Farmland crops—especially annual row crops and permanent-crop harvests—are perishable and must be harvested on a fixed seasonal schedule regardless of prevailing commodity prices, leaving farmland owners with far less harvest-timing flexibility than timberland owners.<\/p>\n<p>Option B mischaracterizes direct natural resource liquidity. Direct ownership of timberland and farmland is highly illiquid, involves large capital outlays, long investment horizons, and high transaction costs, and does <em>not<\/em> trade on centralized public exchanges (only indirect vehicles such as timber REITs offer public-market liquidity).<\/p>"
+      },
+      {
+        id: 23,
+        ref: 374,
+        category: "Commercial real estate debt",
+        stem: "<p>An investor is buying an office building with stabilized first-year net operating income (NOI) of €1,200,000. The price is set at a 6.0% cap rate. The lender offers an interest-only loan at 7.0% and will lend the lesser of the amounts allowed by a maximum loan-to-value (LTV) ratio of 70% and a minimum debt service coverage ratio (DSCR) of 1.25×. The investor borrows the maximum amount the lender allows and funds the rest of the price with equity (ignore transaction costs and taxes). The investor's first-year cash-on-cash return is closest to:<\/p>",
+        options: [
+          "1.20%",
+          "3.67%",
+          "3.82%"
+        ],
+        correct: 2,
+        explanation: "<p>First value the property with the direct capitalization method:<\/p>\n<div class=\"math-block\">V = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">NOI<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">cap rate<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1,200,000<\/span><span class=\"frac-den\">0.06<\/span><\/span> = €20,000,000<\/div>\n<p>Then find the loan each constraint allows. The LTV limit is <span class=\"mi\">0.70 × 20,000,000 = €14,000,000<\/span>. Under the DSCR limit, annual debt service can be at most NOI / 1.25, and with an interest-only loan, debt service is just loan × rate:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Max debt service<\/span> = <span class=\"frac\"><span class=\"frac-num\">1,200,000<\/span><span class=\"frac-den\">1.25<\/span><\/span> = €960,000  ⇒  <span class=\"mtext\">Max loan<\/span> = <span class=\"frac\"><span class=\"frac-num\">960,000<\/span><span class=\"frac-den\">0.07<\/span><\/span> = €13,714,286<\/div>\n<p>The lender lends the lesser amount, so the DSCR test binds: the loan is €13,714,286. Equity is <span class=\"mi\">20,000,000 - 13,714,286 = €6,285,714<\/span>, and the cash flow to equity after debt service is <span class=\"mi\">1,200,000 - 960,000 = €240,000<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cash-on-cash<\/span> = <span class=\"frac\"><span class=\"frac-num\">240,000<\/span><span class=\"frac-den\">6,285,714<\/span><\/span> = 3.82%<\/div>\n<p>Note that the 7.0% borrowing rate is above the 6.0% unlevered yield (the cap rate), so leverage is negative here: debt pulls the first-year cash return on equity below the 6.0% it would earn unlevered.<\/p>\n<ul><li>A divides the cash flow after debt service by the property value instead of the equity invested: <span class=\"mi\">240,000 / 20,000,000 = 1.20%<\/span>. Cash-on-cash return measures the cash flow to equity relative to the equity invested.<\/li><li>B applies only the LTV test and borrows €14,000,000. Debt service would be €980,000, giving <span class=\"mi\">220,000 / 6,000,000 = 3.67%<\/span>. But the DSCR would be <span class=\"mi\">1,200,000 / 980,000 = 1.22×<\/span>, below the lender's 1.25× minimum, so the lender would not make that loan.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "09-alternative-investments.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Portfolio Management: Practice Quiz (24 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Portfolio Management: Practice Quiz</h1>
+          <p>24 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 24 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (24 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 24</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 24</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 24 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 24</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 24</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 24 CFA Level I Portfolio Management practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 22,
+        category: "Asset allocation and risk aversion",
+        stem: "<p>An investor has a risk-aversion coefficient <span class=\"mi\">A = 4<\/span>. The optimal risky portfolio has an expected return of 12% and a standard deviation of 20%. The risk-free rate is 3%. The investor's optimal allocation to the risky portfolio and the expected return of the complete portfolio are closest to:<\/p>",
+        options: [
+          "56%; 8.1%",
+          "56%; 8.0%",
+          "112%; 13.1%"
+        ],
+        correct: 0,
+        explanation: "<p>The optimal weight in the risky portfolio is<\/p>\n<div class=\"math-block\">y<sup>*<\/sup> = <span class=\"frac\"><span class=\"frac-num\">E(r<sub>p<\/sub>) - r<sub>f<\/sub><\/span><span class=\"frac-den\">A σ<sub>p<\/sub><sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.12 - 0.03<\/span><span class=\"frac-den\">4 × 0.20<sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.09<\/span><span class=\"frac-den\">0.16<\/span><\/span> = 0.5625<\/div>\n<p>The complete portfolio's expected return is <span class=\"mi\">0.03 + 0.5625 × 0.09 = 8.06%<\/span>, or about 8.1%. As a check: <span class=\"mi\">0.5625 × 12% + 0.4375 × 3% = 8.06%<\/span>. B has the right weight but rounds the return down to 8.0%. C comes from an arithmetic slip in the denominator. It implies borrowing to hold more than 100% in the risky portfolio, which doesn't fit an investor with this much risk aversion. Remember that the formula uses variance, not standard deviation.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 32,
+        category: "Risk-adjusted performance",
+        stem: "<p>Over the past year, Portfolio P returned 12.0% with a standard deviation of 20.0% and a beta of 1.10. The market returned 9.0% with a standard deviation of 15.0%, and the risk-free rate was 3.0%. Portfolio P's M-squared (M²) is closest to:<\/p>",
+        options: [
+          "0.75%",
+          "1.00%",
+          "2.40%"
+        ],
+        correct: 0,
+        explanation: "<p>M² asks: if we scaled P up or down with risk-free borrowing or lending until it had the same total risk as the market, how much would it beat the market by? Since it uses total risk, it ranks portfolios the same way as the Sharpe ratio, but in percentage points of return.<\/p>\n<p>The Sharpe ratios are <span class=\"mi\">(12 - 3)/20 = 0.45<\/span> for P and <span class=\"mi\">(9 - 3)/15 = 0.40<\/span> for the market. Then:<\/p>\n<div class=\"math-block\">M<sup>2<\/sup> = (S<sub>P<\/sub> - S<sub>M<\/sub>) σ<sub>M<\/sub> = 0.05 × 15% = 0.75%<\/div>\n<p>To check, hold 75% in P and 25% in the risk-free asset. That has 15% volatility and returns <span class=\"mi\">0.75 × 12% + 0.25 × 3% = 9.75%<\/span>, which is 0.75% above the market. B scales by P's volatility instead of the market's. C is Jensen's alpha, <span class=\"mi\">12 - [3 + 1.10 × 6] = 2.40%<\/span>, which uses beta rather than total risk. Exam tip: Sharpe and M² use standard deviation, while Treynor and Jensen's alpha use beta.<\/p>"
+      },
+      {
+        id: 3,
+        ref: 42,
+        category: "Two-asset portfolio risk",
+        stem: "<p>A portfolio holds 60% in Fund X (expected return 10%, standard deviation 20%) and 40% in Fund Y (expected return 6%, standard deviation 12%). The correlation between the two funds' returns is 0.25. What is the portfolio's standard deviation, to the nearest 0.1%?<\/p>",
+        options: [
+          "13.5%",
+          "14.0%",
+          "16.8%"
+        ],
+        correct: 1,
+        explanation: "<p>A portfolio's expected return is simply the weighted average of the assets' returns, which here is 8.4%. Risk is different. Unless the two assets are perfectly correlated, their movements partly offset each other, so portfolio risk comes out below the weighted average. That reduction is the benefit of diversification. The formula is<\/p>\n<div class=\"math-block\">σ<sub>p<\/sub><sup>2<\/sup> = w<sub>X<\/sub><sup>2<\/sup>σ<sub>X<\/sub><sup>2<\/sup> + w<sub>Y<\/sub><sup>2<\/sup>σ<sub>Y<\/sub><sup>2<\/sup> + 2 w<sub>X<\/sub> w<sub>Y<\/sub> ρ σ<sub>X<\/sub>σ<sub>Y<\/sub><\/div>\n<p>The three terms are 0.014400, 0.002304 and 0.002880. They add up to 0.019584, so <span class=\"mi\">σ<sub>p<\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">0.019584<\/span><\/span> ≈ 14.0%<\/span>.<\/p>\n<p>A leaves out the \"2\" in the covariance term, which is a very common slip. C is the simple weighted average of the standard deviations, and that's only correct when the correlation is 1.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 52,
+        category: "CAPM and the security market line",
+        stem: "<p>An analyst gathers this data:<\/p>\n<ul><li>Correlation between Kestrel Ltd.'s returns and the market's returns: 0.60<\/li><li>Standard deviation of Kestrel's returns: 36%<\/li><li>Standard deviation of market returns: 20%<\/li><li>Risk-free rate: 3%, expected market return: 9%<\/li><li>Current price 50.00, expected price in one year 53.00, year-end dividend 1.50<\/li><\/ul>\n<p>Based on CAPM, Kestrel's shares are most likely:<\/p>",
+        options: [
+          "Undervalued, because the forecast return of 9.0% exceeds the required return of 5.0%",
+          "Overvalued, because the forecast return of 9.0% is below the required return of about 9.5%",
+          "Overvalued, because the forecast return of 6.0% is below the required return of about 12.7%"
+        ],
+        correct: 1,
+        explanation: "<p>Beta is <span class=\"mi\">ρ × σ<sub>i<\/sub>/σ<sub>m<\/sub> = 0.60 × 36/20 = 1.08<\/span>. The required return is <span class=\"mi\">3% + 1.08 × 6% = 9.48%<\/span>. The forecast return, including the dividend, is <span class=\"mi\">(53 + 1.50 - 50)/50 = 9.0%<\/span>. That's below the required return, so the stock plots below the security market line and is overvalued.<\/p>\n<p>A flips the standard deviations in the beta formula, which gives a beta of 0.33. C leaves out the dividend and multiplies beta by the market return instead of the market risk premium <span class=\"mi\">E(R<sub>m<\/sub>) - R<sub>f<\/sub><\/span>.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 62,
+        category: "Risk tolerance in the IPS",
+        stem: "<p>Dr. Lena Kovacs is a 38-year-old surgeon with a high, stable income and a $3 million portfolio. She expects no large withdrawals for at least 20 years and has ample insurance and emergency savings. She says she \"barely slept\" during the 2022 market drawdown and wants to avoid any year with a loss of more than 5%. In the investment policy statement (IPS), her overall risk tolerance is most appropriately described as:<\/p>",
+        options: [
+          "Above average, because her ability to take risk is high, and ability should override willingness",
+          "Below average, because when willingness is lower than ability, the more conservative willingness generally governs, though the adviser can educate her",
+          "Average, because her high ability and low willingness offset each other"
+        ],
+        correct: 1,
+        explanation: "<p>An IPS judges risk tolerance on two dimensions. <strong>Ability<\/strong> is objective: time horizon, income, wealth relative to needs, and liquidity needs. <strong>Willingness<\/strong> is psychological. Dr. Kovacs has high ability but low willingness. When the two conflict, the more conservative one usually governs. The adviser can explain what being too conservative costs, but shouldn't push her into a portfolio she'll abandon in the next drawdown. In the reverse case, where ability is lower than willingness, ability governs.<\/p>\n<p>A lets ability override her stated preferences. C averages the two, which the curriculum doesn't do.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 72,
+        category: "Behavioral biases",
+        stem: "<p>Last year a client sold two holdings within weeks of each rising 15%, \"to lock in the gains.\" He has held three positions that are down 30–40% for over two years, and he recently added to one of them. He says selling now \"would make the loss real.\" Which bias best explains this, and how should his adviser generally approach it?<\/p>",
+        options: [
+          "Anchoring and adjustment, a cognitive bias the adviser should mainly moderate through education",
+          "Loss aversion, an emotional bias that is hard to correct and is more often adapted to",
+          "Mental accounting, an emotional bias the adviser should adapt to with separate goal-based buckets"
+        ],
+        correct: 1,
+        explanation: "<p>Selling winners early while holding or adding to losers is the <strong>disposition effect<\/strong>, which the curriculum ties to <strong>loss aversion<\/strong>. A loss hurts roughly twice as much as an equal gain pleases, so the investor avoids realizing losses and takes extra risk to avoid them.<\/p>\n<p>Loss aversion is an <strong>emotional<\/strong> bias. It comes from feelings rather than faulty reasoning, so it's hard to correct, and advisers usually adapt to it, for example with sell rules or position limits agreed in advance. Wealth level is the nuance. With a less wealthy client, even an emotional bias may need to be moderated, because it could endanger their goals.<\/p>\n<p>A is wrong because nothing here depends on fixating on a starting number. Anchoring is a cognitive bias, and those are usually moderated through education. C mislabels mental accounting, which is a <strong>cognitive<\/strong> bias, and it doesn't explain selling winners while holding losers.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 82,
+        category: "Decomposing total risk",
+        stem: "<p>A stock has a beta of 1.2 and a return standard deviation of 40%. The market's standard deviation is 20%. If the market model holds, what proportion of the stock's total risk (variance) is systematic?<\/p>",
+        options: [
+          "36%",
+          "60%",
+          "64%"
+        ],
+        correct: 0,
+        explanation: "<p>Under the market model, total variance splits into a systematic part and a nonsystematic part: <span class=\"mi\">σ<sub>i<\/sub><sup>2<\/sup> = β<sub>i<\/sub><sup>2<\/sup>σ<sub>m<\/sub><sup>2<\/sup> + σ<sub>ε<\/sub><sup>2<\/sup><\/span>.<\/p>\n<ul><li>Systematic variance is <span class=\"mi\">1.2<sup>2<\/sup> × 0.20<sup>2<\/sup> = 0.0576<\/span>.<\/li><li>Total variance is <span class=\"mi\">0.40<sup>2<\/sup> = 0.16<\/span>.<\/li><li>The systematic share is <span class=\"mi\">0.0576/0.16 = 36%<\/span>.<\/li><\/ul>\n<p>That share is the <span class=\"mi\">R<sup>2<\/sup><\/span> from regressing the stock on the market. It also equals the squared correlation, because <span class=\"mi\">ρ = 1.2 × 0.20/0.40 = 0.60<\/span>, and <span class=\"mi\">0.60<sup>2<\/sup> = 0.36<\/span>. The CAPM prices only systematic risk, since the other 64% can be diversified away.<\/p>\n<p>B, 60%, is the correlation. You get it by comparing standard deviations, but only variances add up. C, 64%, is the nonsystematic share.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 92,
+        category: "Diversification with correlated stocks",
+        stem: "<p>An investor holds an equally weighted portfolio of 25 stocks. Each stock has an annual standard deviation of 40%, and every pair has a correlation of 0.30. The portfolio's standard deviation is closest to:<\/p>",
+        options: [
+          "8.0%",
+          "21.9%",
+          "22.9%"
+        ],
+        correct: 2,
+        explanation: "<p>For equally weighted assets with identical volatility and pairwise correlation:<\/p>\n<div class=\"math-block\">σ<sub>p<\/sub><sup>2<\/sup> = σ<sup>2<\/sup>[ρ + <span class=\"frac\"><span class=\"frac-num\">1-ρ<\/span><span class=\"frac-den\">N<\/span><\/span>]<\/div>\n<p>The <span class=\"mi\">σ<sup>2<\/sup>ρ<\/span> component remains as the portfolio grows; the <span class=\"mi\">σ<sup>2<\/sup>(1-ρ)/N<\/span> component shrinks with diversification.<\/p>\n<p>Here:<\/p>\n<div class=\"math-block\">σ<sub>p<\/sub><sup>2<\/sup> = 0.40<sup>2<\/sup>[0.30 + <span class=\"frac\"><span class=\"frac-num\">0.70<\/span><span class=\"frac-den\">25<\/span><\/span>] = 0.05248<\/div>\n<p>Therefore, <span class=\"mi\">σ<sub>p<\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">0.05248<\/span><\/span> ≈ 22.9%<\/span>.<\/p>\n<p>A assumes zero correlation: <span class=\"mi\">40%/<span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">25<\/span><\/span>=8%<\/span>. B is the limiting volatility for infinitely many stocks, <span class=\"mi\">40%<span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">0.30<\/span><\/span>≈21.9%<\/span>. With only 25 stocks, some diversifiable risk remains. Adding infinitely many more would reduce volatility by only about one percentage point under these assumptions.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 102,
+        category: "Risk aversion and investor utility",
+        stem: "<p>An investor has a risk-aversion coefficient of <span class=\"mi\">A = 3<\/span>. She must put all her money in exactly one of three portfolios, with no risk-free asset and no borrowing available:<\/p>\n<ul><li>Portfolio X: expected return 10%, standard deviation 20%<\/li><li>Portfolio Y: expected return 8%, standard deviation 12%<\/li><li>Portfolio Z: expected return 6%, standard deviation 5%<\/li><\/ul>\n<p>Using the standard mean-variance utility function, which portfolio should she choose?<\/p>",
+        options: [
+          "Portfolio X",
+          "Portfolio Y",
+          "Portfolio Z"
+        ],
+        correct: 1,
+        explanation: "<p>The curriculum measures an investor's satisfaction with a risky portfolio using<\/p>\n<div class=\"math-block\">U = E(R) - <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">2<\/span><\/span> A σ<sup>2<\/sup><\/div>\n<p>The penalty grows with the variance (σ²), not the standard deviation, and with the investor's risk aversion A. A risk-neutral investor has <span class=\"mi\">A = 0<\/span> and just picks the highest return. Typical investors have A somewhere around 2 to 6. Returns and standard deviations go in as decimals.<\/p>\n<p>Here are the three utilities:<\/p>\n<ul><li>X: <span class=\"mi\">0.10 - 0.5 × 3 × 0.20<sup>2<\/sup> = 0.10 - 0.06 = 0.0400<\/span><\/li><li>Y: <span class=\"mi\">0.08 - 0.5 × 3 × 0.12<sup>2<\/sup> = 0.08 - 0.0216 = 0.0584<\/span><\/li><li>Z: <span class=\"mi\">0.06 - 0.5 × 3 × 0.05<sup>2<\/sup> = 0.06 - 0.00375 = 0.05625<\/span><\/li><\/ul>\n<p>Y has the highest utility, at 5.84%. That number is a certainty-equivalent return: she would be indifferent between holding Y and earning a guaranteed 5.84%.<\/p>\n<p>A is what a risk-neutral investor would pick, because it looks only at the 10% return and ignores the large variance penalty. C is the trap if you drop the ½. With a penalty of <span class=\"mi\">Aσ<sup>2<\/sup><\/span>, the utilities become −2.0%, 3.68% and 5.25%, and Z wins. Notice how close Y and Z are: a slightly more risk-averse investor would switch to Z. Setting their utilities equal gives the switch point at about <span class=\"mi\">A ≈ 3.4<\/span>.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 112,
+        category: "The CML when borrowing costs more than lending",
+        stem: "<p>The risk-free lending rate is 3%, but the investor can only borrow at 5%. The market portfolio has <span class=\"mi\">E(R<sub>m<\/sub>) = 9%<\/span> and <span class=\"mi\">σ<sub>m<\/sub> = 20%<\/span>. The investor wants a portfolio of the market and the risk-free asset, lending or borrowing, with a standard deviation of 26%. What is that portfolio's expected return?<\/p>",
+        options: [
+          "10.2%",
+          "10.8%",
+          "11.7%"
+        ],
+        correct: 0,
+        explanation: "<p>The Capital Market Line (CML) combines the risk-free asset with the market portfolio. The risk-free asset has zero standard deviation and zero correlation with the market, so portfolio risk is simply <span class=\"mi\">σ<sub>p<\/sub> = w<sub>m<\/sub> σ<sub>m<\/sub><\/span>. Reaching 26% needs <span class=\"mi\">w<sub>m<\/sub> = 26/20 = 1.3<\/span>: 130% in the market and −30% in the risk-free asset, so the investor is <strong>borrowing<\/strong>.<\/p>\n<p>When borrowing costs more than lending, the CML bends at the market portfolio. To the left of it, the slope is <span class=\"mi\">(9-3)/20 = 0.30<\/span>. To the right, it's flatter, <span class=\"mi\">(9-5)/20 = 0.20<\/span>, because leverage costs 5%, not 3%.<\/p>\n<div class=\"math-block\">E(R<sub>p<\/sub>) = 1.3 × 9% - 0.3 × 5% = 10.2%<\/div>\n<p>As a check, the borrowing segment gives <span class=\"mi\">5% + 0.20 × 26% = 10.2%<\/span>.<\/p>\n<p>B charges the 3% lending rate on the borrowed money, which would be right only if borrowing cost the same as lending. C leaves out the cost of borrowing entirely.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 122,
+        category: "Risk modification methods",
+        stem: "<p>The CFO of Nordhaven Foods, a mid-sized food processor, is reviewing four steps taken this year:<\/p>\n<ol><li>Buying wheat futures to lock in the cost of next year's flour purchases.<\/li><li>Creating an internal reserve fund to cover expected losses from small product recalls, instead of buying recall insurance.<\/li><li>Buying property insurance on its main factory.<\/li><li>Exiting a planned expansion into a country with a record of expropriation.<\/li><\/ol>\n<p>Which classification of these steps under the standard risk-modification framework is most accurate?<\/p>",
+        options: [
+          "Step 1 is risk transfer, step 2 is risk acceptance, and step 4 is risk prevention and avoidance.",
+          "Step 1 is risk shifting, step 2 is risk acceptance (self-insurance), and step 3 is risk transfer.",
+          "Step 2 is risk prevention and avoidance, step 3 is risk shifting, and step 4 is risk acceptance."
+        ],
+        correct: 1,
+        explanation: "<p>The Level I risk-management reading sorts the ways an organization can change its risk profile into four methods:<\/p>\n<ul><li><strong>Risk prevention and avoidance:<\/strong> don't take on the risk at all, or act to stop it occurring. Example: walking away from an activity whose risk outweighs its benefit (step 4). Avoidance usually also means giving up the activity's return.<\/li><li><strong>Risk acceptance:<\/strong> keep the risk. This can be <em>self-insurance<\/em>, such as holding reserves for expected losses, or diversification. Step 2 is self-insurance: the firm keeps the recall risk and funds it internally. It makes sense when losses are frequent, small and predictable, so that insurance premiums (which include the insurer's costs and profit) cost more than the losses themselves.<\/li><li><strong>Risk transfer:<\/strong> pass the risk to another party, typically an <strong>insurer<\/strong>, for a premium (step 3). The insurer takes the loss, often pooling many uncorrelated risks.<\/li><li><strong>Risk shifting:<\/strong> change the <em>distribution<\/em> of outcomes with <strong>derivatives<\/strong> such as futures, forwards, swaps or options (step 1). A futures hedge removes both the upside and the downside of price moves, while options cut off one tail for a premium.<\/li><\/ul>\n<p>The key test between transfer and shifting is the instrument. Insurance contracts are transfer, and derivatives are shifting. Choosing among methods is a cost-benefit decision: each method should be used until its marginal cost equals its marginal benefit.<\/p>\n<p>A labels the futures hedge as transfer. That is the classic mix-up: transfer means insurance. C calls a reserve fund avoidance (the firm still bears the risk), calls insurance shifting, and calls exiting the expansion acceptance, which is the opposite of what it is.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 132,
+        category: "Global minimum-variance portfolio of two risky assets",
+        stem: "<p>An investor can combine two risky assets. Asset X has an expected return of 8% and a standard deviation of 20%. Asset Y has an expected return of 5% and a standard deviation of 10%. The correlation between their returns is −0.20. Short sales are not allowed. For the portfolio of X and Y with the lowest possible standard deviation, the weight in Asset X and the portfolio's standard deviation are closest to:<\/p>",
+        options: [
+          "24% in X, standard deviation 8.14%",
+          "20% in X, standard deviation 8.20%",
+          "76% in X, standard deviation 14.88%"
+        ],
+        correct: 0,
+        explanation: "<p>The <strong>global minimum-variance portfolio<\/strong> is the leftmost point of the minimum-variance frontier: the combination of risky assets with the smallest possible variance. With two assets, the portfolio variance is<\/p>\n<div class=\"math-block\">σ<sub>p<\/sub><sup>2<\/sup> = w<sup>2<\/sup>σ<sub>X<\/sub><sup>2<\/sup> + (1-w)<sup>2<\/sup>σ<sub>Y<\/sub><sup>2<\/sup> + 2w(1-w) <span class=\"mtext\">Cov<\/span><sub>XY<\/sub><\/div>\n<p>Setting the derivative with respect to <span class=\"mi\">w<\/span> to zero gives the weight in X:<\/p>\n<div class=\"math-block\">w<sub>X<\/sub><sup>*<\/sup> = <span class=\"frac\"><span class=\"frac-num\">σ<sub>Y<\/sub><sup>2<\/sup> - <span class=\"mtext\">Cov<\/span><sub>XY<\/sub><\/span><span class=\"frac-den\">σ<sub>X<\/sub><sup>2<\/sup> + σ<sub>Y<\/sub><sup>2<\/sup> - 2 <span class=\"mtext\">Cov<\/span><sub>XY<\/sub><\/span><\/span><\/div>\n<p><strong>Step 1, covariance:<\/strong> <span class=\"mi\"><span class=\"mtext\">Cov<\/span><sub>XY<\/sub> = ρ σ<sub>X<\/sub>σ<sub>Y<\/sub> = -0.20 × 0.20 × 0.10 = -0.0040<\/span>.<\/p>\n<p><strong>Step 2, weight:<\/strong><\/p>\n<div class=\"math-block\">w<sub>X<\/sub><sup>*<\/sup> = <span class=\"frac\"><span class=\"frac-num\">0.0100 - (-0.0040)<\/span><span class=\"frac-den\">0.0400 + 0.0100 - 2(-0.0040)<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.0140<\/span><span class=\"frac-den\">0.0580<\/span><\/span> = 0.2414<\/div>\n<p>So about 24% goes into X and 76% into Y.<\/p>\n<p><strong>Step 3, standard deviation:<\/strong><\/p>\n<div class=\"math-block\">σ<sub>p<\/sub><sup>2<\/sup> = 0.2414<sup>2<\/sup>(0.04) + 0.7586<sup>2<\/sup>(0.01) + 2(0.2414)(0.7586)(-0.004) = 0.002331 + 0.005755 - 0.001465 = 0.006621<\/div>\n<p><span class=\"mi\">σ<sub>p<\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">0.006621<\/span><\/span> = 8.14%<\/span>. That is below the 10% standard deviation of Y alone, which shows the diversification benefit: adding some of the riskier asset X <em>lowers<\/em> total risk because the correlation is well below 1. (The portfolio's expected return is <span class=\"mi\">0.2414 × 8% + 0.7586 × 5% = 5.72%<\/span>, higher than Y's 5% with less risk, so holding Y alone is inefficient.)<\/p>\n<p>B (20% in X) weights the assets by inverse variance, <span class=\"mi\">σ<sub>Y<\/sub><sup>2<\/sup>/(σ<sub>X<\/sub><sup>2<\/sup> + σ<sub>Y<\/sub><sup>2<\/sup>) = 0.01/0.05<\/span>. That formula is the minimum-variance weight only when the correlation is zero; it ignores the negative covariance, which makes X a better hedge and pushes more weight into it. Its standard deviation, 8.20%, is close but not the minimum. C swaps the two weights, putting the larger weight on the more volatile asset, which gives 14.88%.<\/p>\n<p>A quick check on intuition: the lower-risk asset always gets the larger weight in the minimum-variance portfolio unless the correlation is high enough to make the riskier asset useless as a diversifier (here, if <span class=\"mi\">ρ ≥ σ<sub>Y<\/sub>/σ<sub>X<\/sub> = 0.5<\/span>, the weight in X would be zero or negative).<\/p>"
+      },
+      {
+        id: 13,
+        ref: 142,
+        category: "Annualized after-tax real return",
+        stem: "<p>An investor held a balanced fund for 30 months and earned a holding period return of 26.0% before taxes. Investment returns are taxed each year at 30%, and inflation has averaged 3.0% per year. Assume the return accrued at a constant compound rate over the holding period. The investor's annualized <strong>after-tax real<\/strong> return is <em>closest<\/em> to:<\/p>",
+        options: [
+          "3.67%.",
+          "4.16%.",
+          "4.68%."
+        ],
+        correct: 0,
+        explanation: "<p>Three steps, always in this order: (1) annualize the holding period return by compounding, (2) apply the tax rate to the whole nominal return, (3) remove inflation with the Fisher relation, not by subtraction.<\/p>\n<p><strong>Step 1, annualize.<\/strong> A holding period of <span class=\"mi\">T = 30/12 = 2.5<\/span> years:<\/p>\n<div class=\"math-block\">R<sub>annual<\/sub> = (1 + 0.26)<sup>1/2.5<\/sup> - 1 = 1.26<sup>0.4<\/sup> - 1 ≈ 9.685%<\/div>\n<p><strong>Step 2, after-tax nominal.<\/strong> Taxes are levied on the nominal return, including the part that only compensates for inflation:<\/p>\n<div class=\"math-block\">R<sub>after<span class=\"mtext\">-<\/span>tax<\/sub> = 9.685% × (1 - 0.30) ≈ 6.780%<\/div>\n<p><strong>Step 3, real.<\/strong> Use the multiplicative (Fisher) relation:<\/p>\n<div class=\"math-block\">R<sub>real<\/sub> = <span class=\"frac\"><span class=\"frac-num\">1.06780<\/span><span class=\"frac-den\">1.030<\/span><\/span> - 1 ≈ 3.67%<\/div>\n<p>B annualizes by simple division (<span class=\"mi\">26% / 2.5 = 10.4%<\/span>), which ignores compounding and overstates the annual return; it then gives <span class=\"mi\">1.0728/1.03 - 1 = 4.16%<\/span>. C subtracts inflation <em>before<\/em> tax, <span class=\"mi\">(9.685% - 3%) × 0.70 = 4.68%<\/span>, as if only the real part of the return were taxed. Tax systems tax nominal returns, which is why inflation hurts taxable investors twice.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 152,
+        category: "Jensen's alpha with beta estimated from correlation",
+        stem: "<p>A fund manager reports the following for the past year:<\/p>\n<ul><li>Fund return: 12.0%; fund standard deviation: 30%<\/li><li>Market return: 9.0%; market standard deviation: 18%<\/li><li>Correlation between the fund and the market: 0.66<\/li><li>Risk-free rate: 3.0%<\/li><\/ul>\n<p>The fund's Jensen's alpha is <em>closest to<\/em>:<\/p>",
+        options: [
+          "−1.00%",
+          "3.00%",
+          "2.40%"
+        ],
+        correct: 2,
+        explanation: "<p><strong>Beta<\/strong> measures only the systematic part of a portfolio's risk. It is the covariance with the market divided by the market variance, which simplifies to the correlation times the ratio of standard deviations:<\/p>\n<div class=\"math-block\">β<sub>i<\/sub> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Cov<\/span>(R<sub>i<\/sub>, R<sub>m<\/sub>)<\/span><span class=\"frac-den\">σ<sub>m<\/sub><sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">ρ<sub>i,m<\/sub> σ<sub>i<\/sub><\/span><span class=\"frac-den\">σ<sub>m<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.66 × 30%<\/span><span class=\"frac-den\">18%<\/span><\/span> = 1.10<\/div>\n<p><strong>Jensen's alpha<\/strong> is the realized return minus the return the CAPM required for that level of systematic risk:<\/p>\n<div class=\"math-block\">α = R<sub>i<\/sub> - [R<sub>f<\/sub> + β<sub>i<\/sub> (R<sub>m<\/sub> - R<sub>f<\/sub>)] = 12.0% - [3.0% + 1.10 × 6.0%] = 12.0% - 9.6% = 2.40%<\/div>\n<p>A positive alpha means the manager earned more than the CAPM predicts given the fund's beta. Note that the fund's high total risk (30%) is mostly diversifiable: only <span class=\"mi\">0.66<sup>2<\/sup> = 43.6%<\/span> of its variance is explained by the market, and the CAPM does not reward the rest.<\/p>\n<p>A ignores the correlation and uses <span class=\"mi\">β = σ<sub>i<\/sub> / σ<sub>m<\/sub> = 1.667<\/span>, which treats all of the fund's risk as systematic: required return <span class=\"mi\">3% + 1.667 × 6% = 13.0%<\/span>, alpha <span class=\"mi\">-1.00%<\/span>. This is only valid if <span class=\"mi\">ρ = 1<\/span>. B simply compares the fund with the market (<span class=\"mi\">12% - 9% = 3.00%<\/span>), which is correct only if the fund's beta is exactly 1.0.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 162,
+        category: "Single-index model",
+        stem: "<p>An analyst uses the single-index (market) model, in which the only source of correlation between stocks is their common exposure to the market. Stock A has a beta of 1.20 and a total standard deviation of 30%. Stock B has a beta of 0.80 and a total standard deviation of 25%. The market's standard deviation is 20%. The standard deviation of a portfolio invested 50% in A and 50% in B is closest to:<\/p>",
+        options: [
+          "20.00%",
+          "23.94%",
+          "27.50%"
+        ],
+        correct: 1,
+        explanation: "<p>The single-index model writes each stock's return as <span class=\"mi\">R<sub>i<\/sub> = α<sub>i<\/sub> + β<sub>i<\/sub> R<sub>m<\/sub> + ε<sub>i<\/sub><\/span>, where the residuals <span class=\"mi\">ε<sub>i<\/sub><\/span> are uncorrelated with the market and with each other. Two results follow.<\/p>\n<ol><li>Each stock's total variance splits into a systematic part and a nonsystematic (firm-specific) part: <span class=\"mi\">σ<sub>i<\/sub><sup>2<\/sup> = β<sub>i<\/sub><sup>2<\/sup> σ<sub>m<\/sub><sup>2<\/sup> + σ<sub>ε i<\/sub><sup>2<\/sup><\/span>.<\/li><li>The covariance between two stocks comes only from the market: <span class=\"mi\"><span class=\"mtext\">Cov<\/span>(R<sub>A<\/sub>, R<sub>B<\/sub>) = β<sub>A<\/sub> β<sub>B<\/sub> σ<sub>m<\/sub><sup>2<\/sup><\/span>. This is why the model needs far fewer inputs than estimating every pairwise covariance.<\/li><\/ol>\n<p>Covariance and correlation:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cov<\/span>(R<sub>A<\/sub>,R<sub>B<\/sub>) = 1.20 × 0.80 × 0.20<sup>2<\/sup> = 0.0384    ρ<sub>AB<\/sub> = <span class=\"frac\"><span class=\"frac-num\">0.0384<\/span><span class=\"frac-den\">0.30 × 0.25<\/span><\/span> = 0.512<\/div>\n<p>Portfolio variance with the usual two-asset formula:<\/p>\n<div class=\"math-block\">σ<sub>p<\/sub><sup>2<\/sup> = 0.5<sup>2<\/sup>(0.30<sup>2<\/sup>) + 0.5<sup>2<\/sup>(0.25<sup>2<\/sup>) + 2(0.5)(0.5)(0.0384) = 0.0225 + 0.015625 + 0.0192 = 0.057325<\/div>\n<div class=\"math-block\">σ<sub>p<\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">0.057325<\/span><\/span> = 23.94%<\/div>\n<p>Cross-check by splitting the risk. The portfolio beta is <span class=\"mi\">0.5(1.20) + 0.5(0.80) = 1.00<\/span>, so systematic variance is <span class=\"mi\">1.00<sup>2<\/sup> × 0.04 = 0.04<\/span>. Residual variances are <span class=\"mi\">0.09 - 1.44(0.04) = 0.0324<\/span> for A and <span class=\"mi\">0.0625 - 0.64(0.04) = 0.0369<\/span> for B, and because residuals are uncorrelated they enter with squared weights: <span class=\"mi\">0.25(0.0324) + 0.25(0.0369) = 0.017325<\/span>. Total <span class=\"mi\">0.04 + 0.017325 = 0.057325<\/span>, the same answer.<\/p>\n<p>A, 20.00%, keeps only the systematic risk (<span class=\"mi\">β<sub>p<\/sub> σ<sub>m<\/sub><\/span>), as if the portfolio were fully diversified; with just two stocks, firm-specific risk is still large. C, 27.50%, is the weighted average of the two standard deviations, which is correct only if the correlation is +1; with a correlation of 0.512, diversification lowers the portfolio's risk below that average.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 174,
+        category: "Investor types",
+        stem: "<p>Two companies sponsor defined benefit (DB) pension plans.<\/p>\n<ul><li><strong>Plan X<\/strong> (Baltica Steel): 70% of participants are already retired and drawing benefits. The plan is 80% funded. Baltica's earnings are highly cyclical and strongly correlated with equity market returns, and the company carries heavy debt.<\/li><li><strong>Plan Y<\/strong> (NordSoft): the average participant is 34 years old and no one is retired yet. The plan is 110% funded. NordSoft has a strong balance sheet, and its earnings have low correlation with the plan's assets.<\/li><\/ul>\n<p>Compared with Plan Y, Plan X most likely has:<\/p>",
+        options: [
+          "a shorter time horizon, greater liquidity needs and a lower risk tolerance.",
+          "a shorter time horizon and greater liquidity needs, but a higher risk tolerance, because its funding shortfall requires higher returns to close the gap.",
+          "a similar time horizon, because a DB plan is an ongoing entity, and a lower risk tolerance only because of its funding shortfall."
+        ],
+        correct: 0,
+        explanation: "<p>In a DB plan the sponsor promises a specified benefit, so the <strong>sponsor bears the investment risk<\/strong>: if assets fall short of liabilities, the company must contribute more. (In a defined contribution plan the participants bear it.) When you describe a DB plan's objectives and constraints, look at the liabilities and at the sponsor's ability to absorb losses:<\/p>\n<ul><li><strong>Time horizon<\/strong> depends on the plan's liabilities. A plan whose participants are mostly retired must pay benefits now and over the next few years, so its liabilities have a short duration. A young workforce means benefits are paid decades from now. Plan X's horizon is therefore shorter.<\/li><li><strong>Liquidity needs<\/strong> come from benefit payments in excess of contributions. Plan X pays pensions to 70% of its participants, so it needs much more cash than Plan Y, which pays almost nothing yet.<\/li><li><strong>Risk tolerance<\/strong> falls when (1) the plan is underfunded, so there is no surplus to absorb losses, (2) the sponsor is financially weak, so it cannot easily make extra contributions, (3) the sponsor's earnings are correlated with plan assets, so the plan needs extra money exactly when the company can least afford it, and (4) the liabilities are short-duration, leaving little time to recover from losses. Plan X fails all four tests, while Plan Y passes all of them.<\/li><\/ul>\n<p>B confuses <em>return need<\/em> with <em>risk tolerance<\/em>. An underfunded plan may want higher returns, but that does not increase its ability to bear losses. Taking more risk to close a gap can make the shortfall much worse, and the sponsor's weak, correlated earnings mean it could not fill a larger hole.<\/p>\n<p>C is wrong twice. Even though a DB plan is ongoing, its horizon is set by when the benefits must be paid, and a mostly retired workforce clearly shortens it. Also, the funding shortfall is only one of several reasons for Plan X's lower risk tolerance: the sponsor's weak balance sheet, the correlation of its earnings with plan assets and the short liability duration all point the same way.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 184,
+        category: "Parametric value at risk with time scaling",
+        stem: "<p>Elena Marsh manages a €40,000,000 equity portfolio with an expected annual return of 8% and an annual standard deviation of 18%. Returns are assumed to be normally distributed and independent across months. Her risk committee asks for the one-month value at risk (VaR) at the 5% level, measured relative to zero (that is, the minimum loss expected in the worst 5% of months). Use <span class=\"mi\">z<sub>0.05<\/sub> = 1.645<\/span> and 12 months per year.<\/p>\n<p>The one-month 5% VaR is closest to:<\/p>",
+        options: [
+          "€3.15 million",
+          "€3.42 million",
+          "€8.64 million"
+        ],
+        correct: 0,
+        explanation: "<p>Parametric (variance–covariance) VaR measured relative to zero is the loss at the cutoff of the return distribution:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">VaR<\/span> = (z × σ<sub><span class=\"mtext\">period<\/span><\/sub> - μ<sub><span class=\"mtext\">period<\/span><\/sub>) × V<\/div>\n<p><strong>Step 1: scale to one month.<\/strong> The mean scales with time and the standard deviation with the square root of time:<\/p>\n<div class=\"math-block\">μ<sub><span class=\"mtext\">month<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">8%<\/span><span class=\"frac-den\">12<\/span><\/span> = 0.667%    σ<sub><span class=\"mtext\">month<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">18%<\/span><span class=\"frac-den\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">12<\/span><\/span><\/span><\/span> = 5.196%<\/div>\n<p><strong>Step 2: find the 5% cutoff return.<\/strong><\/p>\n<div class=\"math-block\">μ<sub><span class=\"mtext\">month<\/span><\/sub> - 1.645 × σ<sub><span class=\"mtext\">month<\/span><\/sub> = 0.667% - 8.548% = -7.881%<\/div>\n<p><strong>Step 3: convert to euros.<\/strong><\/p>\n<div class=\"math-block\"><span class=\"mtext\">VaR<\/span> = 7.881% × €40,000,000 ≈ €3.15 <span class=\"mtext\"> million<\/span><\/div>\n<p>Interpretation: in 5% of months the portfolio is expected to lose at least about €3.15 million. VaR does not say how large the loss can be in those months; conditional VaR (expected shortfall) measures the average loss beyond the cutoff.<\/p>\n<p>B ignores the expected return and uses only <span class=\"mi\">1.645 × 5.196% = 8.548%<\/span>, giving €3.42 million. That is the VaR relative to the mean, not relative to zero as the committee asked.<\/p>\n<p>C uses annual figures without scaling: <span class=\"mi\">(1.645 × 18% - 8%) × €40<span class=\"mtext\">M<\/span> = 21.61% × €40<span class=\"mtext\">M<\/span> ≈ €8.64<\/span> million, which is the one-year VaR, not the one-month VaR.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 200,
+        category: "ESG investment approaches",
+        stem: "<p>An investment committee is reviewing three new mandates:<\/p>\n<ul><li><strong>Mandate 1:<\/strong> excludes every company that earns more than 10% of revenue from thermal coal or controversial weapons.<\/li><li><strong>Mandate 2:<\/strong> in each sector, holds only the companies with the highest ESG scores relative to their sector peers, while keeping sector weights close to the benchmark.<\/li><li><strong>Mandate 3:<\/strong> invests in private funds that finance affordable housing, targeting a market-rate return and reporting the number of low-income households housed each year.<\/li><\/ul>\n<p>Which of the following <em>most accurately<\/em> identifies the ESG approach of each mandate?<\/p>",
+        options: [
+          "Mandate 1: negative screening; Mandate 2: positive (best-in-class) screening; Mandate 3: impact investing.",
+          "Mandate 1: ESG integration; Mandate 2: thematic investing; Mandate 3: impact investing.",
+          "Mandate 1: negative screening; Mandate 2: positive (best-in-class) screening; Mandate 3: thematic investing."
+        ],
+        correct: 0,
+        explanation: "<p>The Level I curriculum (Portfolio Management, \"Basics of Portfolio Planning and Construction\" and the ESG material) describes several ways to bring environmental, social and governance considerations into a portfolio:<\/p>\n<ul><li><strong>Negative (exclusionary) screening:<\/strong> removes specific companies, sectors or activities from the investable universe, based on values or norms, such as tobacco, weapons or fossil fuels. It is a rule about what <em>not<\/em> to own.<\/li><li><strong>Positive screening / best-in-class:<\/strong> includes companies with strong ESG performance <em>relative to their peers<\/em>. Because the comparison is made within each sector, the portfolio can stay sector-neutral against its benchmark.<\/li><li><strong>ESG integration:<\/strong> builds material ESG factors into ordinary financial analysis, such as cash flow forecasts, discount rates and risk assessment, alongside traditional factors. It does not by itself exclude or include anything.<\/li><li><strong>Thematic investing:<\/strong> picks investments linked to a theme or trend, such as clean energy, water or ageing populations. The focus is exposure to the theme, not measured outcomes.<\/li><li><strong>Impact investing:<\/strong> aims for a positive, <em>measurable<\/em> social or environmental impact together with a financial return. Intentionality plus measurement and reporting of the impact are the key features.<\/li><\/ul>\n<p>Applying these definitions: Mandate 1 is a revenue-threshold exclusion, so negative screening. Mandate 2 picks the ESG leaders within each sector, so best-in-class (positive) screening. Mandate 3 intends a social outcome and measures and reports it (households housed) alongside a market-rate return, so impact investing.<\/p>\n<p>B is wrong because ESG integration does not exclude companies: it changes how each company is analysed and valued. Choosing sector leaders by ESG score is best-in-class screening, not a theme.<\/p>\n<p>C is wrong only for Mandate 3. Affordable housing could be a theme, but the mandate's defining features are the intended social outcome and the measurement and reporting of that outcome. Those make it impact investing. A thematic fund would simply seek exposure to housing without committing to measure its impact.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 210,
+        category: "IPS return objective",
+        stem: "<p>The Helion University endowment has €500 million in assets. Its investment policy statement sets three return requirements:<\/p>\n<ul><li>an annual spending rate of 4.5% of assets, paid to the university;<\/li><li>preservation of the endowment's real (inflation-adjusted) value, with expected inflation of 2.5% a year;<\/li><li>investment management costs of 0.4% of assets a year.<\/li><\/ul>\n<p>The investment committee states that the return objective must be computed on a compounded (multiplicative) basis.<\/p>\n<p>The minimum nominal annual return the endowment must earn is <em>closest<\/em> to:<\/p>",
+        options: [
+          "7.11%",
+          "7.40%",
+          "7.54%"
+        ],
+        correct: 2,
+        explanation: "<p>The return objective in an IPS states the return the portfolio needs to meet its obligations. For an endowment that must spend a fixed share of assets <em>and<\/em> keep its purchasing power intact, the portfolio has to cover three things each year: the payout, inflation, and costs. Each requirement compounds on top of the others, so the multiplicative form is:<\/p>\n<div class=\"math-block\">1 + r = (1 + <span class=\"mtext\">spending<\/span>)(1 + <span class=\"mtext\">inflation<\/span>)(1 + <span class=\"mtext\">costs<\/span>)<\/div>\n<div class=\"math-block\">1 + r = 1.045 × 1.025 × 1.004 = 1.071125 × 1.004 = 1.07541<\/div>\n<p>So <span class=\"mi\">r ≈ 7.54%<\/span>. Intuitively, after paying out 4.5%, the remaining assets still have to grow with inflation, and the cost drag applies to the grown asset base, which is why the result is slightly more than the simple sum.<\/p>\n<p>B adds the three rates: <span class=\"mi\">4.5% + 2.5% + 0.4% = 7.40%<\/span>. The additive method is a common approximation, but it ignores the cross-products and the committee specifically asked for the compounded basis.<\/p>\n<p>A compounds spending and inflation (<span class=\"mi\">1.045 × 1.025 - 1 = 7.11%<\/span>) but forgets the 0.4% management costs. Costs are a real drag on the portfolio, so a return of 7.11% would slowly erode the endowment's real value.<\/p>"
+      },
+      {
+        id: 20,
+        ref: 308,
+        category: "The portfolio management process",
+        stem: "<p>In the portfolio management process, the planning step most likely includes:<\/p>",
+        options: [
+          "executing trades to rebalance the portfolio.",
+          "measuring performance after the investment period has ended.",
+          "identifying the client's objectives and constraints and preparing an investment policy statement."
+        ],
+        correct: 2,
+        explanation: "<p>The planning step covers understanding the client, specifying objectives and constraints, and preparing the investment policy statement. Execution is part of the execution step, and performance measurement is part of the feedback step.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 310,
+        category: "Adding an asset class",
+        stem: "<p>An institutional portfolio <span class=\"mi\">P<\/span> has an expected annual return of 9.0% and a standard deviation of 15.0%. The risk-free rate is 3.0%. The portfolio manager is evaluating whether to add a small allocation to a new asset class with an annual standard deviation of 20.0% and a correlation of 0.35 with portfolio <span class=\"mi\">P<\/span>. Assuming the new asset class is added to portfolio <span class=\"mi\">P<\/span>, the <em>minimum<\/em> expected annual return on the new asset class required to increase the portfolio's Sharpe ratio is <em>closest<\/em> to:<\/p>",
+        options: [
+          "5.8%.",
+          "7.2%.",
+          "11.0%."
+        ],
+        correct: 0,
+        explanation: "<p>Adding a new asset (or asset class) to an existing portfolio improves the portfolio's Sharpe ratio if and only if the new asset's standalone Sharpe ratio exceeds the product of the existing portfolio's Sharpe ratio and the correlation between the new asset and the existing portfolio:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">E(R<sub><span class=\"mtext\">new<\/span><\/sub>) - R<sub>f<\/sub><\/span><span class=\"frac-den\">σ<sub><span class=\"mtext\">new<\/span><\/sub><\/span><\/span> &gt; (<span class=\"frac\"><span class=\"frac-num\">E(R<sub>P<\/sub>) - R<sub>f<\/sub><\/span><span class=\"frac-den\">σ<sub>P<\/sub><\/span><\/span>) × ρ<sub><span class=\"mtext\">new<\/span>,P<\/sub><\/div>\n<p>First, compute the Sharpe ratio of the existing portfolio <span class=\"mi\">P<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Sharpe<\/span><sub>P<\/sub> = <span class=\"frac\"><span class=\"frac-num\">9.0% - 3.0%<\/span><span class=\"frac-den\">15.0%<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">6.0%<\/span><span class=\"frac-den\">15.0%<\/span><\/span> = 0.40<\/div>\n<p>Next, solve the inequality for the minimum required expected return <span class=\"mi\">E(R<sub><span class=\"mtext\">new<\/span><\/sub>)<\/span>:<\/p>\n<div class=\"math-block\">E(R<sub><span class=\"mtext\">new<\/span><\/sub>) &gt; R<sub>f<\/sub> + <span class=\"mtext\">Sharpe<\/span><sub>P<\/sub> × ρ<sub><span class=\"mtext\">new<\/span>,P<\/sub> × σ<sub><span class=\"mtext\">new<\/span><\/sub><\/div>\n<div class=\"math-block\">E(R<sub><span class=\"mtext\">new<\/span><\/sub>) &gt; 3.0% + 0.40 × 0.35 × 20.0% = 3.0% + 2.8% = 5.8%<\/div>\n<p>Intuitively, a new asset does <em>not<\/em> need a higher standalone Sharpe ratio than the existing portfolio to add value. Here, an expected return just above 5.8% implies a standalone Sharpe ratio of only <span class=\"mi\">(5.8% - 3.0%) / 20.0% = 0.14<\/span>, well below portfolio <span class=\"mi\">P<\/span>'s 0.40. Because its correlation with <span class=\"mi\">P<\/span> is low (<span class=\"mi\">0.35<\/span>), its diversification benefit reduces portfolio risk enough that even a modest excess return improves the combined portfolio's risk-adjusted return. Option B (7.2%) mistakenly omits the risk-free rate when computing <span class=\"mi\"><span class=\"mtext\">Sharpe<\/span><sub>P<\/sub><\/span>, using <span class=\"mi\">9.0% / 15.0% = 0.60<\/span> instead of <span class=\"mi\">0.40<\/span> (<span class=\"mi\">3.0% + 0.60 × 0.35 × 20.0% = 7.2%<\/span>). Option C (11.0%) omits the correlation factor <span class=\"mi\">ρ<sub><span class=\"mtext\">new<\/span>,P<\/sub> = 0.35<\/span> and incorrectly requires the new asset's standalone Sharpe ratio to exceed <span class=\"mi\">0.40<\/span> (<span class=\"mi\">3.0% + 0.40 × 20.0% = 11.0%<\/span>).<\/p>"
+      },
+      {
+        id: 22,
+        ref: 324,
+        category: "Evaluating managers with the Treynor ratio versus the Sharpe ratio",
+        stem: "<p>An institutional investor holds a large, well-diversified global equity portfolio and plans to allocate a small sleeve to one of three active equity funds. The risk-free rate is 4.0%, and the funds' historical return and risk characteristics are shown below:<\/p>\n<ul><li><strong>Fund X:<\/strong> Expected return = 10.0%, standard deviation (<span class=\"mi\">σ<\/span>) = 15.0%, beta (<span class=\"mi\">β<\/span>) = 0.80<\/li><li><strong>Fund Y:<\/strong> Expected return = 12.0%, standard deviation (<span class=\"mi\">σ<\/span>) = 12.5%, beta (<span class=\"mi\">β<\/span>) = 1.00<\/li><li><strong>Fund Z:<\/strong> Expected return = 14.5%, standard deviation (<span class=\"mi\">σ<\/span>) = 20.0%, beta (<span class=\"mi\">β<\/span>) = 1.25<\/li><\/ul>\n<p>Based on the appropriate risk-adjusted performance measure for adding a single fund to an already well-diversified portfolio, which fund is <em>most<\/em> attractive?<\/p>",
+        options: [
+          "Fund X",
+          "Fund Y",
+          "Fund Z"
+        ],
+        correct: 2,
+        explanation: "<p>A portfolio's <strong>total risk<\/strong> (measured by standard deviation, <span class=\"mi\">σ<\/span>) has two components: <strong>systematic (market) risk<\/strong> (measured by beta, <span class=\"mi\">β<\/span>), which cannot be diversified away, and <strong>unsystematic (idiosyncratic) risk<\/strong>, which is eliminated when assets are combined in a well-diversified portfolio. Choosing the right risk-adjusted performance ratio depends on whether the fund will be held alone or as part of a diversified portfolio:<\/p>\n<ul><li><strong>Sharpe ratio<\/strong> <span class=\"mi\">= (R<sub>p<\/sub> - R<sub>f<\/sub>) / σ<sub>p<\/sub><\/span>: Measures excess return per unit of <em>total<\/em> risk. Use it when evaluating a <strong>standalone portfolio<\/strong> (the investor's entire risky portfolio), where both systematic and unsystematic risk matter.<\/li><li><strong>Treynor ratio<\/strong> <span class=\"mi\">= (R<sub>p<\/sub> - R<sub>f<\/sub>) / β<sub>p<\/sub><\/span>: Measures excess return per unit of <em>systematic<\/em> risk (valid when <span class=\"mi\">β<sub>p<\/sub> &gt; 0<\/span>). Use it when evaluating a <strong>sub-portfolio or active manager<\/strong> to be added to an already well-diversified portfolio, because the fund's unsystematic risk will be diversified away in the broader portfolio.<\/li><\/ul>\n<p>Because this investor is adding a small sleeve to an already well-diversified equity portfolio, the <strong>Treynor ratio<\/strong> is the appropriate ranking metric:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Treynor<\/span><sub>X<\/sub> = <span class=\"frac\"><span class=\"frac-num\">10.0% - 4.0%<\/span><span class=\"frac-den\">0.80<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">6.0%<\/span><span class=\"frac-den\">0.80<\/span><\/span> = 7.50%<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Treynor<\/span><sub>Y<\/sub> = <span class=\"frac\"><span class=\"frac-num\">12.0% - 4.0%<\/span><span class=\"frac-den\">1.00<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">8.0%<\/span><span class=\"frac-den\">1.00<\/span><\/span> = 8.00%<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Treynor<\/span><sub>Z<\/sub> = <span class=\"frac\"><span class=\"frac-num\">14.5% - 4.0%<\/span><span class=\"frac-den\">1.25<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">10.5%<\/span><span class=\"frac-den\">1.25<\/span><\/span> = 8.40%<\/div>\n<p>Fund Z earns the highest excess return per unit of systematic risk (8.40%) and is therefore the most attractive addition.<\/p>\n<p>Option B (Fund Y) is the trap for using the <strong>Sharpe ratio<\/strong>: Fund Y has the highest Sharpe ratio at <span class=\"mi\">(12.0% - 4.0%)/12.5% = 0.640<\/span>, compared with <span class=\"mi\">0.400<\/span> for Fund X and <span class=\"mi\">0.525<\/span> for Fund Z. However, the Sharpe ratio penalizes Fund Z for its higher total volatility (<span class=\"mi\">σ = 20.0%<\/span>), which includes unsystematic risk that will largely disappear once combined with the investor's existing diversified portfolio. Option A (Fund X) has the lowest beta (<span class=\"mi\">0.80<\/span>) and also ranks first if one forgets to subtract the 4.0% risk-free rate in the Treynor numerator (<span class=\"mi\">10.0%/0.80 = 12.50%<\/span>, vs. <span class=\"mi\">12.00%<\/span> for Fund Y and <span class=\"mi\">11.60%<\/span> for Fund Z), which improperly ignores the risk-free return available without taking any market risk.<\/p>"
+      },
+      {
+        id: 23,
+        ref: 334,
+        category: "Risk governance",
+        stem: "<p>Northstar Asset Management is formalizing an enterprise risk management (ERM) framework for its institutional multi-asset strategies. During the governance review, three proposals are presented to the board of directors:<\/p>\n<ul><li><strong>Proposal 1:<\/strong> The board sets the firm's overall risk tolerance from the top down—specifying which risks are acceptable and how much aggregate risk the firm will bear—and management then translates that tolerance into quantitative risk budgets (such as active risk or VaR limits) for each investment team.<\/li><li><strong>Proposal 2:<\/strong> The chief risk officer (CRO) reports directly to the chief investment officer (CIO) so that desk-level risk limits can be adjusted quickly when portfolio managers identify time-sensitive trading opportunities.<\/li><li><strong>Proposal 3:<\/strong> Multi-asset portfolios are evaluated using each asset class's contribution to total portfolio risk rather than its percentage of market value, recognizing that a 60% equity / 40% bond portfolio derives far more than 60% of its total variance from equities.<\/li><\/ul>\n<p>Which proposal is <em>most<\/em> likely to weaken the firm's risk governance framework?<\/p>",
+        options: [
+          "Proposal 1",
+          "Proposal 2",
+          "Proposal 3"
+        ],
+        correct: 1,
+        explanation: "<p>Effective <strong>risk governance<\/strong> is the top-down foundation of an enterprise risk management (ERM) framework. It defines how the board of directors and senior management set the organization's risk tolerance, oversee risk-taking, and ensure that the risk management function can monitor and challenge investment decisions objectively.<\/p>\n<p>A core requirement of sound risk governance is <strong>independence of the risk management function<\/strong> from the business units that take risks. Having the CRO report directly to the CIO (Proposal 2) creates a direct conflict of interest: the executive responsible for generating investment performance and taking market risk would also control the authority, compensation, and escalation path of the officer tasked with enforcing risk limits. Under best-practice ERM governance, the CRO should report independently to the CEO and/or the board's risk committee (with a direct line to the board), ensuring limits cannot be quietly overridden to chase short-term trades.<\/p>\n<p>Proposal 1 correctly describes the two-step relationship between <strong>risk tolerance<\/strong> and <strong>risk budgeting<\/strong>. Risk tolerance is a top-down, board-level decision establishing which risks the organization is willing to accept and how much aggregate risk it can bear to pursue its goals. Risk budgeting then operationalizes that tolerance by allocating quantitative risk limits—measured by metrics such as Value at Risk (VaR), tracking error (active risk), beta, or factor sensitivities—across strategies, portfolios, or business lines.<\/p>\n<p>Proposal 3 correctly reflects a central insight of risk budgeting: <strong>capital weights do not equal risk weights<\/strong>. Because equities have much higher volatility than investment-grade bonds, a traditional 60% equity / 40% bond portfolio typically derives roughly 85%–90% of its total portfolio risk from equities. Measuring risk contributions rather than simple market-value weights prevents hidden risk concentration and supports more balanced risk allocation.<\/p>"
+      },
+      {
+        id: 24,
+        ref: 375,
+        category: "Optimal allocation between the risk-free asset and the optimal risky portfolio",
+        stem: "<p>An investor's utility function is <span class=\"mi\">U = E(R) - <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">2<\/span><\/span>Aσ<sup>2<\/sup><\/span>, with returns and standard deviations in decimals, and her risk-aversion coefficient is <span class=\"mi\">A = 4<\/span>. She can lend and borrow at the risk-free rate of 3.0% and can invest in an optimal risky portfolio with an expected return of 10.0% and a standard deviation of 20.0%. The weight in the optimal risky portfolio that maximizes her utility, and the expected return of her resulting complete portfolio, are closest to:<\/p>",
+        options: [
+          "43.75% and 6.06%",
+          "62.50% and 7.38%",
+          "87.50% and 9.13%"
+        ],
+        correct: 0,
+        explanation: "<p>Once a risk-free asset is available, every investor holds the same optimal risky portfolio, combined with the risk-free asset along the capital allocation line (CAL). Risk aversion only decides <strong>how much<\/strong> goes into the risky portfolio. With weight <span class=\"mi\">y<\/span> in the risky portfolio, the complete portfolio has:<\/p>\n<div class=\"math-block\">E(R<sub>C<\/sub>) = R<sub>f<\/sub> + y [E(R<sub>P<\/sub>) - R<sub>f<\/sub>],    σ<sub>C<\/sub> = y σ<sub>P<\/sub><\/div>\n<p>Substitute into the utility function and maximize over <span class=\"mi\">y<\/span>:<\/p>\n<div class=\"math-block\">U(y) = R<sub>f<\/sub> + y [E(R<sub>P<\/sub>) - R<sub>f<\/sub>] - <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">2<\/span><\/span>A y<sup>2<\/sup>σ<sub>P<\/sub><sup>2<\/sup><\/div>\n<p>Setting the derivative to zero, <span class=\"mi\">[E(R<sub>P<\/sub>) - R<sub>f<\/sub>] - A y σ<sub>P<\/sub><sup>2<\/sup> = 0<\/span>, gives the optimal weight. The ½ cancels against the 2 from differentiating <span class=\"mi\">y<sup>2<\/sup><\/span>:<\/p>\n<div class=\"math-block\">y<sup>*<\/sup> = <span class=\"frac\"><span class=\"frac-num\">E(R<sub>P<\/sub>) - R<sub>f<\/sub><\/span><span class=\"frac-den\">A σ<sub>P<\/sub><sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.10 - 0.03<\/span><span class=\"frac-den\">4 × 0.20<sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.07<\/span><span class=\"frac-den\">0.16<\/span><\/span> = 0.4375<\/div>\n<p>So she puts 43.75% in the risky portfolio and 56.25% in the risk-free asset, and her expected return is <span class=\"mi\">0.03 + 0.4375 × 0.07 = 6.06%<\/span> (standard deviation <span class=\"mi\">0.4375 × 20% = 8.75%<\/span>).<\/p>\n<p>You can confirm by computing utility for each choice: A gives <span class=\"mi\">0.060625 - 2 × 0.0875<sup>2<\/sup> = 0.0453<\/span>; B gives <span class=\"mi\">0.07375 - 2 × 0.125<sup>2<\/sup> = 0.0425<\/span>; C gives <span class=\"mi\">0.09125 - 2 × 0.175<sup>2<\/sup> = 0.0300<\/span>. A has the highest utility.<\/p>\n<ul><li>B uses the total expected return instead of the risk premium in the numerator: <span class=\"mi\">0.10 / 0.16 = 62.5%<\/span>. Only the excess return over the risk-free rate rewards taking risk.<\/li><li>C keeps the ½ in the denominator, <span class=\"mi\">0.07 / (0.5 × 4 × 0.04) = 87.5%<\/span>, which doubles the risky weight. The ½ in the utility function cancels when you differentiate.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "10-portfolio-management.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">The replacement questions taken from saequus/cfa-level1-eval v1.1.0 are AI-written and were reviewed by the owner. Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

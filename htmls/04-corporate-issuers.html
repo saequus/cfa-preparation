@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Corporate Issuers: Practice Quiz (34 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Corporate Issuers: Practice Quiz</h1>
+          <p>34 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 34 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (34 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 34</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 34</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 34 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 34</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 34</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 34 CFA Level I Corporate Issuers practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 16,
+        category: "Operating and financial leverage",
+        stem: "<p>Kestrel AG sells 200,000 units a year at €50 each. Variable cost is €30 per unit, fixed operating costs are €2,400,000, and interest expense is €600,000 a year. The tax rate is 25%. If unit sales fall by 8% and nothing else changes, net income will change by approximately:<\/p>",
+        options: [
+          "−20.0%",
+          "−24.0%",
+          "−32.0%"
+        ],
+        correct: 2,
+        explanation: "<p>Fixed costs make profit swing more than sales do. Fixed operating costs create operating leverage, which amplifies the effect of a sales change on EBIT. Fixed interest creates financial leverage, which amplifies the effect of an EBIT change on net income.<\/p>\n<ul><li>Contribution margin: <span class=\"mi\">200,000 × 20 = €4.0<span class=\"mtext\">m<\/span><\/span>. EBIT: €1.6m. EBT: €1.0m.<\/li><li>Degree of operating leverage: <span class=\"mi\">DOL = 4.0 / 1.6 = 2.5<\/span><\/li><li>Degree of financial leverage: <span class=\"mi\">DFL = 1.6 / 1.0 = 1.6<\/span><\/li><li>Degree of total leverage: <span class=\"mi\">DTL = 2.5 × 1.6 = 4.0<\/span>, so net income changes by <span class=\"mi\">4.0 × (-8%) = -32%<\/span><\/li><\/ul>\n<p>To check directly: at 184,000 units, EBT drops from €1.0m to €680k, which is 32% lower. A uses DOL alone and ignores the interest burden. B multiplies by <span class=\"mi\">(1 - t)<\/span>, but a flat tax rate scales the old and new net income by the same proportion, so it doesn't change the percentage change.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 26,
+        category: "Capital budgeting and the depreciation tax shield",
+        stem: "<p>A firm is evaluating a three-year project with an immediate outlay of $300,000. Annual sales minus cash operating costs are expected to be $140,000. The asset is depreciated straight-line to zero over three years ($100,000 a year), has no salvage value, and needs no working capital. The tax rate is 25% and the required return is 10%. The project's NPV is closest to:<\/p>",
+        options: [
+          "−$38,881",
+          "$23,291",
+          "$48,159"
+        ],
+        correct: 1,
+        explanation: "<p>Each year's operating cash flow is the after-tax operating margin plus the tax saved because depreciation is deductible:<\/p>\n<div class=\"math-block\">OCF = (S - C)(1 - t) + t × D = 140,000 × 0.75 + 0.25 × 100,000 = 130,000<\/div>\n<p>Depreciation isn't a cash cost, but it lowers taxable income, so it saves <span class=\"mi\">0.25 × 100,000 = 25,000<\/span> of tax each year. The 10% annuity factor for three years is 2.48685, so:<\/p>\n<div class=\"math-block\">NPV = -300,000 + 130,000 × 2.48685 ≈ 23,291<\/div>\n<p>A leaves out the depreciation tax shield, which drags NPV below zero. C ignores taxes altogether and uses the pre-tax $140,000. The NPV is positive, so the project should be accepted.<\/p>"
+      },
+      {
+        id: 3,
+        ref: 36,
+        category: "Modigliani–Miller with taxes",
+        stem: "<p>An all-equity firm has a cost of equity of 10%. It recapitalizes to a debt-to-equity ratio of 0.5, borrowing at 6% before tax. The corporate tax rate is 25%. Assume the Modigliani–Miller propositions with corporate taxes hold and there are no financial distress costs. After the recapitalization, the cost of equity and WACC are closest to:<\/p>",
+        options: [
+          "12.0% and 10.0%",
+          "11.5% and 9.17%",
+          "11.5% and 9.67%"
+        ],
+        correct: 1,
+        explanation: "<p>MM Proposition II says adding debt makes equity riskier, so shareholders demand a higher return. With taxes the increase is smaller, because interest is tax-deductible. Here <span class=\"mi\">r<sub>0<\/sub><\/span> is the cost of capital for the all-equity firm:<\/p>\n<div class=\"math-block\">r<sub>e<\/sub> = r<sub>0<\/sub> + (r<sub>0<\/sub> - r<sub>d<\/sub>)(1 - t)<span class=\"frac\"><span class=\"frac-num\">D<\/span><span class=\"frac-den\">E<\/span><\/span> = 10% + 4% × 0.75 × 0.5 = 11.5%<\/div>\n<p>A D/E ratio of 0.5 means debt is one-third of firm value and equity is two-thirds. So <span class=\"mi\">WACC = <span class=\"frac\"><span class=\"frac-num\">2<\/span><span class=\"frac-den\">3<\/span><\/span>(11.5%) + <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">3<\/span><\/span>(6%)(0.75) = 9.17%<\/span>. WACC falls as the firm adds debt because of the interest tax shield, which is also why firm value rises with debt (<span class=\"mi\">V<sub>L<\/sub> = V<sub>U<\/sub> + tD<\/span>). In the real world, financial distress costs limit how much debt firms take on. A describes the no-tax MM world, where WACC stays at 10% no matter how much debt the firm uses. C uses the pre-tax cost of debt in WACC. Debt always enters WACC after tax.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 46,
+        category: "Working capital and trade credit",
+        stem: "<p>A supplier offers Kestrel Ltd. terms of 2/10, net 45. Kestrel usually skips the discount and pays on day 45. Its treasurer could instead draw on a bank credit line with an effective annual cost of 22%. Use a 365-day year. Which choice best states the effective annual cost of skipping the discount, and the better decision?<\/p>",
+        options: [
+          "17.8%, so keep skipping the discount and use the trade credit",
+          "21.3%, so keep skipping the discount because it's cheaper than the bank line",
+          "23.5%, so borrow from the bank and take the discount"
+        ],
+        correct: 2,
+        explanation: "<p>Skipping the discount means paying the full price instead of 98%. In effect, Kestrel borrows 98 for the 35 extra days from day 10 to day 45 and pays 2 of \"interest.\" The period cost is <span class=\"mi\">2/98 = 2.0408%<\/span>. Compounded over a year:<\/p>\n<div class=\"math-block\">(1 + <span class=\"frac\"><span class=\"frac-num\">0.02<\/span><span class=\"frac-den\">0.98<\/span><\/span>)<sup>365/35<\/sup> - 1 ≈ 23.5%<\/div>\n<p>That's above the bank's 22%, so it's cheaper to borrow from the bank, pay on day 10, and take the discount. The exponent uses only the <em>extra<\/em> days of credit (45 − 10), not the full 45, because the first 10 days are free either way.<\/p>\n<p>A puts <span class=\"mi\">365/45<\/span> in the exponent and understates the cost. B uses the simple nominal rate <span class=\"mi\">2.0408% × 10.43<\/span> and ignores compounding. Both mistakes push the cost below 22% and lead to the wrong decision.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 56,
+        category: "Governance and stakeholder conflicts",
+        stem: "<p>Altvia Tech's founders hold Class B shares with 10 votes each. That gives them 15% of the economic ownership but 60% of the voting power. The board is staggered, with a third of directors elected each year. Most executive pay comes as at-the-money stock options, and the company has substantial debt. Which statement is most accurate?<\/p>",
+        options: [
+          "The staggered board makes it easier for outside shareholders to replace a majority of directors quickly in a hostile takeover.",
+          "Option-heavy pay mainly aligns managers with bondholders, because options discourage risky projects.",
+          "The dual-class structure can entrench the founders and weaken minority shareholders, even though the founders bear only a small share of the economic consequences."
+        ],
+        correct: 2,
+        explanation: "<p>With dual-class shares, voting power and economic exposure no longer match. The founders control 60% of the votes but bear only 15% of the outcomes. That lets them push through deals that benefit themselves, such as related-party transactions or blocking a takeover, while most of the cost falls on minority holders. This is a classic conflict between controlling and minority shareholders.<\/p>\n<p>A gets it backwards. A staggered board is a takeover defence, because a hostile bidder needs at least two annual elections to win a majority of seats. B is also backwards. Options pay off on the upside, and the manager's loss is capped at zero, so they reward taking <em>more<\/em> risk. In a firm with a lot of debt, that extra risk shifts value from creditors to shareholders.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 66,
+        category: "NPV vs. IRR and the crossover rate",
+        stem: "<p>A firm with a 10% cost of capital must choose between two mutually exclusive projects:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Year<\/th><th>Project A<\/th><th>Project B<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">0<\/td><td>−1,000<\/td><td>−1,000<\/td><\/tr><tr><td class=\"row-head\">1<\/td><td>100<\/td><td>1,180<\/td><\/tr><tr><td class=\"row-head\">2<\/td><td>1,300<\/td><td>30<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Project A's IRR is about 19.1%, and Project B's is about 20.5%. Which statement is most accurate?<\/p>",
+        options: [
+          "Choose B, because its IRR is higher.",
+          "Choose A, and B becomes preferable only if the cost of capital rises above about 17.6%.",
+          "Choose A, and the ranking flips only above about 19.1%, A's IRR."
+        ],
+        correct: 1,
+        explanation: "<p>When the two rules conflict on mutually exclusive projects, NPV wins. At 10%, A's NPV is 165.3 and B's is 97.5, so A is the better choice. A's cash comes in late, so its NPV is more sensitive to the discount rate.<\/p>\n<p>The crossover rate is where the two NPVs are equal. The difference in cash flows (A − B) is 0, −1,080 and +1,270, so <span class=\"mi\">1 + r = 1,270/1,080<\/span>, which gives <span class=\"mi\">r ≈ 17.6%<\/span>. Both NPVs are about 25.2 at that rate. Below 17.6%, A wins, and above it, B wins.<\/p>\n<p>A uses the IRR rule, which is the classic trap when projects differ in cash-flow timing. C confuses the crossover rate with A's IRR. At 19.1%, A's NPV is zero while B's is still positive, so the ranking has already flipped.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 76,
+        category: "Pure-play beta and cost of equity",
+        stem: "<p>Nordvik AS is not publicly traded. It's evaluating a project in a new line of business and will fund it at its target debt-to-equity ratio of 0.6. Its marginal tax rate is 25%. A listed company that works only in that business has an equity beta of 1.40, a debt-to-equity ratio of 0.8 and a 30% tax rate. The risk-free rate is 3%, and the equity risk premium is 6%. What cost of equity should Nordvik use for the project?<\/p>",
+        options: [
+          "10.47%",
+          "10.81%",
+          "11.40%"
+        ],
+        correct: 1,
+        explanation: "<p>An equity beta reflects both business risk and financial risk from leverage. Nordvik needs the comparable firm's business risk combined with its own financial risk. So you remove the comparable's leverage (unlever) and then add Nordvik's back (relever), using each firm's own tax rate and debt-to-equity ratio.<\/p>\n<ol><li>Unlever with the comparable's numbers: <span class=\"mi\">β<sub>A<\/sub> = <span class=\"frac\"><span class=\"frac-num\">1.40<\/span><span class=\"frac-den\">1 + 0.70 × 0.8<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1.40<\/span><span class=\"frac-den\">1.56<\/span><\/span> = 0.8974<\/span><\/li><li>Relever with Nordvik's numbers: <span class=\"mi\">β<sub>E<\/sub> = 0.8974 × (1 + 0.75 × 0.6) = 1.3013<\/span><\/li><li>Apply CAPM: <span class=\"mi\">k<sub>e<\/sub> = 3% + 1.3013 × 6% = 10.81%<\/span><\/li><\/ol>\n<p>A leaves out taxes in both steps, giving a beta of 1.244 and a cost of equity of 10.47%. The tax shield on debt reduces how much risk debt shifts onto equity holders, so the tax term belongs in both steps. C uses the comparable's beta of 1.40 unchanged, which builds in the comparable's higher leverage instead of Nordvik's.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 86,
+        category: "Equivalent annual annuity",
+        stem: "<p>An analyst must choose between two mutually exclusive projects that can each be repeated indefinitely. The cost of capital is 10%.<\/p>\n<ul><li>Project A has an NPV of $48,000 and a 3-year life.<\/li><li>Project B has an NPV of $62,000 and a 6-year life.<\/li><\/ul>\n<p>Using the equivalent annual annuity (EAA) approach, the analyst should choose:<\/p>",
+        options: [
+          "Project B, because its NPV is larger",
+          "Project A, because its EAA is about $19,302 versus about $14,236 for B",
+          "Either project, because a six-year chain of A has the same NPV as B"
+        ],
+        correct: 1,
+        explanation: "<p>When repeatable projects have different lives, compare their EAAs. An EAA is the level annual payment over a project's own life that has the same present value as its NPV.<\/p>\n<ul><li>For Project A, the 3-year annuity factor is 2.48685, so its EAA is <span class=\"mi\">48,000/2.48685 ≈ 19,302<\/span>.<\/li><li>For Project B, the 6-year annuity factor is 4.35526, so its EAA is <span class=\"mi\">62,000/4.35526 ≈ 14,236<\/span>.<\/li><\/ul>\n<p>Project A wins. Option A ignores the difference in lives. Option C is false: doing A twice gives <span class=\"mi\">48,000 + 48,000/1.1<sup>3<\/sup> ≈ 84,063<\/span>, which beats B's 62,000. That replacement-chain method gives the same ranking as the EAA.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 96,
+        category: "Effective cost of trade credit",
+        stem: "<p>A supplier offers terms of 2/10, net 40: a 2% discount for payment within 10 days, otherwise the full amount is due on day 40. The firm skips the discount and pays on day 40. Using a 365-day year, what is the effective annual cost of skipping the discount?<\/p>",
+        options: [
+          "20.2%",
+          "24.8%",
+          "27.9%"
+        ],
+        correct: 2,
+        explanation: "<p>Skipping the discount is effectively borrowing 98% of the invoice for <strong>30 additional days<\/strong>, paying the remaining 2% as interest. The 30-day borrowing rate is <span class=\"mi\">2/98=2.0408%<\/span>.<\/p>\n<p>Annualizing with compounding:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Effective annual cost<\/span>=(1+<span class=\"frac\"><span class=\"frac-num\">0.02<\/span><span class=\"frac-den\">0.98<\/span><\/span>)<sup>365/30<\/sup>-1≈27.9%<\/div>\n<p>If comparable bank financing costs less, the firm should generally borrow and take the discount.<\/p>\n<p>B uses simple annualization, <span class=\"mi\">(2/98)(365/30)≈24.8%<\/span>, ignoring compounding. A compounds over 40-day periods rather than the 30 extra days obtained by skipping the discount. The first 10 days are available either way.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 106,
+        category: "Cost of capital and flotation costs",
+        stem: "<p>Kestrel AG is evaluating a €40.0M expansion. Discounting the project's expected after-tax cash flows at Kestrel's WACC, with no adjustment for issuance costs, gives a present value of €42.0M. Kestrel will finance the project at its target capital structure of 40% debt and 60% equity. All of the equity will come from issuing new shares, and the investment bank charges flotation costs of 4% of the amount issued. Assume these costs aren't tax-deductible and that the cost of issuing debt is negligible. Using the curriculum's preferred treatment of flotation costs, the project's NPV is closest to:<\/p>",
+        options: [
+          "€2.00M",
+          "€1.04M",
+          "€0.40M"
+        ],
+        correct: 1,
+        explanation: "<p>Flotation costs are what a company pays to bankers, lawyers and regulators when it issues new equity. There are two ways to handle them. One raises the cost of equity, for example <span class=\"mi\">r<sub>e<\/sub> = D<sub>1<\/sub>/[P<sub>0<\/sub>(1-f)] + g<\/span>. That approach is theoretically weak: flotation is a one-time cash cost paid up front, but this method spreads it over every future project for good. The curriculum prefers treating flotation costs as an extra cash outflow at time 0 and leaving WACC unchanged.<\/p>\n<p>The equity raised is <span class=\"mi\">0.60 × 40.0 = €24.0M<\/span>, so flotation costs are <span class=\"mi\">0.04 × 24.0 = €0.96M<\/span>. That gives <span class=\"mi\">NPV = 42.0 - 40.0 - 0.96 = €1.04M<\/span>.<\/p>\n<p>A ignores flotation costs entirely, which overstates the project's value. C charges 4% on the full €40M (€1.6M), but only the equity issue pays the fee.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 116,
+        category: "Cash conversion cycle",
+        stem: "<p>A distributor's latest annual figures, in € thousands, are below. Use a 365-day year.<\/p>\n<ul><li>Revenue: 146,000<\/li><li>Cost of goods sold: 109,500<\/li><li>Average accounts receivable: 18,000<\/li><li>Inventory: 19,175 at the beginning of the year and 22,825 at the end<\/li><li>Average accounts payable: 15,500<\/li><\/ul>\n<p>What is the distributor's cash conversion cycle, measuring days of payables with purchases?<\/p>",
+        options: [
+          "63.3 days",
+          "65.0 days",
+          "71.1 days"
+        ],
+        correct: 1,
+        explanation: "<p>The cash conversion cycle (CCC) is the number of days between paying suppliers for inventory and collecting cash from customers:<\/p>\n<div class=\"math-block\">CCC = DSO + DOH - DPO<\/div>\n<ul><li><strong>Days sales outstanding:<\/strong> <span class=\"mi\">DSO = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Avg. receivables<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Revenue<\/span>/365<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">18,000<\/span><span class=\"frac-den\">400<\/span><\/span> = 45<\/span> days<\/li><li><strong>Days of inventory on hand:<\/strong> average inventory is <span class=\"mi\">(19,175 + 22,825)/2 = 21,000<\/span>, so <span class=\"mi\">DOH = <span class=\"frac\"><span class=\"frac-num\">21,000<\/span><span class=\"frac-den\">109,500/365<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">21,000<\/span><span class=\"frac-den\">300<\/span><\/span> = 70<\/span> days<\/li><li><strong>Days payables outstanding:<\/strong> payables come from purchases, not from COGS. Purchases are <span class=\"mi\">COGS + <span class=\"mtext\">End. inv.<\/span> - <span class=\"mtext\">Beg. inv.<\/span> = 109,500 + 3,650 = 113,150<\/span>, which is 310 per day. So <span class=\"mi\">DPO = 15,500/310 = 50<\/span> days.<\/li><\/ul>\n<div class=\"math-block\">CCC = 45 + 70 - 50 = 65.0 <span class=\"mtext\"> days<\/span><\/div>\n<p>A longer CCC means more of the firm's money is tied up in working capital. It can shorten the cycle by collecting from customers faster, holding less inventory, or taking longer to pay suppliers, as long as it doesn't give up valuable early-payment discounts.<\/p>\n<p>A divides payables by COGS per day instead of purchases per day: <span class=\"mi\">DPO = 51.67<\/span>, so CCC = 63.3. Because inventory grew, purchases were higher than COGS, which makes the correct DPO shorter. C uses ending inventory instead of average inventory: <span class=\"mi\">DOH = 76.08<\/span>, so CCC = 71.1.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 126,
+        category: "Discounted payback and profitability index",
+        stem: "<p>Vistula Components is evaluating a project with an initial outlay of €1,000,000 and expected after-tax cash flows at the end of Years 1 to 4 of €300,000, €400,000, €500,000 and €300,000. The project's cost of capital is 10%. The project's discounted payback period and profitability index are closest to:<\/p>",
+        options: [
+          "discounted payback of 3.10 years; profitability index of 1.18",
+          "discounted payback of 2.60 years; profitability index of 1.18",
+          "discounted payback of 3.10 years; profitability index of 0.18"
+        ],
+        correct: 0,
+        explanation: "<p>The <strong>discounted payback period<\/strong> is the number of years it takes for the <em>present values<\/em> of the cash flows to recover the initial investment. The <strong>profitability index (PI)<\/strong> is the PV of future cash flows divided by the initial investment, or equivalently <span class=\"mi\">1 + NPV / <span class=\"mtext\">investment<\/span><\/span>.<\/p>\n<p><strong>Discount each cash flow at 10% (€ thousands):<\/strong><\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Year<\/th><th>CF<\/th><th>PV at 10%<\/th><th>Cumulative PV<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">0<\/td><td>−1,000<\/td><td>−1,000.00<\/td><td>−1,000.00<\/td><\/tr><tr><td class=\"row-head\">1<\/td><td>300<\/td><td>272.73<\/td><td>−727.27<\/td><\/tr><tr><td class=\"row-head\">2<\/td><td>400<\/td><td>330.58<\/td><td>−396.69<\/td><\/tr><tr><td class=\"row-head\">3<\/td><td>500<\/td><td>375.66<\/td><td>−21.03<\/td><\/tr><tr><td class=\"row-head\">4<\/td><td>300<\/td><td>204.90<\/td><td>+183.87<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The cumulative PV turns positive during Year 4. Assuming cash flows arrive evenly through the year, the fraction of Year 4 needed is the shortfall divided by that year's <strong>discounted<\/strong> cash flow:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Discounted payback<\/span> = 3 + <span class=\"frac\"><span class=\"frac-num\">21.03<\/span><span class=\"frac-den\">204.90<\/span><\/span> ≈ 3.10 <span class=\"mtext\"> years<\/span><\/div>\n<div class=\"math-block\">PI = <span class=\"frac\"><span class=\"frac-num\">272.73 + 330.58 + 375.66 + 204.90<\/span><span class=\"frac-den\">1,000<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1,183.87<\/span><span class=\"frac-den\">1,000<\/span><\/span> ≈ 1.18<\/div>\n<p>So NPV = €183,870 and PI &gt; 1, which says the same thing as NPV &gt; 0: accept if capital is not limited. Under capital rationing, PI helps rank projects by value created per euro invested.<\/p>\n<p>B uses the ordinary (undiscounted) payback period: cumulative cash flow is −700, −300, then +200, so <span class=\"mi\">2 + 300/500 = 2.60<\/span> years. That ignores the time value of money, which is the whole point of the discounted version. Discounted payback is always longer than ordinary payback when cash flows are positive. C reports <span class=\"mi\">NPV / <span class=\"mtext\">investment<\/span> = 0.18<\/span>, which is the PI minus 1, not the PI.<\/p>\n<p>Also remember that both payback measures ignore cash flows after the cutoff (here, most of Year 4's value), so they measure liquidity and risk, not value. NPV and PI do measure value.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 136,
+        category: "Real options in capital allocation",
+        stem: "<p>Halden Foods is evaluating a new ready-meal plant. Discounting the plant's expected cash flows at the 10% cost of capital gives a static NPV of −€1.50 million. The CFO points out that the plant is built on a site with room for a second production line. At the end of Year 2, Halden will learn whether demand is high (probability 40%) or low (probability 60%). If demand is high, it can invest €10 million at that time in the second line, which would then generate cash flows with a present value, measured at the end of Year 2, of €16 million. If demand is low, it will not expand. Including the expansion option, Halden should:<\/p>",
+        options: [
+          "reject the plant, because its NPV is −€1.50 million.",
+          "accept the plant, because its NPV is approximately +€0.48 million.",
+          "accept the plant, because its NPV is approximately +€0.90 million."
+        ],
+        correct: 1,
+        explanation: "<p>A <strong>real option<\/strong> is a right, but not an obligation, to take a future action on a real (physical) investment once more information arrives. The curriculum lists timing options (delay), sizing options (abandon or <strong>expand<\/strong>), flexibility options (price-setting, production-flexibility) and fundamental options (payoffs tied to an underlying such as a commodity price). Because management exercises the option only when it pays, the option can never have negative value, and ignoring it understates a project's worth. The decision rule is:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">NPV<\/span><sub><span class=\"mtext\">with option<\/span><\/sub> = <span class=\"mtext\">NPV<\/span><sub><span class=\"mtext\">static<\/span><\/sub> - <span class=\"mtext\">cost of option<\/span> + <span class=\"mtext\">value of option<\/span><\/div>\n<p><strong>Step 1: payoff at exercise.<\/strong> If demand is high, Halden expands and gains <span class=\"mi\">16 - 10 = €6<\/span> million at the end of Year 2. If demand is low, it does nothing and gets 0 (it does not take the negative-NPV path).<\/p>\n<p><strong>Step 2: expected payoff, discounted to today.<\/strong><\/p>\n<div class=\"math-block\"><span class=\"mtext\">Option value<\/span> = <span class=\"frac\"><span class=\"frac-num\">0.40 × 6 + 0.60 × 0<\/span><span class=\"frac-den\">1.10<sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">2.40<\/span><span class=\"frac-den\">1.21<\/span><\/span> = €1.98<span class=\"mtext\"> million<\/span><\/div>\n<p><strong>Step 3: overall NPV.<\/strong> Here the option comes free with the site (no separate cost), so <span class=\"mi\">-1.50 + 1.98 = +€0.48<\/span> million. The project is worth accepting once its flexibility is valued.<\/p>\n<p>A ignores the expansion option and judges the plant on its static NPV only. C forgets to discount the expected Year-2 payoff (<span class=\"mi\">-1.50 + 2.40 = +0.90<\/span>); a payoff that arrives in two years must be brought back to today at the cost of capital.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 146,
+        category: "Shareholder–debtholder conflict",
+        stem: "<p>Lindqvist AB has a single zero-coupon bond with a face value of €100 million due in one year, and no other liabilities. Management, acting for shareholders, must choose one of two mutually exclusive projects that will determine the value of the firm's assets in one year:<\/p>\n<ul><li>Project Safe: assets will be worth €110 million with certainty.<\/li><li>Project Risky: assets will be worth €160 million or €50 million, each with probability 50%.<\/li><\/ul>\n<p>Ignore taxes, discounting and bankruptcy costs, and assume investors value claims at their expected payoff. Compared with Project Safe, choosing Project Risky will <em>most likely<\/em>:<\/p>",
+        options: [
+          "be preferred by shareholders, raising the expected value of equity by €20 million while lowering the expected value of debt by €25 million.",
+          "be rejected by shareholders, because it lowers the expected value of the firm's assets from €110 million to €105 million.",
+          "be preferred by shareholders, raising the expected value of equity by €20 million while leaving the value of debt unchanged, because the bond's face value is fixed at €100 million."
+        ],
+        correct: 0,
+        explanation: "<p>With limited liability, shareholders receive whatever is left after the debt is repaid, but never less than zero; debtholders receive the face value or, if assets fall short, the assets themselves:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Equity<\/span> = <span class=\"mtext\">max<\/span>(V - F, 0),    <span class=\"mtext\">Debt<\/span> = <span class=\"mtext\">min<\/span>(V, F)<\/div>\n<p>So equity's payoff looks like a <strong>call option<\/strong> on the firm's assets with strike <span class=\"mi\">F<\/span>, and debt looks like a risk-free bond minus a put. A call gains from higher volatility; the short put in debt loses from it.<\/p>\n<p>Project Safe (<span class=\"mi\">V = 110<\/span>): equity <span class=\"mi\">= 10<\/span>, debt <span class=\"mi\">= 100<\/span>, total 110.<\/p>\n<p>Project Risky:<\/p>\n<div class=\"math-block\">E[<span class=\"mtext\">Equity<\/span>] = 0.5(160 - 100) + 0.5(0) = 30,    E[<span class=\"mtext\">Debt<\/span>] = 0.5(100) + 0.5(50) = 75<\/div>\n<p>Total firm value is <span class=\"mi\">30 + 75 = 105<\/span>. Shareholders gain <span class=\"mi\">30 - 10 = 20<\/span>, debtholders lose <span class=\"mi\">100 - 75 = 25<\/span>, and the firm as a whole loses 5. This is the classic <strong>asset substitution<\/strong> (risk-shifting) conflict between shareholders and creditors: equityholders capture the upside of risky bets while creditors bear the downside. It is why lenders impose covenants (limits on investments, asset sales and further borrowing) and charge higher yields to borrowers they cannot monitor.<\/p>\n<p>B confuses maximizing total firm value with maximizing shareholder value; in a levered firm close to distress the two can diverge. C ignores default: the face value is a cap on what debtholders receive, not a guarantee, so in the bad state they recover only €50 million.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 156,
+        category: "Liquidity ratios after repaying short-term debt",
+        stem: "<p>Wisła Components reports the following current items (€ millions):<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Item<\/th><th>Amount<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Cash<\/td><td>20<\/td><\/tr><tr><td class=\"row-head\">Marketable securities<\/td><td>15<\/td><\/tr><tr><td class=\"row-head\">Accounts receivable<\/td><td>45<\/td><\/tr><tr><td class=\"row-head\">Inventory<\/td><td>60<\/td><\/tr><tr><td class=\"row-head\">Current liabilities (including short-term bank loans)<\/td><td>100<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The company uses €25 million of its cash and marketable securities to repay €25 million of short-term bank loans. Immediately after the repayment, the company's quick ratio and current ratio are <em>closest to<\/em>:<\/p>",
+        options: [
+          "0.55 and 1.15",
+          "0.73 and 1.40",
+          "0.73 and 1.53"
+        ],
+        correct: 2,
+        explanation: "<p>Liquidity ratios compare liquid assets with the obligations they must cover:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Current ratio<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Current assets<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Current liabilities<\/span><\/span><\/span>    <span class=\"mtext\">Quick ratio<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Cash<\/span> + <span class=\"mtext\">Marketable securities<\/span> + <span class=\"mtext\">Receivables<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Current liabilities<\/span><\/span><\/span><\/div>\n<p>Before the repayment: current ratio <span class=\"mi\">= 140/100 = 1.40<\/span> and quick ratio <span class=\"mi\">= 80/100 = 0.80<\/span>.<\/p>\n<p>The repayment reduces <em>both<\/em> the numerator and the denominator by €25 million. After it, current assets are <span class=\"mi\">140 - 25 = 115<\/span>, quick assets are <span class=\"mi\">80 - 25 = 55<\/span> and current liabilities are <span class=\"mi\">100 - 25 = 75<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Current ratio<\/span> = <span class=\"frac\"><span class=\"frac-num\">115<\/span><span class=\"frac-den\">75<\/span><\/span> = 1.53    <span class=\"mtext\">Quick ratio<\/span> = <span class=\"frac\"><span class=\"frac-num\">55<\/span><span class=\"frac-den\">75<\/span><\/span> = 0.73<\/div>\n<p>The general rule: subtracting the same amount from the numerator and denominator <em>raises<\/em> a ratio that is above 1 (current ratio 1.40 → 1.53) and <em>lowers<\/em> a ratio that is below 1 (quick ratio 0.80 → 0.73). So the same transaction can make liquidity look better on one measure and worse on another, which is why analysts look at several ratios together, along with the cash conversion cycle and the company's sources of liquidity.<\/p>\n<p>A reduces the assets but forgets to reduce current liabilities (<span class=\"mi\">55/100<\/span> and <span class=\"mi\">115/100<\/span>). B gets the quick ratio right but wrongly assumes that an equal reduction in assets and liabilities leaves the current ratio unchanged; that holds only for a ratio of exactly 1.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 166,
+        category: "Capital structure theories",
+        stem: "<p>Rivo AG is a highly profitable industrial company that generates large internal cash flows. Its debt-to-capital ratio is well below the average of its industry peers, even though it pays tax at the full corporate rate and could use more interest tax shields. Rivo's managers say they fund new projects first from retained earnings, borrow only when internal funds run out, and regard issuing new shares as a last resort. Which theory best explains Rivo's low leverage, and how would the market most likely react if Rivo unexpectedly announced a large issue of new shares?<\/p>",
+        options: [
+          "Static trade-off theory; the share price would most likely rise, because the issue lowers expected costs of financial distress.",
+          "Pecking order theory; the share price would most likely fall, because investors read the issue as a sign that managers think the shares are overvalued.",
+          "Pecking order theory; the share price would most likely rise, because issuing equity avoids the costs of financial distress."
+        ],
+        correct: 1,
+        explanation: "<p>Two capital structure theories in the Level I curriculum predict different things about leverage.<\/p>\n<ul><li><strong>Static trade-off theory.<\/strong> Debt adds value through the interest tax shield, but more debt raises the expected costs of financial distress. The optimal capital structure is where the marginal benefit of the tax shield equals the marginal expected cost of distress. Because profitable firms have more taxable income to shield and a lower risk of distress, this theory predicts that <strong>more profitable firms should use more debt<\/strong>.<\/li><li><strong>Pecking order theory.<\/strong> It starts from <strong>information asymmetry<\/strong>: managers know more about the firm's prospects than outside investors. Financing choices therefore send signals, and managers prefer the sources that reveal the least information and carry the lowest information costs: first <strong>internal funds<\/strong> (retained earnings), then <strong>debt<\/strong>, and only last <strong>new equity<\/strong>. Under this theory capital structure is a by-product of financing needs rather than a target, so a <strong>profitable firm with large internal cash flows tends to have low leverage<\/strong>, simply because it rarely needs outside money.<\/li><\/ul>\n<p>Rivo's behaviour (internal funds first, then debt, equity last) and its low leverage despite high profits match the pecking order theory, not the trade-off theory.<\/p>\n<p>Signaling follows from the same information asymmetry. Managers are most willing to sell new shares when they believe the shares are <strong>overvalued<\/strong>. Investors know this, so an unexpected equity issue is usually read as a <strong>negative signal<\/strong>, and the share price tends to fall on the announcement. Issuing debt, in contrast, is generally seen as a sign of management confidence that future cash flows will cover the interest.<\/p>\n<p>A is wrong: the static trade-off theory would predict that a highly profitable, fully taxed firm should carry <strong>more<\/strong> debt, not less, so it does not explain Rivo's low leverage. Its claimed price reaction also ignores the signaling effect.<\/p>\n<p>C is wrong: the theory is right but the reaction is reversed. Under the pecking order theory, an equity issue is a last resort and signals possible overvaluation, so the price tends to fall. Lower distress costs are a trade-off-theory argument and matter little for a firm that already has low leverage.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 178,
+        category: "Comparing the cost of short-term financing",
+        stem: "<p>Kestrel Logistics needs €5,000,000 for one month and is offered three alternatives:<\/p>\n<ul><li><strong>Line of credit:<\/strong> interest at 6.6% per year on the amount drawn, plus a commitment fee of 0.48% per year on the full €8,000,000 line.<\/li><li><strong>Banker's acceptance:<\/strong> an all-in rate of 7.0% per year, quoted on a discount basis (interest is deducted from the face value up front).<\/li><li><strong>Commercial paper:<\/strong> issued at a discount at 6.4% per year, plus a dealer's commission of 0.25% per year and a backup line cost of 0.20% per year, both applied to the face value.<\/li><\/ul>\n<p>Based on the annualized cost of each alternative, Kestrel should choose the:<\/p>",
+        options: [
+          "line of credit.",
+          "banker's acceptance.",
+          "commercial paper."
+        ],
+        correct: 2,
+        explanation: "<p>Stated rates are not comparable because each source has different fees and a different amount of usable cash. The cost of a short-term source is the total cost in euros divided by the cash the company actually receives (the net proceeds), annualized. For one month, multiply the monthly cost by 12.<\/p>\n<p><strong>Line of credit.<\/strong> Interest is charged on the €5,000,000 drawn, and the commitment fee on the full €8,000,000 line. The company receives the whole €5,000,000:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cost<\/span> = <span class=\"frac\"><span class=\"frac-num\">5,000,000 × 0.066/12 + 8,000,000 × 0.0048/12<\/span><span class=\"frac-den\">5,000,000<\/span><\/span> × 12 = <span class=\"frac\"><span class=\"frac-num\">27,500 + 3,200<\/span><span class=\"frac-den\">5,000,000<\/span><\/span> × 12 = 7.37%<\/div>\n<p><strong>Banker's acceptance.<\/strong> Interest of <span class=\"mi\">5,000,000 × 0.07/12 = €29,167<\/span> is deducted up front, so the net proceeds are only €4,970,833:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cost<\/span> = <span class=\"frac\"><span class=\"frac-num\">29,167<\/span><span class=\"frac-den\">4,970,833<\/span><\/span> × 12 = 7.04%<\/div>\n<p><strong>Commercial paper.<\/strong> The discount interest is <span class=\"mi\">5,000,000 × 0.064/12 = €26,667<\/span>. The dealer's commission and the backup line are <em>annual<\/em> rates, so for one month they cost <span class=\"mi\">5,000,000 × (0.0025 + 0.0020)/12 = €1,875<\/span> (€1,042 of commission plus €833 for the backup line). The total cost is <span class=\"mi\">26,667 + 1,875 = €28,542<\/span>. The discount is deducted up front, so the net proceeds are <span class=\"mi\">5,000,000 - 26,667 = €4,973,333<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cost<\/span> = <span class=\"frac\"><span class=\"frac-num\">26,667 + 1,875<\/span><span class=\"frac-den\">4,973,333<\/span><\/span> × 12 = 6.89%<\/div>\n<p>Commercial paper is the cheapest at about 6.89%, despite its fees, because those annual fee rates spread over a single month are small. This fits the usual pattern: for a strong issuer, commercial paper is typically the cheapest source of short-term financing.<\/p>\n<p>A is the trap of only looking at the line's 6.6% headline rate. The commitment fee is charged on the whole €8,000,000 line, including the €3,000,000 the company does not use, and that adds about 0.77 percentage points to the cost of the money actually borrowed, making the line of credit the most expensive of the three.<\/p>\n<p>B is the trap of charging the commercial paper fees as if they were not annual rates. If the 0.25% commission and 0.20% backup line are applied to one month without dividing by 12, the fees come to about €9,375 instead of €1,875, and commercial paper's cost rises to about 8.70%, above the banker's acceptance. Spread correctly over one month, the fees add only a little, and commercial paper is the cheapest.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 192,
+        category: "Marginal cost of capital and break points",
+        stem: "<p>Vistula Components keeps a target capital structure of 40% debt and 60% equity, and its marginal tax rate is 25%. Its bankers and analysts provide the following:<\/p>\n<ul><li>Debt: up to $8 million of new debt at a pre-tax cost of 6.0%; any additional debt at 7.5%.<\/li><li>Equity: $9 million of retained earnings available this year at a cost of equity of 11.0%; any equity beyond that must come from new shares at a cost of 12.5% (including flotation costs).<\/li><\/ul>\n<p>The capital budget for next year is $18 million, raised in the target proportions. The WACC that applies to the last dollar of the budget, the marginal cost of capital, is closest to:<\/p>",
+        options: [
+          "8.40%.",
+          "8.85%.",
+          "9.30%."
+        ],
+        correct: 2,
+        explanation: "<p>A company's cost of capital rises as it raises more money, because cheaper sources run out: retained earnings get used up and new shares must be issued, or lenders charge more for extra debt. The <strong>marginal cost of capital (MCC)<\/strong> schedule shows the WACC for each additional dollar. It steps up at <strong>break points<\/strong>, the total amount of capital at which one component's cost changes:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Break point<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">Amount of the component available at the lower cost<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Weight of that component in the capital structure<\/span><\/span><\/span><\/div>\n<p>The amount is divided by the component's <em>own<\/em> weight because each dollar of total capital raised in the target proportions contains only 40 cents of debt and 60 cents of equity.<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Debt break point<\/span> = <span class=\"frac\"><span class=\"frac-num\">8<\/span><span class=\"frac-den\">0.40<\/span><\/span> = 20 <span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">Equity break point<\/span> = <span class=\"frac\"><span class=\"frac-num\">9<\/span><span class=\"frac-den\">0.60<\/span><\/span> = 15 <span class=\"mtext\"> million<\/span><\/div>\n<p>So the WACC steps up at $15 million of total capital (retained earnings run out) and again at $20 million (the cheaper debt runs out). The 18th million falls between $15 million and $20 million, where the company issues new equity at 12.5% but still borrows at 6.0% pre-tax, or <span class=\"mi\">6.0% × (1 - 0.25) = 4.5%<\/span> after tax:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">MCC<\/span> = 0.40 × 4.5% + 0.60 × 12.5% = 1.80% + 7.50% = 9.30%<\/div>\n<p>For reference, the full schedule is $0–15 million at 8.40%, $15–20 million at 9.30%, and above $20 million at <span class=\"mi\">0.40 × 5.625% + 7.50% = 9.75%<\/span>. A project should be accepted only if its IRR beats the marginal cost of the capital that finances it.<\/p>\n<p>A, 8.40%, uses the cheapest sources (6.0% debt and 11.0% retained earnings) for the whole budget: <span class=\"mi\">0.40 × 4.5% + 0.60 × 11.0% = 8.40%<\/span>. It ignores that retained earnings run out at $15 million of total capital.<\/p>\n<p>B, 8.85%, divides each amount by the <em>other<\/em> component's weight: debt <span class=\"mi\">8 / 0.60 = 13.3<\/span> million and equity <span class=\"mi\">9 / 0.40 = 22.5<\/span> million. That wrongly puts $18 million above the debt break point but below the equity break point: <span class=\"mi\">0.40 × 5.625% + 0.60 × 11.0% = 2.25% + 6.60% = 8.85%<\/span>.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 204,
+        category: "Static trade-off theory",
+        stem: "<p>Tarnów Logistics is currently financed entirely with equity, and its value as an unlevered firm is €800 million. The corporate tax rate is 25%. The CFO is evaluating three permanent recapitalizations, in each of which the firm issues debt and uses all the proceeds to repurchase shares. She estimates the present value of the expected costs of financial distress at each debt level:<\/p>\n<ul><li>Debt of €200 million: PV of financial distress costs €10 million<\/li><li>Debt of €400 million: PV of financial distress costs €45 million<\/li><li>Debt of €600 million: PV of financial distress costs €120 million<\/li><\/ul>\n<p>According to the static trade-off theory of capital structure, which debt level maximizes the value of the firm, and what is the market value of the firm's equity after that recapitalization?<\/p>",
+        options: [
+          "Debt of €400 million; equity value of €455 million",
+          "Debt of €600 million; equity value of €350 million",
+          "Debt of €400 million; equity value of €500 million"
+        ],
+        correct: 0,
+        explanation: "<p>The static trade-off theory starts from Modigliani–Miller with corporate taxes, where every euro of permanent debt adds the present value of its interest tax shield, <span class=\"mi\">tD<\/span>, to firm value. On its own that would push the firm toward 100% debt. The trade-off theory adds the offsetting cost: more debt raises the probability of financial distress, and the present value of the expected distress costs (direct costs such as legal fees, indirect costs such as lost customers, suppliers and employees, and underinvestment) rises faster and faster as leverage grows. Value is maximized where the marginal tax benefit of one more euro of debt equals its marginal expected distress cost:<\/p>\n<div class=\"math-block\">V<sub>L<\/sub> = V<sub>U<\/sub> + tD - PV<sub>FD<\/sub><\/div>\n<p>Applying it to each alternative:<\/p>\n<ul><li><span class=\"mi\">D = 200<\/span>: <span class=\"mi\">V<sub>L<\/sub> = 800 + 0.25 × 200 - 10 = 840<\/span><\/li><li><span class=\"mi\">D = 400<\/span>: <span class=\"mi\">V<sub>L<\/sub> = 800 + 0.25 × 400 - 45 = 855<\/span><\/li><li><span class=\"mi\">D = 600<\/span>: <span class=\"mi\">V<sub>L<\/sub> = 800 + 0.25 × 600 - 120 = 830<\/span><\/li><\/ul>\n<p>The €400 million level gives the highest firm value, €855 million. Moving from €400 million to €600 million adds €50 million of tax shield but €75 million of extra expected distress costs, so it destroys value. Equity is what remains after the debt claim:<\/p>\n<div class=\"math-block\">E = V<sub>L<\/sub> - D = 855 - 400 = 455<\/div>\n<p>(The shareholders' total wealth is still €855 million: €455 million of remaining equity plus the €400 million of cash paid out in the buyback.)<\/p>\n<p>B is the MM-with-taxes trap. Ignoring distress costs, value keeps rising with debt (<span class=\"mi\">800 + 150 = 950<\/span> at €600 million), so the analyst picks the most debt and computes equity as <span class=\"mi\">950 - 600 = 350<\/span>. The trade-off theory exists precisely because distress costs stop that logic.<\/p>\n<p>C picks the right debt level but forgets the €45 million of distress costs when valuing equity: <span class=\"mi\">800 + 100 - 400 = 500<\/span>. The distress costs reduce firm value now, even though they are only expected costs, so they belong in the equity value.<\/p>"
+      },
+      {
+        id: 20,
+        ref: 214,
+        category: "Organizational forms",
+        stem: "<p>Kasia, Marek and Tomás plan to start a software consulting business in a jurisdiction where limited companies pay corporate income tax on their profits and shareholders are taxed again on distributions. They have four requirements:<\/p>\n<ol><li>Kasia will run the business day to day and is willing to bear the business risk personally.<\/li><li>Marek and Tomás will provide most of the capital but take no part in management, and each wants to lose no more than the amount he invests.<\/li><li>Business profits should be taxed only once, at the owners' level.<\/li><li>The owners do not want to register or sell shares to the public.<\/li><\/ol>\n<p>Which organizational form <em>best<\/em> meets all four requirements?<\/p>",
+        options: [
+          "A general partnership among the three founders",
+          "A limited partnership with Kasia as the general partner and Marek and Tomás as limited partners",
+          "A private limited company in which all three hold shares and Kasia is the managing director"
+        ],
+        correct: 1,
+        explanation: "<p>The Level I reading compares organizational forms on four features: <strong>legal identity<\/strong> (is the business a separate legal person?), <strong>owner–operator relation<\/strong> (do the owners run it?), <strong>owner liability<\/strong> (limited or unlimited?) and <strong>taxation<\/strong> (pass-through or taxed at the business level?).<\/p>\n<ul><li><strong>Sole proprietorship:<\/strong> one owner who runs it; no separate legal identity; unlimited liability; profits taxed as the owner's personal income.<\/li><li><strong>General partnership:<\/strong> two or more partners who share management, profits and risk; each general partner has <strong>unlimited liability<\/strong>, including for the other partners' business debts; profits pass through and are taxed once, at partner level.<\/li><li><strong>Limited partnership:<\/strong> at least one <strong>general partner<\/strong> who manages the business and has unlimited liability, plus <strong>limited partners<\/strong> who supply capital, have liability limited to their investment and normally do not take part in management (a limited partner who starts managing can lose that protection). Profits still pass through to the partners, so they are taxed once.<\/li><li><strong>Limited company (corporation):<\/strong> a separate legal entity; owners (shareholders) have limited liability and can be separate from managers (the board and management); profits are taxed at the company level and again when distributed, which is <strong>double taxation<\/strong> where the jurisdiction taxes companies. A limited company can be <strong>private<\/strong> (shares not offered to the public, like a Polish sp. z o.o.) or <strong>public<\/strong> (shares registered and often listed).<\/li><\/ul>\n<p>Checking the requirements: a limited partnership meets (1), because Kasia is the managing general partner with unlimited liability. It meets (2), because Marek and Tomás are passive limited partners whose losses are capped at their capital. It meets (3), because partnership income passes through and is taxed once at the partners' level. It meets (4), because nothing has to be registered with or sold to the public.<\/p>\n<p>A fails requirement (2). In a general partnership every partner is a general partner with unlimited personal liability, so Marek and Tomás could lose more than they invest.<\/p>\n<p>C meets (1), (2) and (4): shareholders have limited liability and a private company does not offer shares to the public. It fails (3): in this jurisdiction the company pays corporate tax and the owners pay tax again on distributions. Limited liability for everyone is the trap; the question asks for the form that meets all four requirements.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 297,
+        category: "Organizational forms and owner liability",
+        stem: "<p>In which structure are the owners most likely personally liable for all of the business's debts?<\/p>",
+        options: [
+          "A corporation.",
+          "A general partnership.",
+          "A limited liability company."
+        ],
+        correct: 1,
+        explanation: "<p>General partners have unlimited liability for partnership debts. Shareholders of a corporation and members of a limited liability company generally have liability limited to their investment.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 298,
+        category: "Board independence",
+        stem: "<p>Which board composition is most consistent with independent oversight of management?<\/p>",
+        options: [
+          "A board composed mostly of the company's current executives.",
+          "A board composed mostly of directors who have no material relationship with the company other than board service.",
+          "A board whose chair is also the chief executive, with the other directors reporting to that chair as employees."
+        ],
+        correct: 1,
+        explanation: "<p>Independent directors do not have material relationships with the company beyond their board role, which supports oversight of management. A board dominated by current executives, or one in which employee-directors report to a combined chair and chief executive, is less independent.<\/p>"
+      },
+      {
+        id: 23,
+        ref: 299,
+        category: "Net present value",
+        stem: "<p>A project requires an initial outlay of 100,000 and is expected to produce cash flows of 40,000, 50,000, and 60,000 at the end of the next three years. The required return is 10%. The project's net present value is closest to:<\/p>",
+        options: [
+          "22,765",
+          "50,000",
+          "122,765"
+        ],
+        correct: 0,
+        explanation: "<p>The present value of the cash flows is 40,000/1.10 + 50,000/1.10^2 + 60,000/1.10^3 = 36,363.64 + 41,322.31 + 45,078.89 = 122,764.84. Net present value is 122,764.84 − 100,000 = 22,764.84, closest to 22,765. The choice 50,000 is the undiscounted sum of the cash flows minus the outlay. The choice 122,765 is the present value of the inflows without subtracting the outlay.<\/p>"
+      },
+      {
+        id: 24,
+        ref: 300,
+        category: "Weighted average cost of capital with preferred stock",
+        stem: "<p>A company's capital structure is 50% equity, 10% preferred stock, and 40% debt. The cost of equity is 12%, the cost of preferred stock is 9%, and the pretax cost of debt is 6%. The tax rate is 25%. The weighted average cost of capital is closest to:<\/p>",
+        options: [
+          "8.7%",
+          "9.3%",
+          "10.2%"
+        ],
+        correct: 0,
+        explanation: "<p>The after-tax cost of debt is 6% × (1 − 0.25) = 4.5%. WACC is 0.50 × 12% + 0.10 × 9% + 0.40 × 4.5% = 6.0% + 0.9% + 1.8% = 8.7%. Using the pretax cost of debt gives 0.50 × 12% + 0.10 × 9% + 0.40 × 6% = 9.3%. The choice 10.2% is not the weighted average of the stated component costs.<\/p>"
+      },
+      {
+        id: 25,
+        ref: 301,
+        category: "Degree of financial leverage",
+        stem: "<p>A company has operating income of 400,000 and interest expense of 100,000. Its degree of financial leverage is closest to:<\/p>",
+        options: [
+          "1.25",
+          "1.33",
+          "4.00"
+        ],
+        correct: 1,
+        explanation: "<p>The degree of financial leverage is operating income divided by operating income minus interest: 400,000 / (400,000 − 100,000) = 400,000 / 300,000 = 1.33. The choice 1.25 is operating income divided by operating income plus interest, or a similar misstatement. The choice 4.00 is operating income divided by interest.<\/p>"
+      },
+      {
+        id: 26,
+        ref: 302,
+        category: "Modigliani–Miller Proposition II without taxes",
+        stem: "<p>According to Modigliani and Miller's Proposition II without taxes, an increase in the proportion of debt in the capital structure most likely:<\/p>",
+        options: [
+          "decreases the cost of equity, because debt is cheaper than equity.",
+          "increases the cost of equity, because equity becomes riskier.",
+          "leaves the cost of equity unchanged, because firm value is unchanged."
+        ],
+        correct: 1,
+        explanation: "<p>Without taxes, Proposition II says the cost of equity rises as leverage rises, offsetting the greater use of cheaper debt, so the weighted average cost of capital stays constant. Firm value being unchanged does not mean the cost of equity is unchanged.<\/p>"
+      },
+      {
+        id: 27,
+        ref: 303,
+        category: "Financial leverage",
+        stem: "<p>A company finances a larger share of its assets with fixed-rate debt. If operating income is unchanged, the company's net income is most likely to become:<\/p>",
+        options: [
+          "less sensitive to changes in operating income.",
+          "more sensitive to changes in operating income.",
+          "unrelated to interest expense."
+        ],
+        correct: 1,
+        explanation: "<p>Greater financial leverage increases fixed interest costs. A given change in operating income then produces a larger percentage change in net income. Net income remains related to interest expense.<\/p>"
+      },
+      {
+        id: 28,
+        ref: 304,
+        category: "Share repurchases versus cash dividends",
+        stem: "<p>A company uses cash to repurchase shares in the open market, and the shares are repurchased at their current market price. Ignoring taxes and transaction costs, the repurchase is most likely to:<\/p>",
+        options: [
+          "increase shareholders' wealth relative to paying the same cash as a dividend.",
+          "leave the effect on shareholder wealth the same as paying the same cash as a dividend.",
+          "reduce shareholders' wealth because the cash leaves the company."
+        ],
+        correct: 1,
+        explanation: "<p>Ignoring taxes and transaction costs, a repurchase at the market price and a cash dividend of the same amount are equivalent for shareholder wealth. Cash leaves the company in both cases, and the repurchase does not create extra wealth merely because shares are retired.<\/p>"
+      },
+      {
+        id: 29,
+        ref: 305,
+        category: "Cash conversion cycle",
+        stem: "<p>A company shortens the time it holds inventory and collects receivables faster, while taking longer to pay suppliers. Its cash conversion cycle most likely:<\/p>",
+        options: [
+          "lengthens.",
+          "is unchanged, because supplier payments are financing cash flows.",
+          "shortens."
+        ],
+        correct: 2,
+        explanation: "<p>The cash conversion cycle equals days of inventory plus days of receivables minus days of payables. Shorter inventory and receivable periods and a longer payable period all shorten the cash conversion cycle. Supplier payments are part of the operating cycle, not a reason to ignore payables.<\/p>"
+      },
+      {
+        id: 30,
+        ref: 306,
+        category: "Sources of working capital financing",
+        stem: "<p>A company funds a new factory that will be used for many years by issuing 10-year bonds. This financing is most likely:<\/p>",
+        options: [
+          "short-term working capital financing.",
+          "long-term capital financing.",
+          "trade credit."
+        ],
+        correct: 1,
+        explanation: "<p>Long-lived assets are appropriately financed with long-term capital, such as long-term bonds. Working capital financing and trade credit are short-term sources used for operating needs.<\/p>"
+      },
+      {
+        id: 31,
+        ref: 314,
+        category: "Debt-financed share repurchase",
+        stem: "<p>Nordvik Industrial currently has 20 million common shares outstanding trading at €25.00 per share, annual net income of €40 million (EPS of €2.00), and book value of equity of €400 million (BVPS of €20.00). Management plans to borrow €100 million at a pre-tax interest rate of 8.0% and use the entire proceeds to repurchase shares at the current market price of €25.00. The company's marginal corporate tax rate is 25%. Immediately following the repurchase (assuming operating income is unchanged), Nordvik's EPS and BVPS will be <em>closest<\/em> to:<\/p>",
+        options: [
+          "EPS of €2.00 and BVPS of €18.75.",
+          "EPS of €2.13 and BVPS of €25.00.",
+          "EPS of €2.13 and BVPS of €18.75."
+        ],
+        correct: 2,
+        explanation: "<p>A share repurchase changes both the numerator and the denominator of EPS and BVPS, and the two metrics can move in <em>opposite<\/em> directions depending on how the repurchase is financed and how the market price compares to book value per share.<\/p>\n<p>First, compute the share count after the buyback:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Shares repurchased<\/span> = <span class=\"frac\"><span class=\"frac-num\">€100<span class=\"mtext\"> million<\/span><\/span><span class=\"frac-den\">€25.00<\/span><\/span> = 4<span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">Remaining shares<\/span> = 20<span class=\"mtext\"> million<\/span> - 4<span class=\"mtext\"> million<\/span> = 16<span class=\"mtext\"> million<\/span><\/div>\n<p>Next, compute post-repurchase EPS. Because interest expense is tax-deductible, net income decreases by the <em>after-tax<\/em> interest cost of the new debt:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">After-tax interest cost<\/span> = €100<span class=\"mtext\"> million<\/span> × 8.0% × (1 - 0.25) = €6.0<span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">New net income<\/span> = €40<span class=\"mtext\"> million<\/span> - €6.0<span class=\"mtext\"> million<\/span> = €34.0<span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">New EPS<\/span> = <span class=\"frac\"><span class=\"frac-num\">€34.0<span class=\"mtext\"> million<\/span><\/span><span class=\"frac-den\">16<span class=\"mtext\"> million<\/span><\/span><\/span> = €2.125 ≈ €2.13<\/div>\n<p>As a quick conceptual check, a debt-financed repurchase is accretive to EPS whenever the stock's pre-buyback earnings yield (<span class=\"mi\">E/P = €2.00 / €25.00 = 8.0%<\/span>) exceeds the <em>after-tax<\/em> cost of borrowing (<span class=\"mi\">8.0% × 0.75 = 6.0%<\/span>).<\/p>\n<p>Finally, compute post-repurchase BVPS. Repurchasing €100 million of stock reduces total shareholders' equity by €100 million (treasury stock is a contra-equity account):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">New book value of equity<\/span> = €400<span class=\"mtext\"> million<\/span> - €100<span class=\"mtext\"> million<\/span> = €300<span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">New BVPS<\/span> = <span class=\"frac\"><span class=\"frac-num\">€300<span class=\"mtext\"> million<\/span><\/span><span class=\"frac-den\">16<span class=\"mtext\"> million<\/span><\/span><\/span> = €18.75<\/div>\n<p>Conceptually, BVPS always <em>decreases<\/em> when shares are repurchased at a market price above pre-buyback BVPS (€25.00 &gt; €20.00), because each retired share removes more book equity than the average share carried. Option A (€2.00, €18.75) forgets the tax shield on interest expense, deducting the full €8.0 million pre-tax interest to get net income of €32 million and <span class=\"mi\"><span class=\"mtext\">EPS<\/span> = €32<span class=\"mtext\"> million<\/span> / 16<span class=\"mtext\"> million<\/span> = €2.00<\/span>. Option B (€2.13, €25.00) computes EPS accurately but forgets to subtract the €100 million buyback from total book equity, mistakenly dividing €400 million by 16 million shares.<\/p>"
+      },
+      {
+        id: 32,
+        ref: 318,
+        category: "Cash conversion cycle",
+        stem: "<p>Management negotiates payment terms that let the company pay for all future credit purchases 10 days later than it does now. Assuming all else remains constant, the company's cash conversion cycle (CCC) will <em>most likely<\/em>:<\/p>",
+        options: [
+          "increase by 10 days",
+          "remain unchanged",
+          "decrease by 10 days"
+        ],
+        correct: 2,
+        explanation: "<p>The cash conversion cycle is:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">CCC<\/span> = <span class=\"mtext\">DIO<\/span> + <span class=\"mtext\">DSO<\/span> - <span class=\"mtext\">DPO<\/span><\/div>\n<p>Paying suppliers 10 days later raises days payables outstanding (DPO) by 10 days. Because DPO is subtracted, the CCC falls by 10 days: the company finances its operating cycle with supplier credit for longer. Option A gets the sign wrong. Option B ignores that payables are part of the CCC.<\/p>"
+      },
+      {
+        id: 33,
+        ref: 328,
+        category: "Return on invested capital and value creation",
+        stem: "<p>An analyst is evaluating whether Nordic Grid Systems (NGS) created economic value during 2026. The company's weighted average cost of capital (WACC) is 11.5%, and its effective tax rate is 25%. Selected financial data (in € millions) are shown below:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Item (€ millions)<\/th><th>2025<\/th><th>2026<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Revenue<\/td><td>—<\/td><td>480.0<\/td><\/tr><tr><td class=\"row-head\">Operating income (EBIT)<\/td><td>—<\/td><td>72.0<\/td><\/tr><tr><td class=\"row-head\">Interest expense<\/td><td>—<\/td><td>12.0<\/td><\/tr><tr><td class=\"row-head\">Total debt (short-term and long-term)<\/td><td>190.0<\/td><td>210.0<\/td><\/tr><tr><td class=\"row-head\">Total shareholders' equity<\/td><td>270.0<\/td><td>310.0<\/td><\/tr><tr><td class=\"row-head\">Cash and short-term marketable securities<\/td><td>40.0<\/td><td>60.0<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The analyst defines invested capital as total debt plus total shareholders' equity minus cash and short-term marketable securities, and measures return on invested capital (ROIC) using average invested capital for the year. NGS's 2026 ROIC and value-creation assessment are <em>closest<\/em> to:<\/p>",
+        options: [
+          "10.23%, indicating that NGS is destroying economic value.",
+          "11.74%, indicating that NGS is creating economic value.",
+          "12.27%, indicating that NGS is creating economic value."
+        ],
+        correct: 2,
+        explanation: "<p>Return on invested capital (ROIC) measures the after-tax operating return a company earns on all capital supplied by both debt and equity investors, before financing decisions distort the numerator. Because it is a firm-wide return to all capital providers, it is compared directly against WACC: a company creates economic value when <span class=\"mi\"><span class=\"mtext\">ROIC<\/span> &gt; <span class=\"mtext\">WACC<\/span><\/span> and destroys value when <span class=\"mi\"><span class=\"mtext\">ROIC<\/span> &lt; <span class=\"mtext\">WACC<\/span><\/span>.<\/p>\n<p><strong>Step 1: Compute after-tax operating profit (NOPAT).<\/strong> Use operating income (EBIT) rather than net income, because interest expense is a financing flow paid to debt holders—who are already included in the denominator:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">NOPAT<\/span> = <span class=\"mtext\">EBIT<\/span> × (1 - t) = 72.0 × (1 - 0.25) = €54.0<span class=\"mtext\"> million<\/span><\/div>\n<p><strong>Step 2: Compute beginning, ending, and average invested capital.<\/strong> Deducting cash and short-term marketable securities isolates the capital actually deployed in operations:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">IC<\/span><sub>2025<\/sub> = 190.0 + 270.0 - 40.0 = €420.0<span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">IC<\/span><sub>2026<\/sub> = 210.0 + 310.0 - 60.0 = €460.0<span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">Average IC<\/span> = <span class=\"frac\"><span class=\"frac-num\">420.0 + 460.0<\/span><span class=\"frac-den\">2<\/span><\/span> = €440.0<span class=\"mtext\"> million<\/span><\/div>\n<p><strong>Step 3: Compute ROIC and compare to WACC.<\/strong><\/p>\n<div class=\"math-block\"><span class=\"mtext\">ROIC<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">NOPAT<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">Average IC<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">54.0<\/span><span class=\"frac-den\">440.0<\/span><\/span> = 12.2727% ≈ 12.27%<\/div>\n<p>Because <span class=\"mi\"><span class=\"mtext\">ROIC<\/span> = 12.27%<\/span> exceeds <span class=\"mi\"><span class=\"mtext\">WACC<\/span> = 11.5%<\/span> (a positive spread of <span class=\"mi\">+0.77%<\/span>), NGS is creating economic value.<\/p>\n<p>Option A (10.23%) mistakenly uses net income, <span class=\"mi\">(72.0 - 12.0) × (1 - 0.25) = €45.0<span class=\"mtext\"> million<\/span><\/span>, in the numerator (<span class=\"mi\">45.0 / 440.0 = 10.23%<\/span>). That mismatches an equity-only numerator with a debt-plus-equity denominator and falsely implies value destruction. Option B (11.74%) uses ending invested capital instead of average invested capital (<span class=\"mi\">54.0 / 460.0 = 11.74%<\/span>), ignoring that NOPAT is a flow earned across the entire year.<\/p>"
+      },
+      {
+        id: 34,
+        ref: 366,
+        category: "Measures of leverage",
+        stem: "<p>Halvorsen AG makes a single industrial valve. Data for the coming year:<\/p>\n<ul><li>Selling price per unit: €50<\/li><li>Variable cost per unit: €30<\/li><li>Fixed operating costs: €400,000<\/li><li>Interest expense (fixed financial cost): €200,000<\/li><li>Tax rate: 25%<\/li><li>Expected sales: 40,000 units<\/li><\/ul>\n<p>What are Halvorsen's breakeven quantity of sales (the unit volume at which net income is zero) and its expected net income at 40,000 units?<\/p>",
+        options: [
+          "20,000 units; €150,000.",
+          "30,000 units; €150,000.",
+          "30,000 units; €300,000."
+        ],
+        correct: 1,
+        explanation: "<p>Each unit sold earns a <strong>contribution margin<\/strong> of <span class=\"mi\">P - V = 50 - 30 = €20<\/span>, which first covers fixed costs and then becomes profit. The leverage reading defines two breakeven points:<\/p>\n<ul><li>The <strong>breakeven quantity<\/strong> <span class=\"mi\">Q<sub>BE<\/sub><\/span> is where <strong>net income is zero<\/strong>, so the contribution margin must cover <strong>both<\/strong> fixed operating costs <span class=\"mi\">F<\/span> and fixed financial costs <span class=\"mi\">C<\/span> (interest).<\/li><li>The <strong>operating breakeven quantity<\/strong> <span class=\"mi\">Q<sub>OBE<\/sub><\/span> is where <strong>operating income (EBIT) is zero<\/strong>, so the contribution margin only has to cover fixed operating costs.<\/li><\/ul>\n<div class=\"math-block\">Q<sub>BE<\/sub> = <span class=\"frac\"><span class=\"frac-num\">F + C<\/span><span class=\"frac-den\">P - V<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">400,000 + 200,000<\/span><span class=\"frac-den\">50 - 30<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">600,000<\/span><span class=\"frac-den\">20<\/span><\/span> = 30,000 <span class=\"mtext\"> units<\/span><\/div>\n<div class=\"math-block\">Q<sub>OBE<\/sub> = <span class=\"frac\"><span class=\"frac-num\">F<\/span><span class=\"frac-den\">P - V<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">400,000<\/span><span class=\"frac-den\">20<\/span><\/span> = 20,000 <span class=\"mtext\"> units<\/span><\/div>\n<p>Taxes don't change either breakeven point: at zero pre-tax income there is no tax, so the tax rate drops out.<\/p>\n<p>Net income at 40,000 units:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">EBIT<\/span> = 40,000 × 20 - 400,000 = 400,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Net income<\/span> = (400,000 - 200,000) × (1 - 0.25) = 150,000<\/div>\n<p>At 40,000 units, Halvorsen sells 10,000 units above its breakeven point, and each extra unit adds €20 of pre-tax profit: <span class=\"mi\">10,000 × 20 × 0.75 = €150,000<\/span>, which confirms the result.<\/p>\n<ul><li>A reports the <strong>operating<\/strong> breakeven quantity (20,000 units), where EBIT is zero. At 20,000 units the firm still can't pay its €200,000 of interest, so net income is −€200,000 before tax, not zero.<\/li><li>C gets the breakeven quantity right but leaves interest out of net income: <span class=\"mi\">400,000 × 0.75 = €300,000<\/span> is after-tax operating income, not net income.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "04-corporate-issuers.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">The replacement questions taken from saequus/cfa-level1-eval v1.1.0 are AI-written and were reviewed by the owner. Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

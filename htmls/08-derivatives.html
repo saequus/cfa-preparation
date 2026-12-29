@@ -1,0 +1,1640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Derivatives: Practice Quiz (28 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Derivatives: Practice Quiz</h1>
+          <p>28 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 28 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (28 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 28</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 28</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 28 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 28</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 28</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 28 CFA Level I Derivatives practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 3,
+        category: "Put–call parity, synthetic put",
+        stem: "<p>Based on put–call parity, a synthetic long European put can be created by combining:<\/p>",
+        options: [
+          "a long call, a short position in the underlying, and a long risk-free bond paying the strike price at expiration",
+          "a long call, a long position in the underlying, and a short risk-free bond paying the strike price at expiration",
+          "a short call, a long position in the underlying, and a long risk-free bond paying the strike price at expiration"
+        ],
+        correct: 0,
+        explanation: "<p>Put–call parity says <span class=\"mi\">S<sub>0<\/sub> + p<sub>0<\/sub> = c<sub>0<\/sub> + PV(X)<\/span>, where <span class=\"mi\">S<sub>0<\/sub><\/span> is the stock price, <span class=\"mi\">p<sub>0<\/sub><\/span> and <span class=\"mi\">c<sub>0<\/sub><\/span> are the put and call prices, and <span class=\"mi\">PV(X)<\/span> is the present value of the strike. Solve for the put: <span class=\"mi\">p<sub>0<\/sub> = c<sub>0<\/sub> - S<sub>0<\/sub> + PV(X)<\/span>. That's long the call, short the stock, and long the bond. Option B has the stock and bond signs reversed, which doesn't match any standard position. Option C is short the call and long the stock, which together equal a covered call. A covered call has the same payoff as a short put plus a bond, so this option ends up short the put, the opposite of what's asked.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 20,
+        category: "Valuing an equity forward partway through its life",
+        stem: "<p>Six months ago, an investor went long a 1-year forward on a stock. At the time, the stock was priced at 80.00 and was expected to pay a 2.00 dividend nine months after the start. The risk-free rate is 5% with annual compounding. The stock now trades at 76.00, and the dividend is still expected three months from today. The value of the long forward position today is closest to:<\/p>",
+        options: [
+          "−4.00",
+          "−5.98",
+          "−7.95"
+        ],
+        correct: 1,
+        explanation: "<p>First, find the forward price set at the start. Take the spot price, subtract the present value of the dividend, and grow the result at the risk-free rate: <span class=\"mi\">F<sub>0<\/sub> = (80 - 2/1.05<sup>0.75<\/sup>) × 1.05 = 81.975<\/span>.<\/p>\n<p>The long's value today is the current spot price, minus the present value of the remaining dividend, minus the present value of the forward price:<\/p>\n<div class=\"math-block\">V<sub>t<\/sub> = 76 - <span class=\"frac\"><span class=\"frac-num\">2<\/span><span class=\"frac-den\">1.05<sup>0.25<\/sup><\/span><\/span> - <span class=\"frac\"><span class=\"frac-num\">81.975<\/span><span class=\"frac-den\">1.05<sup>0.5<\/sup><\/span><\/span> = 76 - 1.976 - 80.00 ≈ -5.98<\/div>\n<p>The value is negative because the stock has fallen, so the long is locked into buying above fair value. A leaves the upcoming dividend out of today's valuation, but the long doesn't receive that dividend, so it has to come out. C makes the opposite mistake: it leaves the dividend out when setting <span class=\"mi\">F<sub>0<\/sub><\/span> and uses 84 instead. The dividend has to be included in both steps.<\/p>"
+      },
+      {
+        id: 3,
+        ref: 30,
+        category: "One-period binomial put",
+        stem: "<p>A non-dividend-paying stock trades at $50. Over one period it will either rise by a factor of 1.20 or fall by a factor of 0.85. The risk-free rate is 4% per period. The value of a one-period European put with a strike of $52 is closest to:<\/p>",
+        options: [
+          "$4.18",
+          "$4.34",
+          "$4.96"
+        ],
+        correct: 0,
+        explanation: "<p>The two possible stock prices are $60 and $42.50, so the put pays 0 in the up state and <span class=\"mi\">52 - 42.50 = 9.50<\/span> in the down state. The risk-neutral probability of the up move is:<\/p>\n<div class=\"math-block\">π = <span class=\"frac\"><span class=\"frac-num\">1.04 - 0.85<\/span><span class=\"frac-den\">1.20 - 0.85<\/span><\/span> = 0.5429<\/div>\n<p>So the down move has probability 0.4571, and the put is worth <span class=\"mi\">0.4571 × 9.50 / 1.04 ≈ $4.18<\/span>. Here the down factor isn't <span class=\"mi\">1/1.20<\/span>, so don't use that shortcut. As a check by replication: short 0.5429 shares (−27.14) plus a bond worth 31.32 gives 4.18. B forgets to discount at the risk-free rate. C applies the up-move probability to the down-state payoff, a common mix-up because the formula gives the probability of the up move while a put pays off in the down state.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 40,
+        category: "FRA settlement",
+        stem: "<p>A treasurer goes long a 3×9 forward rate agreement (FRA) with a notional of $10,000,000 and a fixed rate of 4.00%. The FRA settles in three months, at the start of the 6-month reference period, using a 30/360 day count. On the settlement date, the 6-month market reference rate (MRR) is 4.60%. What is the settlement amount, and which side receives it?<\/p>",
+        options: [
+          "$29,326, received by the long",
+          "$30,000, received by the long",
+          "$29,326, paid by the long"
+        ],
+        correct: 0,
+        explanation: "<p>The long side of an FRA pays fixed and receives floating, so it gains when the reference rate settles above the fixed rate. Here 4.60% is above 4.00%, so the long receives the payment. The interest difference would accrue at the <em>end<\/em> of the 6-month period: <span class=\"mi\">10,000,000 × 0.006 × 180/360 = $30,000<\/span>. FRAs settle at the <em>start<\/em> of the period, though, so you discount that amount back six months at the realized MRR: <span class=\"mi\">30,000 / 1.023 = $29,325.51<\/span>.<\/p>\n<p>B forgets to discount. C has the right amount but the wrong direction, since the long pays only when the MRR settles below the fixed rate.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 50,
+        category: "Par swap rate from spot rates",
+        stem: "<p>A dealer is pricing a 3-year plain-vanilla interest rate swap with annual payments on a notional of €50 million. Spot rates are 2.0% (1 year), 3.0% (2 years) and 4.0% (3 years). What fixed payment per year makes the swap worth zero at the start?<\/p>",
+        options: [
+          "€1.50 million",
+          "€1.97 million",
+          "€2.00 million"
+        ],
+        correct: 1,
+        explanation: "<p>The par swap rate is the rate that makes the fixed leg price like a par bond:<\/p>\n<p><span class=\"mi\">s = <span class=\"frac\"><span class=\"frac-num\">1 - DF<sub>3<\/sub><\/span><span class=\"frac-den\">DF<sub>1<\/sub> + DF<sub>2<\/sub> + DF<sub>3<\/sub><\/span><\/span><\/span>.<\/p>\n<p>The discount factors are 0.980392, 0.942596 and 0.888996, which add up to 2.811984.<\/p>\n<p>So <span class=\"mi\">s = 0.111004 / 2.811984 = 3.9475%<\/span>, and the annual payment is about €1.97 million.<\/p>\n<p>A uses the simple average of the spot rates, which ignores discounting. C uses the 3-year spot rate. On an upward-sloping curve, the earlier payments are discounted at lower rates, which pulls the swap rate slightly below 4%.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 60,
+        category: "Commodity forward pricing",
+        stem: "<p>Crude oil trades at $80.00 per barrel spot, and the annual risk-free rate is 4%. Over the next year, the present value of storage and insurance costs is $2.50 per barrel, and the present value of the convenience yield is $1.20 per barrel. What is the no-arbitrage one-year forward price?<\/p>",
+        options: [
+          "$84.55",
+          "$85.80",
+          "$87.05"
+        ],
+        correct: 0,
+        explanation: "<p>Carrying costs raise the forward price, and benefits of holding the asset, such as a convenience yield, lower it:<\/p>\n<p><span class=\"mi\">F<sub>0<\/sub> = (S<sub>0<\/sub> + PV<sub>costs<\/sub> - PV<sub>benefits<\/sub>)(1+r)<sup>T<\/sup> = (80 + 2.50 - 1.20) × 1.04 = 84.55<\/span>.<\/p>\n<p>B ignores the convenience yield, and C adds it as if it were a cost. A large enough convenience yield can push the forward price below spot, which is called backwardation. You often see that in tight physical markets.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 70,
+        category: "Futures margining",
+        stem: "<p>An investor buys 5 gold futures contracts at $2,000 per ounce, with 100 ounces per contract. Initial margin is $9,000 per contract, and maintenance margin is $7,000 per contract. Settlement prices are $1,985 at the end of day 1 and $1,962 at the end of day 2. How much must the investor deposit after day 2's settlement?<\/p>",
+        options: [
+          "$9,000",
+          "$11,500",
+          "$19,000"
+        ],
+        correct: 2,
+        explanation: "<p>It's easiest to follow one contract at a time.<\/p>\n<ul><li>The account starts at 9,000.<\/li><li>Day 1 loses <span class=\"mi\">15 × 100 = 1,500<\/span>, leaving 7,500. That's still above 7,000, so there's no call.<\/li><li>Day 2 loses <span class=\"mi\">23 × 100 = 2,300<\/span>, leaving 5,200, which is below maintenance.<\/li><\/ul>\n<p>A futures margin call brings the account back to the <strong>initial<\/strong> margin, not the maintenance level. That means <span class=\"mi\">9,000 - 5,200 = 3,800<\/span> per contract, or 19,000 for all five.<\/p>\n<p>A only tops the account up to maintenance: <span class=\"mi\">(7,000 - 5,200) × 5 = 9,000<\/span>. B is just day 2's loss, <span class=\"mi\">2,300 × 5<\/span>, and ignores the cushion day 1 already used up.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 80,
+        category: "Forward pricing and arbitrage",
+        stem: "<p>An asset's spot price is 100, and it pays known income of 1.50 in 3 months. The risk-free rate is 4% a year, compounded annually. A dealer quotes a 6-month forward at 104. Which strategy captures the arbitrage, and what is the profit at expiration, closest to?<\/p>",
+        options: [
+          "Sell the forward and borrow to buy the asset, for a profit of about 2.02",
+          "Sell the forward and borrow to buy the asset, for a profit of about 3.53",
+          "Buy the forward and short the asset, for a profit of about 3.53"
+        ],
+        correct: 1,
+        explanation: "<p>The no-arbitrage forward price takes the present value of the income out of the spot price: <span class=\"mi\">F<sub>0<\/sub> = (S<sub>0<\/sub> - PV(I))(1+r)<sup>T<\/sup><\/span>.<\/p>\n<ul><li>The present value of the income is <span class=\"mi\">1.50/1.04<sup>0.25<\/sup> = 1.4854<\/span>.<\/li><li>The fair forward price is <span class=\"mi\">98.5146 × 1.04<sup>0.5<\/sup> = 100.47<\/span>.<\/li><\/ul>\n<p>At 104, the forward is overpriced, so you sell it and borrow to buy the asset. This is a cash-and-carry trade. At expiration you deliver the asset for 104. You also have the income reinvested for 3 months, worth 1.515, and you repay the loan of 101.98. That leaves <span class=\"mi\">104 + 1.515 - 101.98 = 3.53<\/span>, which equals <span class=\"mi\">104 - 100.47<\/span>.<\/p>\n<p>A has the right direction but ignores the income. C has the right number but the wrong direction, since buying an overpriced forward loses money.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 90,
+        category: "Equity-index futures hedge",
+        stem: "<p>A manager wants to hedge a €25,000,000 equity portfolio with a beta of 1.20 using STOXX 50 futures. The futures price is 4,500, and the multiplier is €10. The number of futures contracts the manager should sell is closest to:<\/p>",
+        options: [
+          "556",
+          "667",
+          "800"
+        ],
+        correct: 1,
+        explanation: "<p>One futures contract is worth <span class=\"mi\">4,500 × 10 = €45,000<\/span>. The hedge ratio is:<\/p>\n<div class=\"math-block\">N = β × <span class=\"frac\"><span class=\"frac-num\">V<sub>P<\/sub><\/span><span class=\"frac-den\">V<sub>f<\/sub><\/span><\/span> = 1.20 × <span class=\"frac\"><span class=\"frac-num\">25,000,000<\/span><span class=\"frac-den\">45,000<\/span><\/span> = 666.67 ≈ 667<\/div>\n<p>contracts sold (short).<\/p>\n<p>A leaves out beta. C uses <span class=\"mi\">β<sup>2<\/sup><\/span> instead of <span class=\"mi\">β<\/span> (<span class=\"mi\">1.44 × 555.56 ≈ 800<\/span>), a common mix-up with variance-minimizing hedges.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 100,
+        category: "Option strategies, collar",
+        stem: "<p>An investor buys a share at €48.00. To protect it, she buys a 3-month European put with a strike of €45 for €1.80 and sells a 3-month European call with a strike of €55 for €2.30, both on the same share. Ignoring transaction costs and the time value of money, which statement about the position at expiration is correct?<\/p>",
+        options: [
+          "The breakeven price is €48.50 and the maximum profit is €6.50.",
+          "The breakeven price is €47.50 and the maximum loss is €3.00.",
+          "The breakeven price is €47.50 and the maximum profit is €7.50."
+        ],
+        correct: 2,
+        explanation: "<p>First, net the two premiums. She receives €2.30 for the call and pays €1.80 for the put, so she takes in €0.50 overall. Her effective cost basis is <span class=\"mi\">48.00 - 0.50 = 47.50<\/span>, and that is the breakeven price. The short call caps the upside at the €55 strike, so the maximum profit is <span class=\"mi\">55 - 47.50 = €7.50<\/span>. You can also get it as the €7 gain on the share plus the €0.50 net premium. The long put sets a floor at €45, so the maximum loss is <span class=\"mi\">47.50 - 45 = €2.50<\/span>.<\/p>\n<p>A gets the sign of the net premium wrong: it treats the €0.50 as a cost rather than income, which adds it to the basis (€48.50) and cuts the profit to €6.50. B has the right breakeven, but its maximum loss of €3.00 uses the €48 purchase price and leaves out the €0.50 net premium.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 110,
+        category: "Valuing an existing swap",
+        stem: "<p>A year ago, a firm entered a €100M interest rate swap, paying fixed at 3.0% annually and receiving floating. A settlement has just been made, and two annual payments remain. The current spot rates are 3.5% for 1 year and 4.0% for 2 years. What's the swap's value to the fixed-rate payer?<\/p>",
+        options: [
+          "A gain of €1.98M",
+          "A gain of €1.87M",
+          "A loss of €1.87M"
+        ],
+        correct: 1,
+        explanation: "<p>The discount factors are <span class=\"mi\">DF<sub>1<\/sub> = 1/1.035 = 0.96618<\/span> and <span class=\"mi\">DF<sub>2<\/sub> = 1/1.04<sup>2<\/sup> = 0.92456<\/span>, which sum to 1.89074. The new par swap rate is <span class=\"mi\">(1 - 0.92456)/1.89074 = 3.990%<\/span>. The firm locked in paying 3.0% while the market rate is now 3.99%, so its position has gained value:<\/p>\n<div class=\"math-block\">(0.03990 - 0.030) × 1.89074 × €100<span class=\"mtext\">M<\/span> ≈ €1.87<span class=\"mtext\">M<\/span><\/div>\n<p>You can check this by treating each leg as a bond. Right after a reset, the floating leg is worth par, €100M. The fixed leg is worth <span class=\"mi\">3 × 0.96618 + 103 × 0.92456 = €98.13<span class=\"mtext\">M<\/span><\/span>. Paying fixed is like being short that fixed-rate bond, so the swap is worth <span class=\"mi\">100 - 98.13 = €1.87<span class=\"mtext\">M<\/span><\/span> to the payer.<\/p>\n<p>A adds the two yearly rate differences of about €0.99M each without discounting them. C has the right size but the wrong sign, which is the fixed receiver's view. Rising rates help the fixed payer.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 120,
+        category: "Lower bound of a European call and arbitrage",
+        stem: "<p>A non-dividend-paying stock trades at €52. A 6-month European call on it with a strike of €50 trades at €2.60. The risk-free rate is 4% a year (annual compounding). Which statement is most accurate?<\/p>",
+        options: [
+          "The call's lower bound is its intrinsic value of €2.00, so the price is consistent with no arbitrage.",
+          "The call's lower bound is about €2.97, so it is underpriced. Buying the call, shorting the stock and lending the PV of the strike locks in about €0.37 today.",
+          "The call's lower bound is about €2.97, so it is underpriced. Selling the call, buying the stock and borrowing the PV of the strike locks in a riskless profit."
+        ],
+        correct: 1,
+        explanation: "<p>A European call can't be exercised early, so its lower bound compares the stock with the <em>present value<\/em> of the strike, not the strike itself:<\/p>\n<div class=\"math-block\">c<sub>0<\/sub> ≥ <span class=\"mtext\">max<\/span>(0, S<sub>0<\/sub> - <span class=\"frac\"><span class=\"frac-num\">X<\/span><span class=\"frac-den\">(1+r)<sup>T<\/sup><\/span><\/span>) = 52 - <span class=\"frac\"><span class=\"frac-num\">50<\/span><span class=\"frac-den\">1.04<sup>0.5<\/sup><\/span><\/span> = 52 - 49.029 = €2.971<\/div>\n<p>The call trades at €2.60, below its bound, so it is too cheap. <strong>Buy the cheap call<\/strong> and hedge it: short the stock (+€52.00), buy the call (−€2.60), and lend €49.029. That leaves a net inflow of <span class=\"mi\">52 - 2.60 - 49.029 ≈ €0.37<\/span> today. At expiry the loan has grown to €50:<\/p>\n<ul><li>If <span class=\"mi\">S<sub>T<\/sub> &gt; 50<\/span>: exercise the call, pay €50 for the stock, and return it to cover the short. Net 0.<\/li><li>If <span class=\"mi\">S<sub>T<\/sub> ≤ 50<\/span>: buy the stock at <span class=\"mi\">S<sub>T<\/sub><\/span> to cover the short and keep <span class=\"mi\">50 - S<sub>T<\/sub> ≥ 0<\/span>.<\/li><\/ul>\n<p>You never lose at expiry and you keep €0.37 today, which is an arbitrage. The gap between €2.00 of intrinsic value and €2.97 comes from the time value of money on the strike: when you hold a call, you defer paying X.<\/p>\n<p>A uses <span class=\"mi\">S<sub>0<\/sub> - X<\/span>, which is the lower bound for an American call measured on an exercise-now basis. It ignores discounting, and for a European call on a non-dividend stock the bound is the higher, discounted one. C gets the bound right but trades the wrong way: selling an underpriced call gives away the mispricing.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 130,
+        category: "Forward vs futures prices and interest rate correlation",
+        stem: "<p>A forward contract and a futures contract are written on the same underlying asset with the same expiration date. Assume credit risk is negligible for both. The futures contract is marked to market daily, while the forward settles only at expiration. Which statement about the two prices is most accurate?<\/p>",
+        options: [
+          "If the underlying's price is positively correlated with interest rates, the futures price should be above the forward price, because the long futures position receives variation margin when rates are high and pays it when rates are low.",
+          "If interest rates are constant and known, the futures price should be above the forward price, because daily settlement lets the long reinvest its gains before expiration.",
+          "If the underlying's price is positively correlated with interest rates, the forward price should be above the futures price, because the forward long never has to finance margin calls before expiration."
+        ],
+        correct: 0,
+        explanation: "<p>The only economic difference between a forward and a futures contract with no credit risk is <strong>when<\/strong> the gains and losses arrive. A forward settles everything at expiration. A futures contract settles gains and losses every day through variation margin, so those cash flows have to be reinvested or financed at whatever interest rates prevail along the way.<\/p>\n<ul><li><strong>Rates constant or uncorrelated with the underlying:<\/strong> reinvesting gains and financing losses is equally likely to happen at high or low rates, so it gives no systematic advantage. The futures price equals the forward price. This is why B is wrong: daily settlement on its own doesn't favour the long, because the long is just as likely to have to fund losses.<\/li><li><strong>Positive correlation:<\/strong> when the underlying rises, rates tend to be high, so the long futures position receives margin it can invest at high rates. When the underlying falls, rates tend to be low, so the losses are cheap to finance. Daily settlement therefore helps the long, longs are willing to pay more, and the futures price is <strong>above<\/strong> the forward price.<\/li><li><strong>Negative correlation:<\/strong> the reverse happens, so the futures price is below the forward price. This is typical of interest rate futures, whose prices fall when rates rise.<\/li><\/ul>\n<p>C reverses the conclusion. Avoiding margin calls is worth something to the forward long only when the margin calls would come at bad times (losses financed when rates are high), which is the negative-correlation case.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 140,
+        category: "Using an interest rate swap to convert fixed-rate debt to floating",
+        stem: "<p>Brenna Logistics has €50 million of 5-year bonds outstanding paying a fixed coupon of 5.40%. The treasurer expects rates to fall and enters a 5-year interest rate swap on €50 million in which Brenna <strong>receives a fixed rate of 4.10%<\/strong> and <strong>pays 6-month MRR + 0.25%<\/strong>. Ignoring credit risk and day-count differences, which statement best describes Brenna's position after the swap?<\/p>",
+        options: [
+          "Its net borrowing cost is MRR + 1.55%, and the swap shortens the effective duration of its liabilities.",
+          "Its net borrowing cost is MRR + 1.05%, and the swap shortens the effective duration of its liabilities.",
+          "Its net borrowing cost is MRR + 1.55%, and the swap lengthens the effective duration of its liabilities."
+        ],
+        correct: 0,
+        explanation: "<p>Add up every leg Brenna pays and subtract every leg it receives:<\/p>\n<div class=\"math-block\"><span class=\"ubrace\"><span class=\"ubrace-body\">5.40%<\/span><span class=\"ubrace-label\"><span class=\"mtext\">bond coupon<\/span><\/span><\/span> - <span class=\"ubrace\"><span class=\"ubrace-body\">4.10%<\/span><span class=\"ubrace-label\"><span class=\"mtext\">swap receive<\/span><\/span><\/span> + <span class=\"ubrace\"><span class=\"ubrace-body\">(<span class=\"mtext\">MRR<\/span> + 0.25%)<\/span><span class=\"ubrace-label\"><span class=\"mtext\">swap pay<\/span><\/span><\/span> = <span class=\"mtext\">MRR<\/span> + 1.55%<\/div>\n<p>The fixed payments largely cancel and what remains is a floating cost, so the fixed-rate bond has been converted into <strong>synthetic floating-rate debt<\/strong>. On duration: a receive-fixed swap behaves like a <strong>long<\/strong> fixed-rate bond financed by a short floating-rate note, so it has positive duration. Adding it to a fixed-rate liability (a short position in a fixed-rate bond) offsets much of that liability's rate sensitivity; the combined position behaves like a floating-rate liability, whose duration is close to the time to the next reset. So the <strong>effective duration of the liabilities falls<\/strong>, which is exactly why a treasurer who expects falling rates does this: the firm benefits as MRR declines.<\/p>\n<p>B subtracts the 0.25% spread instead of adding it (<span class=\"mi\">5.40 - 4.10 - 0.25 = 1.05<\/span>); the spread is something Brenna <em>pays<\/em>, so it raises the cost. C has the right cost but the wrong duration effect; lengthening would come from a <strong>pay-fixed<\/strong> swap, which converts floating-rate debt into fixed.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 150,
+        category: "Early exercise and lower bounds of American vs. European puts",
+        stem: "<p>A non-dividend-paying stock trades at €20. A European put and an American put on the stock both have an exercise price of €60 and one year to expiration. The risk-free rate is 5% (annual compounding). Which statement is most accurate?<\/p>",
+        options: [
+          "Both puts have a minimum value of €37.14, because early exercise of a put on a non-dividend-paying stock is never optimal.",
+          "The American put has a minimum value of €40.00 and the European put a minimum value of €37.14; early exercise of the American put can be optimal.",
+          "Both puts have a minimum value of €40.00, because a deep in-the-money put is always worth at least its exercise value."
+        ],
+        correct: 1,
+        explanation: "<p>The lower bound of a <strong>European put<\/strong> is the present value of the exercise price minus the stock price, because it can only be exercised at expiration:<\/p>\n<div class=\"math-block\">p<sub>0<\/sub> ≥ <span class=\"mtext\">max<\/span>(0, <span class=\"frac\"><span class=\"frac-num\">X<\/span><span class=\"frac-den\">(1+r)<sup>T<\/sup><\/span><\/span> - S<sub>0<\/sub>) = <span class=\"frac\"><span class=\"frac-num\">60<\/span><span class=\"frac-den\">1.05<\/span><\/span> - 20 = 57.14 - 20 = €37.14<\/div>\n<p>An <strong>American put<\/strong> can be exercised now, so it can never be worth less than its exercise value:<\/p>\n<div class=\"math-block\">P<sub>0<\/sub> ≥ <span class=\"mtext\">max<\/span>(0, X - S<sub>0<\/sub>) = 60 - 20 = €40.00<\/div>\n<p>So <span class=\"mi\">P<sub>0<\/sub> ≥ p<sub>0<\/sub><\/span>, and here the American put's floor is €2.86 higher. The reason is the time value of money: exercising now pays €40 today, which can be invested at 5%. Waiting can add at most €20 more (if the stock falls to zero), and the interest on €60 is worth more than the remaining upside when the put is this deep in the money. So <strong>early exercise of an American put can be optimal<\/strong>, even on a non-dividend-paying stock, and the early-exercise right has value.<\/p>\n<p>A applies the rule for <strong>calls<\/strong>: an American call on a non-dividend-paying stock should never be exercised early (its value is at least <span class=\"mi\">S<sub>0<\/sub> - PV(X)<\/span>, which exceeds the exercise value <span class=\"mi\">S<sub>0<\/sub> - X<\/span>), so it is worth the same as a European call. That logic is reversed for puts. C is wrong because a European put cannot be exercised before expiration, so it is not bounded by the immediate exercise value; a deep in-the-money European put can trade below <span class=\"mi\">X - S<sub>0<\/sub><\/span>.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 160,
+        category: "Put–call forward parity with a dividend-paying stock",
+        stem: "<p>Shares of Wawel Industrial trade at €50.00. The stock will pay a dividend of €1.50 in six months. The risk-free rate is 5% per year (annual compounding). A one-year European call on the stock with an exercise price of €50.00 costs €4.80. An analyst first prices the one-year forward contract on the stock and then uses put–call forward parity to value a one-year European put with the same exercise price. The put value is closest to:<\/p>",
+        options: [
+          "€2.42",
+          "€3.88",
+          "€5.72"
+        ],
+        correct: 1,
+        explanation: "<p>Put–call forward parity replaces the stock in ordinary put–call parity with a long forward contract plus a risk-free bond that pays the forward price at expiry. A fiduciary call (call plus a bond paying <span class=\"mi\">X<\/span>) must equal a protective put built on the forward (put plus a bond paying <span class=\"mi\">F<sub>0<\/sub>(T)<\/span>):<\/p>\n<div class=\"math-block\">c<sub>0<\/sub> + <span class=\"frac\"><span class=\"frac-num\">X<\/span><span class=\"frac-den\">(1+r)<sup>T<\/sup><\/span><\/span> = p<sub>0<\/sub> + <span class=\"frac\"><span class=\"frac-num\">F<sub>0<\/sub>(T)<\/span><span class=\"frac-den\">(1+r)<sup>T<\/sup><\/span><\/span>  ⇒  p<sub>0<\/sub> = c<sub>0<\/sub> - <span class=\"frac\"><span class=\"frac-num\">F<sub>0<\/sub>(T) - X<\/span><span class=\"frac-den\">(1+r)<sup>T<\/sup><\/span><\/span><\/div>\n<p>Step 1, the forward price. A known dividend reduces the forward price, because the forward holder does not receive it. Subtract the present value of the dividend from the spot price, then compound:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">PV(D)<\/span> = <span class=\"frac\"><span class=\"frac-num\">1.50<\/span><span class=\"frac-den\">1.05<sup>0.5<\/sup><\/span><\/span> = €1.4639    F<sub>0<\/sub>(1) = (50.00 - 1.4639) × 1.05 = €50.9630<\/div>\n<p>Step 2, the put:<\/p>\n<div class=\"math-block\">p<sub>0<\/sub> = 4.80 - <span class=\"frac\"><span class=\"frac-num\">50.9630 - 50.00<\/span><span class=\"frac-den\">1.05<\/span><\/span> = 4.80 - 0.9171 = €3.88<\/div>\n<p>Check with ordinary put–call parity adjusted for the dividend, <span class=\"mi\">p<sub>0<\/sub> = c<sub>0<\/sub> - S<sub>0<\/sub> + <span class=\"mtext\">PV(D)<\/span> + X/(1+r)<sup>T<\/sup> = 4.80 - 50.00 + 1.4639 + 47.6190 = €3.88<\/span>. The two routes must agree, since <span class=\"mi\">F<sub>0<\/sub>(T)/(1+r)<sup>T<\/sup> = S<sub>0<\/sub> - <span class=\"mtext\">PV(D)<\/span><\/span>.<\/p>\n<p>A ignores the dividend: the forward price becomes <span class=\"mi\">50 × 1.05 = €52.50<\/span> and the put <span class=\"mi\">4.80 - 2.50/1.05 = €2.42<\/span>. Forgetting the dividend overstates the forward price and so understates the put (the dividend lowers the expected stock price at expiry, which makes the put more valuable). C adds the discounted forward-minus-strike term instead of subtracting it (<span class=\"mi\">4.80 + 0.92<\/span>): when the forward is above the strike, the call is worth <strong>more<\/strong> than the put, not less.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 172,
+        category: "Credit default swap",
+        stem: "<p>A portfolio manager buys protection on Kestrel AG through a 5-year single-name credit default swap with a notional of €10,000,000. The CDS carries the standard fixed coupon of 1.00% a year. The market credit spread on Kestrel for this maturity is 2.50%, and the CDS has an effective spread duration of 4.3.<\/p>\n<p>Which of the following best describes the upfront payment at the start of the contract?<\/p>",
+        options: [
+          "The protection buyer pays about €645,000.",
+          "The protection buyer receives about €645,000.",
+          "The protection buyer pays about €750,000."
+        ],
+        correct: 0,
+        explanation: "<p>In a CDS, the protection buyer pays a fixed periodic premium (the CDS coupon) to the protection seller. In return, the seller compensates the buyer for the loss if a credit event occurs, such as bankruptcy or failure to pay. Standard contracts use a fixed coupon (for example 1% or 5%) rather than each name's own spread. Any gap between the fair credit spread and the standard coupon is settled at the start as an upfront payment, roughly:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Upfront premium<\/span> ≈ (<span class=\"mtext\">credit spread<\/span> - <span class=\"mtext\">fixed coupon<\/span>) × <span class=\"mtext\">EffSpreadDur<\/span><sub>CDS<\/sub><\/div>\n<div class=\"math-block\">(2.50% - 1.00%) × 4.3 = 6.45%  ⇒  0.0645 × <span class=\"mtext\">€<\/span>10,000,000 = <span class=\"mtext\">€<\/span>645,000<\/div>\n<p>The credit spread (2.50%) is higher than the coupon (1.00%), so the buyer's running payments are too small for the risk it transfers. The buyer makes up the difference by paying the seller up front.<\/p>\n<p>B gets the direction wrong. The buyer would receive an upfront payment only if the credit spread were below the fixed coupon.<\/p>\n<p>C multiplies the 1.50% shortfall by the 5-year maturity instead of the spread duration. That ignores discounting and the chance that premiums stop early after a credit event, both of which the effective spread duration (4.3, below 5) captures.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 182,
+        category: "Covered call",
+        stem: "<p>An investor buys 1,000 shares of Norvik AB at €52.00 per share and at the same time writes 10 European call option contracts (100 shares each) on Norvik with an exercise price of €55.00, receiving a premium of €2.40 per share. Ignore transaction costs, dividends and the time value of money. At expiration, Norvik's share price is €58.00.<\/p>\n<p>The investor's total profit on the position and the breakeven share price of the strategy are closest to:<\/p>",
+        options: [
+          "a profit of €5,400 and a breakeven price of €49.60.",
+          "a profit of €8,400 and a breakeven price of €49.60.",
+          "a profit of €5,400 and a breakeven price of €54.40."
+        ],
+        correct: 0,
+        explanation: "<p>A covered call is a long stock position plus a short call on the same shares. The written call gives up the upside above the exercise price in exchange for the premium received today. Per share, with <span class=\"mi\">S<sub>0<\/sub> = 52<\/span>, <span class=\"mi\">c<sub>0<\/sub> = 2.40<\/span> and <span class=\"mi\">X = 55<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Value at expiration<\/span> = S<sub>T<\/sub> - <span class=\"mtext\">max<\/span>(0, S<sub>T<\/sub> - X)    <span class=\"mtext\">Profit<\/span> = S<sub>T<\/sub> - <span class=\"mtext\">max<\/span>(0, S<sub>T<\/sub> - X) - S<sub>0<\/sub> + c<sub>0<\/sub><\/div>\n<p><strong>Profit at <span class=\"mi\">S<sub>T<\/sub> = 58<\/span>.<\/strong> The call is in the money and is exercised, so the investor delivers the shares at €55:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Profit<\/span> = 58 - (58 - 55) - 52 + 2.40 = 5.40 <span class=\"mtext\"> per share<\/span>  ⇒  5.40 × 1,000 = €5,400<\/div>\n<p>This is also the <strong>maximum profit<\/strong> of a covered call, <span class=\"mi\">X - S<sub>0<\/sub> + c<sub>0<\/sub> = 55 - 52 + 2.40 = 5.40<\/span>, earned at any share price of €55 or above.<\/p>\n<p><strong>Breakeven.<\/strong> The premium cushions a fall in the share price, so the position breaks even where the share loss equals the premium:<\/p>\n<div class=\"math-block\">S<sub>T<\/sub><sup>*<\/sup> = S<sub>0<\/sub> - c<sub>0<\/sub> = 52.00 - 2.40 = €49.60<\/div>\n<p>The maximum loss is <span class=\"mi\">S<sub>0<\/sub> - c<sub>0<\/sub> = €49.60<\/span> per share if the shares become worthless.<\/p>\n<p>B ignores the short call's payoff at expiration: <span class=\"mi\">(58 - 52 + 2.40) × 1,000 = €8,400<\/span>. The written call is exercised against the investor, which costs <span class=\"mi\">(58 - 55) × 1,000 = €3,000<\/span>.<\/p>\n<p>C gets the profit right but adds the premium to the purchase price, as if the investor had paid it (<span class=\"mi\">52.00 + 2.40 = €54.40<\/span>). That would be the breakeven of a protective put (long stock plus a long put), not of a covered call, where the premium is received.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 186,
+        category: "Binomial model",
+        stem: "<p>A non-dividend-paying stock trades at $50. In one year, it can either rise by 25% (<span class=\"mi\">u = 1.25<\/span>) or fall by 20% (<span class=\"mi\">d = 0.80<\/span>). The risk-free rate is 5% per year.<\/p>\n<p>What is the no-arbitrage price of a 1-year European call option on the stock with an exercise price of $52?<\/p>",
+        options: [
+          "$5.00",
+          "$5.56",
+          "$5.83"
+        ],
+        correct: 1,
+        explanation: "<p>In the one-period binomial model, the call is priced by taking its expected payoff under the <strong>risk-neutral probability<\/strong> and discounting at the risk-free rate.<\/p>\n<p><strong>Step 1: find the terminal stock prices and call payoffs.<\/strong><\/p>\n<ul><li>Up state: <span class=\"mi\">S<sub>u<\/sub> = 50 × 1.25 = 62.50<\/span>, so <span class=\"mi\">c<sub>u<\/sub> = <span class=\"mtext\">max<\/span>(0, 62.50 - 52) = 10.50<\/span>.<\/li><li>Down state: <span class=\"mi\">S<sub>d<\/sub> = 50 × 0.80 = 40.00<\/span>, so <span class=\"mi\">c<sub>d<\/sub> = <span class=\"mtext\">max<\/span>(0, 40.00 - 52) = 0<\/span>.<\/li><\/ul>\n<p><strong>Step 2: compute the risk-neutral probability of the up move.<\/strong><\/p>\n<div class=\"math-block\">π = <span class=\"frac\"><span class=\"frac-num\">1 + r<sub>f<\/sub> - d<\/span><span class=\"frac-den\">u - d<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1 + 0.05 - 0.80<\/span><span class=\"frac-den\">1.25 - 0.80<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.25<\/span><span class=\"frac-den\">0.45<\/span><\/span> ≈ 0.5556<\/div>\n<p><strong>Step 3: discount the expected payoff at the risk-free rate.<\/strong><\/p>\n<div class=\"math-block\">c<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">π c<sub>u<\/sub> + (1 - π) c<sub>d<\/sub><\/span><span class=\"frac-den\">1 + r<sub>f<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.5556 × 10.50 + 0.4444 × 0<\/span><span class=\"frac-den\">1.05<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">5.8333<\/span><span class=\"frac-den\">1.05<\/span><\/span> ≈ 5.56<\/div>\n<p>The call is worth $5.56.<\/p>\n<p>A, $5.00, uses a probability of 0.50 for the up move: <span class=\"mi\">0.50 × 10.50 / 1.05 = 5.00<\/span>. The probability must make the stock earn the risk-free rate, which gives <span class=\"mi\">π = 0.5556<\/span>, not 0.50.<\/p>\n<p>C, $5.83, is the expected payoff of $5.8333 <strong>without discounting<\/strong>. The expected payoff is received in one year, so it must be discounted at <span class=\"mi\">1 + r<sub>f<\/sub> = 1.05<\/span>.<\/p>"
+      },
+      {
+        id: 20,
+        ref: 187,
+        category: "Binomial model",
+        stem: "<p>Using the same stock and call option as in the previous question (<span class=\"mi\">S<sub>0<\/sub> = 50<\/span>, <span class=\"mi\">u = 1.25<\/span>, <span class=\"mi\">d = 0.80<\/span>, <span class=\"mi\">r<sub>f<\/sub> = 5%<\/span>, exercise price $52, fair value $5.56), one analyst estimates that the <em>actual<\/em> probability of the stock rising is 80%, while another analyst estimates it is 30%.<\/p>\n<p>How does the option's fair value change under each analyst's estimate?<\/p>",
+        options: [
+          "It does not change under either estimate: the call is still worth $5.56.",
+          "It is higher under the 80% estimate (about $8.00) and lower under the 30% estimate (about $3.00).",
+          "It is about $5.50 under both estimates, the value at the average of the two probabilities."
+        ],
+        correct: 0,
+        explanation: "<p><strong>Real-world probabilities do not enter the binomial option pricing formula.<\/strong> The call price is set by no-arbitrage replication: you can build a risk-free portfolio of the stock and the option that pays exactly the same amount whether the stock goes up or down. Because that portfolio's payoff is certain, it must earn the risk-free rate, and this pins down the option's price whatever investors believe about the chance of an up move.<\/p>\n<p>The only probability that appears in the formula is the <strong>risk-neutral probability<\/strong>, which depends on <span class=\"mi\">u<\/span>, <span class=\"mi\">d<\/span> and <span class=\"mi\">r<sub>f<\/sub><\/span> only:<\/p>\n<div class=\"math-block\">π = <span class=\"frac\"><span class=\"frac-num\">1 + r<sub>f<\/sub> - d<\/span><span class=\"frac-den\">u - d<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.25<\/span><span class=\"frac-den\">0.45<\/span><\/span> ≈ 0.5556<\/div>\n<div class=\"math-block\">c<sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">0.5556 × 10.50<\/span><span class=\"frac-den\">1.05<\/span><\/span> ≈ 5.56<\/div>\n<p>The 80% and 30% estimates change the expected return of the stock, but the stock price today ($50) already reflects the market's view of that return and risk. Given $50, <span class=\"mi\">u<\/span>, <span class=\"mi\">d<\/span> and <span class=\"mi\">r<sub>f<\/sub><\/span>, the call's value is fixed at $5.56.<\/p>\n<p>B plugs the real-world probabilities into the formula in place of <span class=\"mi\">π<\/span>: <span class=\"mi\">0.80 × 10.50 / 1.05 = 8.00<\/span> and <span class=\"mi\">0.30 × 10.50 / 1.05 = 3.00<\/span>. Those values would allow arbitrage against the replicating portfolio.<\/p>\n<p>C also uses a real-world probability, the average of the two estimates (55%): <span class=\"mi\">0.55 × 10.50 / 1.05 = 5.50<\/span>. It is close to $5.56 only by coincidence, and it is still not the no-arbitrage price.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 188,
+        category: "Binomial model",
+        stem: "<p>Using the same stock and call option as in the previous questions, the stock can go from $50 to <span class=\"mi\">S<sub>u<\/sub> = 62.50<\/span> or <span class=\"mi\">S<sub>d<\/sub> = 40.00<\/span>, and the call payoffs are <span class=\"mi\">c<sub>u<\/sub> = 10.50<\/span> and <span class=\"mi\">c<sub>d<\/sub> = 0<\/span>.<\/p>\n<p>How many shares of stock must be bought per call option written to create a risk-free hedged portfolio?<\/p>",
+        options: [
+          "0.21 shares",
+          "2.14 shares",
+          "0.4667 shares"
+        ],
+        correct: 2,
+        explanation: "<p>The hedge ratio is the number of shares that makes the portfolio's value the same in both states. It is the change in the option value divided by the change in the stock price between the two states:<\/p>\n<div class=\"math-block\">h = <span class=\"frac\"><span class=\"frac-num\">c<sub>u<\/sub> - c<sub>d<\/sub><\/span><span class=\"frac-den\">S<sub>u<\/sub> - S<sub>d<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">10.50 - 0<\/span><span class=\"frac-den\">62.50 - 40.00<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">10.50<\/span><span class=\"frac-den\">22.50<\/span><\/span> ≈ 0.4667 <span class=\"mtext\"> shares<\/span><\/div>\n<p>Check that the portfolio (long 0.4667 shares, short 1 call) is worth the same in both states at expiration:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Up: <\/span> 0.4667 × 62.50 - 10.50 = 18.67<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Down: <\/span> 0.4667 × 40.00 - 0 = 18.67<\/div>\n<p>Whether the stock rises or falls, the portfolio is worth exactly $18.67. Because the payoff is certain, the portfolio must earn the risk-free rate (5%). Its value today is therefore the present value of $18.67:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">18.67<\/span><span class=\"frac-den\">1.05<\/span><\/span> = 17.78 = 0.4667 × 50 - c<sub>0<\/sub> = 23.33 - 5.56<\/div>\n<p>This also confirms the call price of $5.56.<\/p>\n<p>A, 0.21 shares, divides the call's up-state payoff by the <em>current<\/em> stock price (<span class=\"mi\">10.50 / 50<\/span>). The hedge ratio uses the spread of stock prices across the two states.<\/p>\n<p>B, 2.14 shares, is the inverse of the hedge ratio: <span class=\"mi\">22.50 / 10.50<\/span>. That is the number of calls needed per share, not the number of shares per call.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 189,
+        category: "Binomial model",
+        stem: "<p>Using the same stock and call option as in the previous questions (fair value $5.56, hedge ratio 0.4667, risk-free rate 5%), suppose the call is trading in the market at $6.20.<\/p>\n<p>Which trade locks in a risk-free profit?<\/p>",
+        options: [
+          "Buy the call, sell short 0.4667 shares and lend about $17.78.",
+          "Write the call, buy 0.4667 shares and borrow about $17.78.",
+          "Write the call and keep the $6.20 premium without buying any stock."
+        ],
+        correct: 1,
+        explanation: "<p>Whenever the market price differs from the model price, sell the expensive asset and buy the cheap synthetic equivalent. The call is overpriced ($6.20 versus $5.56), so write the call and buy the replicating portfolio: 0.4667 shares funded by borrowing the present value of the guaranteed payoff, <span class=\"mi\">18.67 / 1.05 = 17.78<\/span>.<\/p>\n<p><strong>Today (time 0):<\/strong><\/p>\n<div class=\"math-block\">+6.20 <span class=\"mtext\"> (write call)<\/span> - 0.4667 × 50 <span class=\"mtext\"> (buy shares)<\/span> + 17.78 <span class=\"mtext\"> (borrow)<\/span> = 6.20 - 23.33 + 17.78 = +0.64<\/div>\n<p>You pocket $0.64 upfront, which equals the mispricing: <span class=\"mi\">6.20 - 5.56 = 0.64<\/span>.<\/p>\n<p><strong>At expiration (one year):<\/strong> repay the loan, <span class=\"mi\">17.78 × 1.05 = 18.67<\/span>.<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Up: <\/span> 0.4667 × 62.50 - 18.67 - 10.50 = 29.17 - 18.67 - 10.50 = 0<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Down: <\/span> 0.4667 × 40.00 - 18.67 - 0 = 18.67 - 18.67 = 0<\/div>\n<p>The net future obligation is zero in both states, so the $0.64 is a risk-free profit.<\/p>\n<p>A is the reverse trade. Buying the call and shorting the replicating portfolio would capture an arbitrage if the call were <em>underpriced<\/em>. With the call at $6.20, it locks in a loss of $0.64.<\/p>\n<p>C sells the overpriced call but does not hedge. The stock's move is not offset, so there is a loss of $4.30 in the up state (<span class=\"mi\">10.50 - 6.20<\/span>), and the trade is not risk-free.<\/p>"
+      },
+      {
+        id: 23,
+        ref: 198,
+        category: "Protective put",
+        stem: "<p>An investor buys 500 shares of Valmont SE at €84.00 per share and, at the same time, buys 500 European put options on Valmont with an exercise price of €80.00 and a premium of €3.20 per option, all expiring on the same date. Ignoring transaction costs and the time value of money, the investor's total profit if Valmont closes at €91.00 at expiration, and the investor's maximum possible loss on the position, are closest to:<\/p>",
+        options: [
+          "Profit of €1,900; maximum loss of €3,600.",
+          "Profit of €3,500; maximum loss of €3,600.",
+          "Profit of €1,900; maximum loss of €2,000."
+        ],
+        correct: 0,
+        explanation: "<p>A protective put (long stock + long put) works like insurance: the put caps the downside at the exercise price, and the premium is the cost of that insurance, paid whatever happens. Per share, the profit at expiration is:<\/p>\n<div class=\"math-block\">Π = (S<sub>T<\/sub> - S<sub>0<\/sub>) + <span class=\"mtext\">max<\/span>(0, X - S<sub>T<\/sub>) - p<sub>0<\/sub><\/div>\n<p><strong>Profit at <span class=\"mi\">S<sub>T<\/sub> = €91<\/span>.<\/strong> The put is out of the money and expires worthless:<\/p>\n<div class=\"math-block\">Π = (91 - 84) + 0 - 3.20 = €3.80 <span class=\"mtext\"> per share<\/span>,    3.80 × 500 = €1,900<\/div>\n<p><strong>Maximum loss.<\/strong> It occurs at any <span class=\"mi\">S<sub>T<\/sub> ≤ X<\/span>, because below €80 every further euro lost on the stock is gained on the put:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Max loss<\/span> = S<sub>0<\/sub> - X + p<sub>0<\/sub> = 84 - 80 + 3.20 = €7.20 <span class=\"mtext\"> per share<\/span>,    7.20 × 500 = €3,600<\/div>\n<p>For reference, the breakeven price is <span class=\"mi\">S<sub>0<\/sub> + p<sub>0<\/sub> = €87.20<\/span>, and the maximum profit is unlimited.<\/p>\n<p>B forgets to subtract the put premium on the upside: <span class=\"mi\">(91 - 84) × 500 = €3,500<\/span>. The premium is a sunk cost even when the put expires worthless.<\/p>\n<p>C forgets the premium in the maximum loss: <span class=\"mi\">(84 - 80) × 500 = €2,000<\/span>. The insurance cost adds to the loss when the put is exercised too.<\/p>"
+      },
+      {
+        id: 24,
+        ref: 208,
+        category: "Factors that determine option values",
+        stem: "<p>A junior analyst at a Warsaw derivatives desk writes three statements about how changing one input, holding all other inputs constant, affects the value of options on a stock. Unless stated otherwise, the options are European.<\/p>\n<p>Which statement is <em>most<\/em> accurate?<\/p>",
+        options: [
+          "An increase in the risk-free interest rate increases the value of both calls and puts, because it raises the opportunity cost of holding the strike price.",
+          "Lengthening the time to expiration always increases the value of a European put, because more time means more chances for the stock to fall.",
+          "An increase in the dividends expected during the option's life decreases the value of a call and increases the value of a put."
+        ],
+        correct: 2,
+        explanation: "<p>The cleanest way to see each effect is through the no-arbitrage lower bounds of European options, where <span class=\"mi\">PV(X)<\/span> is the present value of the strike and <span class=\"mi\">PV(D)<\/span> the present value of dividends paid before expiration:<\/p>\n<div class=\"math-block\">c ≥ <span class=\"mtext\">max<\/span>(0, S<sub>0<\/sub> - PV(D) - PV(X))    p ≥ <span class=\"mtext\">max<\/span>(0, PV(X) - S<sub>0<\/sub> + PV(D))<\/div>\n<p><strong>Dividends (C is correct).<\/strong> A dividend is a benefit of holding the stock that the option holder does not receive, and the share price drops by about the dividend on the ex-date. Higher expected dividends lower the expected stock price at expiration, so the call is worth less and the put is worth more. In the bounds above, a larger <span class=\"mi\">PV(D)<\/span> lowers the call's bound and raises the put's. The same logic applies to any benefit of holding the underlying (such as a convenience yield); a <em>cost<\/em> of carry, such as storage on a commodity, works the other way, raising calls and lowering puts.<\/p>\n<p><strong>Interest rates (A is wrong).<\/strong> The call holder pays the strike later, so a higher rate lowers <span class=\"mi\">PV(X)<\/span> and raises the call's value. The put holder <em>receives<\/em> the strike later, so a higher rate lowers the present value of what the put pays and lowers its value. Rates move calls and puts in opposite directions. (This is also consistent with put–call parity, <span class=\"mi\">c - p = S<sub>0<\/sub> - PV(X)<\/span>: a smaller <span class=\"mi\">PV(X)<\/span> makes <span class=\"mi\">c - p<\/span> larger.)<\/p>\n<p><strong>Time to expiration (B is wrong because of \"always\").<\/strong> More time usually adds value through higher volatility over the life of the option. But a European put pays the strike only at expiration. For a deep in-the-money European put, especially when rates are high, waiting longer mainly delays receiving <span class=\"mi\">X<\/span> and reduces <span class=\"mi\">PV(X)<\/span>, and this time-value-of-money effect can outweigh the extra volatility, so the longer put can be worth <em>less<\/em>. The rule \"more time never hurts\" holds for American options (the holder can always exercise early, so a longer option includes the shorter one) and for European calls on non-dividend-paying stocks, but not for European puts.<\/p>"
+      },
+      {
+        id: 25,
+        ref: 218,
+        category: "Interest rate swap as a series of off-market FRAs",
+        stem: "<p>A corporate treasurer enters into a 4-year, pay-fixed, receive-floating interest rate swap at the par swap rate of 4.58% with annual settlements and no upfront cash exchanged. At initiation, the term structure of implied 1-year forward rates is upward sloping: 3.50% for Year 1, 4.30% for Year 2, 5.00% for Year 3, and 5.70% for Year 4.<\/p>\n<p>Viewing this swap at initiation as a portfolio of four individual forward rate agreements (FRAs) each struck at the 4.58% fixed swap rate, which of the following statements is <em>most accurate<\/em>?<\/p>",
+        options: [
+          "Each of the four implicit FRAs has a value of zero at initiation because the swap is priced at the par swap rate with no upfront payment.",
+          "The earlier implicit FRAs have positive value and the later implicit FRAs have negative value to the fixed-rate payer at initiation, with their present values summing to zero.",
+          "The earlier implicit FRAs have negative value and the later implicit FRAs have positive value to the fixed-rate payer at initiation, with their present values summing to zero."
+        ],
+        correct: 2,
+        explanation: "<p>A plain-vanilla interest rate swap applies a <strong>single constant fixed rate<\/strong> (here 4.58%) to every settlement period, whereas a strip of <em>at-market<\/em> FRAs would each be struck at that period's own implied forward rate (3.50%, 4.30%, 5.00%, and 5.70%). Consequently, an interest rate swap is economically equivalent to a portfolio of <strong>off-market FRAs<\/strong> whose individual initiation values are generally non-zero, but whose combined present value equals zero at the par swap rate.<\/p>\n<p>For the <strong>fixed-rate payer<\/strong> (who is long each implicit FRA—paying the 4.58% fixed rate and receiving the floating rate):<\/p>\n<ul><li><strong>Earlier periods (Years 1 and 2):<\/strong> the implied forward rates (3.50% and 4.30%) are <em>below<\/em> the 4.58% fixed rate the treasurer agreed to pay. Locking in a higher fixed payment than the market forward rate gives these early implicit FRAs a <strong>negative value<\/strong> to the fixed-rate payer.<\/li><li><strong>Later periods (Years 3 and 4):<\/strong> the implied forward rates (5.00% and 5.70%) are <em>above<\/em> the 4.58% fixed rate. Locking in a lower fixed payment than the market forward rate gives these later implicit FRAs a <strong>positive value<\/strong> to the fixed-rate payer.<\/li><\/ul>\n<p>Because the par swap rate is the weighted average of the implied forward rates (weighted by discount factors), the negative present values of the early off-market FRAs exactly offset the positive present values of the later ones, so the sum of their present values is <strong>zero<\/strong> at initiation.<\/p>\n<p>A confuses a par swap with a strip of <em>at-market<\/em> FRAs. Only an FRA struck at its own period's implied forward rate has zero value at initiation; because the swap uses a single fixed rate across a non-flat forward curve, the individual implicit FRAs are off-market and have non-zero values.<\/p>\n<p>B reverses the signs: it describes the position of the <strong>fixed-rate receiver<\/strong> (who receives 4.58% when early forward rates are lower and later forward rates are higher), not the fixed-rate payer.<\/p>"
+      },
+      {
+        id: 26,
+        ref: 322,
+        category: "Pricing a forward contract on a coupon-paying bond",
+        stem: "<p>A portfolio manager wants to enter a 6-month forward contract on a 5-year Treasury bond with a par value of $1,000 that pays a 6% annual coupon semiannually ($30 per coupon). Today, the bond's quoted (flat) price is $1,018.00 and accrued interest is $10.00. The next $30.00 coupon will be paid in 4 months. If the effective annual risk-free interest rate is 4.0%, the no-arbitrage <em>full<\/em> forward price of the bond for delivery in 6 months is <em>closest<\/em> to:<\/p>",
+        options: [
+          "$1,007.96",
+          "$1,018.16",
+          "$1,048.36"
+        ],
+        correct: 1,
+        explanation: "<p>By no-arbitrage, the forward price of an asset that generates a known cash flow during the life of the contract is the future value of the asset's <em>full<\/em> spot price minus the present value of the interim cash flow (compounded to contract expiration at the risk-free rate):<\/p>\n<div class=\"math-block\">F<sub>0<\/sub>(T) = (S<sub>0<\/sub> - <span class=\"mtext\">PVC<\/span><sub>0<\/sub>)(1 + r)<sup>T<\/sup><\/div>\n<p>First, always use the bond's <em>full<\/em> (dirty) spot price, which includes accrued interest, because an arbitrageur buying the bond in the spot market today must pay the full price:<\/p>\n<div class=\"math-block\">S<sub>0<\/sub> = $1,018.00 + $10.00 = $1,028.00<\/div>\n<p>Second, find the present value of the $30.00 coupon paid in <span class=\"mi\">t = 4/12<\/span> year:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">PVC<\/span><sub>0<\/sub> = <span class=\"frac\"><span class=\"frac-num\">30<\/span><span class=\"frac-den\">(1.04)<sup>4/12<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">30<\/span><span class=\"frac-den\">1.013159<\/span><\/span> ≈ $29.6103<\/div>\n<p>Third, compound the net spot cost forward for <span class=\"mi\">T = 6/12 = 0.5<\/span> year:<\/p>\n<div class=\"math-block\">F<sub>0<\/sub>(0.5) = (1,028.00 - 29.6103)(1.04)<sup>0.5<\/sup> = 998.3897 × 1.019804 ≈ $1,018.16<\/div>\n<p>(Equivalently, <span class=\"mi\">F<sub>0<\/sub>(0.5) = S<sub>0<\/sub>(1+r)<sup>0.5<\/sup> - <span class=\"mtext\">FVC<\/span><sub>0.5<\/sub> = 1,028.00(1.04)<sup>0.5<\/sup> - 30(1.04)<sup>2/12<\/sup> = 1,048.36 - 30.20 = $1,018.16<\/span>.)<\/p>\n<p>Option A ($1,007.96) mistakenly uses the quoted (flat) price of $1,018.00 instead of the full price of $1,028.00: <span class=\"mi\">(1,018.00 - 29.6103)(1.04)<sup>0.5<\/sup> = $1,007.96<\/span>. Option C ($1,048.36) compounds the full spot price at the risk-free rate (<span class=\"mi\">1,028.00 × 1.04<sup>0.5<\/sup> = $1,048.36<\/span>) but forgets to subtract the interim $30.00 coupon, which accrues to the spot holder rather than the long forward counterparty.<\/p>"
+      },
+      {
+        id: 27,
+        ref: 332,
+        category: "Pricing a forward rate agreement from spot rates",
+        stem: "<p>A corporate treasurer wants to determine the no-arbitrage fixed rate on a newly initiated <span class=\"mi\">4 × 10<\/span> forward rate agreement (FRA) whose underlying is a 180-day market reference rate (MRR). Assuming 30-day months and a 360-day year, the current annualized money-market spot rates (simple interest, 360-day basis) are:<\/p>\n<ul><li>120-day MRR: 6.30%<\/li><li>300-day MRR: 5.40%<\/li><\/ul>\n<p>The no-arbitrage fixed rate on the <span class=\"mi\">4 × 10<\/span> FRA is <em>closest<\/em> to:<\/p>",
+        options: [
+          "4.70%.",
+          "4.80%.",
+          "5.85%."
+        ],
+        correct: 0,
+        explanation: "<p>A <span class=\"mi\">4 × 10<\/span> FRA begins in 4 months (120 days) and covers a 6-month (180-day) borrowing or lending period ending in 10 months (300 days). Under no-arbitrage pricing, investing for 300 days at the 300-day spot rate must produce the same terminal value as investing for 120 days at the 120-day spot rate and rolling the proceeds over for the remaining 180 days at the implied forward rate (<span class=\"mi\"><span class=\"mtext\">IFR<\/span><sub>120,180<\/sub><\/span>):<\/p>\n<div class=\"math-block\">[1 + r<sub>120<\/sub>(<span class=\"frac\"><span class=\"frac-num\">120<\/span><span class=\"frac-den\">360<\/span><\/span>)][1 + <span class=\"mtext\">IFR<\/span><sub>120,180<\/sub>(<span class=\"frac\"><span class=\"frac-num\">180<\/span><span class=\"frac-den\">360<\/span><\/span>)] = 1 + r<sub>300<\/sub>(<span class=\"frac\"><span class=\"frac-num\">300<\/span><span class=\"frac-den\">360<\/span><\/span>)<\/div>\n<p><strong>Step 1: Compute the 120-day and 300-day accumulation factors.<\/strong><\/p>\n<div class=\"math-block\">1 + r<sub>120<\/sub>(<span class=\"frac\"><span class=\"frac-num\">120<\/span><span class=\"frac-den\">360<\/span><\/span>) = 1 + 0.0630 × <span class=\"frac\"><span class=\"frac-num\">120<\/span><span class=\"frac-den\">360<\/span><\/span> = 1.0210<\/div>\n<div class=\"math-block\">1 + r<sub>300<\/sub>(<span class=\"frac\"><span class=\"frac-num\">300<\/span><span class=\"frac-den\">360<\/span><\/span>) = 1 + 0.0540 × <span class=\"frac\"><span class=\"frac-num\">300<\/span><span class=\"frac-den\">360<\/span><\/span> = 1.0450<\/div>\n<p><strong>Step 2: Solve for the 180-day implied forward rate and annualize on a 360-day simple-interest basis.<\/strong><\/p>\n<div class=\"math-block\"><span class=\"mtext\">IFR<\/span><sub>120,180<\/sub> = (<span class=\"frac\"><span class=\"frac-num\">1.0450<\/span><span class=\"frac-den\">1.0210<\/span><\/span> - 1) × <span class=\"frac\"><span class=\"frac-num\">360<\/span><span class=\"frac-den\">180<\/span><\/span> = 0.023506 × 2 = 0.047013 ≈ 4.70%<\/div>\n<p>Notice that because the spot curve is inverted (<span class=\"mi\">r<sub>300<\/sub> = 5.40% &lt; r<sub>120<\/sub> = 6.30%<\/span>), the implied forward rate must lie <em>below<\/em> the 300-day spot rate. Option A is correct.<\/p>\n<p>Option B (4.80%) comes from the common linear-approximation error of omitting the denominator <span class=\"mi\">1 + r<sub>120<\/sub>(120/360) = 1.0210<\/span>, computing <span class=\"mi\">(0.0450 - 0.0210) × (360/180) = 4.80%<\/span>.<\/p>\n<p>Option C (5.85%) is the simple average of the two spot rates, <span class=\"mi\">(6.30% + 5.40%) / 2 = 5.85%<\/span>, which ignores both time weighting and the term-structure relationship that forces forward rates below longer spot rates on an inverted curve.<\/p>"
+      },
+      {
+        id: 28,
+        ref: 370,
+        category: "Currency forward pricing with continuous compounding and arbitrage",
+        stem: "<p>The EUR/USD spot rate is 1.1000 (USD per EUR). The continuously compounded risk-free rates are 4.00% in US dollars and 2.50% in euros. A dealer quotes a 9-month EUR/USD forward rate of 1.1050. An arbitrageur with no capital of her own wants to exploit the quote. Which combination of the no-arbitrage forward rate and strategy is correct?<\/p>",
+        options: [
+          "No-arbitrage forward rate of 1.0877; the dealer's forward is overpriced, so borrow USD, buy EUR spot, invest at the EUR rate, and sell EUR forward at 1.1050.",
+          "No-arbitrage forward rate of 1.1124; the dealer's forward is underpriced, so borrow EUR, sell the EUR spot for USD, invest at the USD rate, and buy EUR forward at 1.1050.",
+          "No-arbitrage forward rate of 1.1124; the dealer's forward is underpriced, so borrow USD, buy EUR spot, invest at the EUR rate, and sell EUR forward at 1.1050."
+        ],
+        correct: 1,
+        explanation: "<p>For a quote in price currency per unit of base currency (here USD per EUR), the forward rate under continuous compounding is the spot rate grown at the <strong>price-currency<\/strong> rate minus the <strong>base-currency<\/strong> rate:<\/p>\n<div class=\"math-block\">F<sub>0<\/sub> = S<sub>0<\/sub>  e<sup>(r<sub><span class=\"mtext\">USD<\/span><\/sub> - r<sub><span class=\"mtext\">EUR<\/span><\/sub>)T<\/sup> = 1.1000 × e<sup>(0.040 - 0.025)(0.75)<\/sup> = 1.1000 × e<sup>0.01125<\/sup> = 1.1124<\/div>\n<p>The USD rate is higher, so the euro trades at a forward premium. The dealer's 1.1050 is below the no-arbitrage 1.1124, so the forward is <strong>underpriced<\/strong>: buy it (go long EUR forward) and short the synthetic forward.<\/p>\n<p>Cash-and-carry in reverse, per €1 delivered at maturity:<\/p>\n<ul><li>Borrow <span class=\"mi\">e<sup>-0.025 × 0.75<\/sup><\/span> EUR today, so you owe exactly €1 in 9 months.<\/li><li>Sell those euros spot for USD and invest the USD at 4.00%. They grow to <span class=\"mi\">1.1000 × e<sup>0.01125<\/sup> = 1.1124<\/span> USD.<\/li><li>At maturity, buy €1 through the forward for 1.1050 USD and repay the euro loan.<\/li><\/ul>\n<p>Profit is <span class=\"mi\">1.1124 - 1.1050 ≈ 0.0074<\/span> USD per euro, with no capital and no risk.<\/p>\n<ul><li>A swaps the two rates in the exponent, <span class=\"mi\">1.1000 × e<sup>-0.01125<\/sup> = 1.0877<\/span>, which wrongly makes the euro trade at a forward discount even though EUR rates are lower. Its strategy would lose money at the true no-arbitrage price.<\/li><li>C finds the right fair value but runs the strategy for an <strong>overpriced<\/strong> forward. Selling EUR forward at 1.1050 when the carry delivers euros worth 1.1124 USD locks in a loss of about 0.0074 USD per euro.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "08-derivatives.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

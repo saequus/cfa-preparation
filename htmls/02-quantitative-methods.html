@@ -1,0 +1,2603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Quantitative Methods: Practice Quiz (74 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Quantitative Methods: Practice Quiz</h1>
+          <p>74 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 74 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-formulas" class="btn btn-dark">&sum; Formula Sheet</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (74 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 74</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 74</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 74 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 74</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 75</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Formula Sheet Modal -->
+  <div id="formula-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <div>
+          <h2>CFA Level I — Hypothesis Testing Formula Sheet</h2>
+          <p>All 10 test statistics, when to use each, and degrees of freedom rules</p>
+        </div>
+        <button id="btn-close-formulas" class="modal-close" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <table class="formula-table">
+          <thead>
+            <tr>
+              <th>Test</th>
+              <th>When to Use</th>
+              <th>Test Statistic Formula</th>
+              <th>Degrees of Freedom</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>1. One-Sample z-Test</strong></td>
+              <td>Single mean; population &sigma; known</td>
+              <td class="formula-serif">z = (X&#772; &minus; &mu;<sub>0</sub>) / (&sigma; / &radic;n)</td>
+              <td>N/A (Standard Normal)</td>
+            </tr>
+            <tr>
+              <td><strong>2. One-Sample t-Test</strong></td>
+              <td>Single mean; population &sigma; unknown</td>
+              <td class="formula-serif">t = (X&#772; &minus; &mu;<sub>0</sub>) / (s / &radic;n)</td>
+              <td>df = n &minus; 1</td>
+            </tr>
+            <tr>
+              <td><strong>3. Pooled Two-Sample t-Test</strong></td>
+              <td>2 independent means; unknown, equal variances</td>
+              <td class="formula-serif">t = [(X&#772;<sub>1</sub> &minus; X&#772;<sub>2</sub>) &minus; d<sub>0</sub>] / &radic;(s<sub>p</sub>&sup2;/n<sub>1</sub> + s<sub>p</sub>&sup2;/n<sub>2</sub>)<br/>s<sub>p</sub>&sup2; = [(n<sub>1</sub>&minus;1)s<sub>1</sub>&sup2; + (n<sub>2</sub>&minus;1)s<sub>2</sub>&sup2;] / (n<sub>1</sub>+n<sub>2</sub>&minus;2)</td>
+              <td>df = n<sub>1</sub> + n<sub>2</sub> &minus; 2</td>
+            </tr>
+            <tr>
+              <td><strong>4. Unpooled (Welch's) t-Test</strong></td>
+              <td>2 independent means; unknown, unequal variances</td>
+              <td class="formula-serif">t = [(X&#772;<sub>1</sub> &minus; X&#772;<sub>2</sub>) &minus; d<sub>0</sub>] / &radic;(s<sub>1</sub>&sup2;/n<sub>1</sub> + s<sub>2</sub>&sup2;/n<sub>2</sub>)</td>
+              <td>Modified df (given)</td>
+            </tr>
+            <tr>
+              <td><strong>5. Paired Comparisons t-Test</strong></td>
+              <td>2 dependent / before-after samples</td>
+              <td class="formula-serif">t = (d&#772; &minus; &mu;<sub>d0</sub>) / (s<sub>d</sub> / &radic;n)</td>
+              <td>df = n &minus; 1 (pairs)</td>
+            </tr>
+            <tr>
+              <td><strong>6. Chi-Square Single Variance</strong></td>
+              <td>Single variance vs. target &sigma;<sub>0</sub>&sup2; (normal pop.)</td>
+              <td class="formula-serif">&chi;&sup2; = [(n &minus; 1)s&sup2;] / &sigma;<sub>0</sub>&sup2;</td>
+              <td>df = n &minus; 1</td>
+            </tr>
+            <tr>
+              <td><strong>7. Chi-Square Independence</strong></td>
+              <td>Contingency table of 2 categorical variables</td>
+              <td class="formula-serif">&chi;&sup2; = &sum; [(O<sub>ij</sub> &minus; E<sub>ij</sub>)&sup2; / E<sub>ij</sub>]<br/>E<sub>ij</sub> = (Row Total &times; Col Total) / Grand Total</td>
+              <td>df = (r &minus; 1)(c &minus; 1)<br/>(Right-tail only)</td>
+            </tr>
+            <tr>
+              <td><strong>8. F-Test Two Variances</strong></td>
+              <td>Equality of 2 independent normal variances</td>
+              <td class="formula-serif">F = s<sub>1</sub>&sup2; / s<sub>2</sub>&sup2; (larger s&sup2; in numerator)</td>
+              <td>df<sub>1</sub> = n<sub>1</sub>&minus;1, df<sub>2</sub> = n<sub>2</sub>&minus;1</td>
+            </tr>
+            <tr>
+              <td><strong>9. t-Test for Correlation r</strong></td>
+              <td>Test H<sub>0</sub>: &rho; = 0</td>
+              <td class="formula-serif">t = [r&radic;(n &minus; 2)] / &radic;(1 &minus; r&sup2;)</td>
+              <td>df = n &minus; 2</td>
+            </tr>
+            <tr>
+              <td><strong>10. Regression Slope t &amp; ANOVA F</strong></td>
+              <td>Individual slope test &amp; overall model fit</td>
+              <td class="formula-serif">t = (b&#770;<sub>1</sub> &minus; B<sub>1</sub>) / s<sub>b&#770;1</sub><br/>F = MSR / MSE = (RSS/k) / [SSE/(n&minus;k&minus;1)]</td>
+              <td>Slope: n &minus; 2 (simple)<br/>F: df<sub>1</sub> = k, df<sub>2</sub> = n&minus;k&minus;1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 74 CFA Level I Quantitative Methods practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 337,
+        category: "One-Sample z-Test",
+        stem: `<p>An analyst tests whether the mean annual return of a large-cap equity index differs from <strong>7.5%</strong>. From a random sample of <strong>36 years</strong>, the sample mean return is <strong>8.4%</strong>. The population standard deviation is known to be <strong>3.0%</strong>.</p>
+               <p>Testing at &alpha; = 0.05 (two-tailed z<sub>0.025</sub> = 1.96; one-tailed z<sub>0.05</sub> = 1.645), what are the test statistic and conclusion?</p>`,
+        options: [
+          "z = 1.80; fail to reject H<sub>0</sub>.",
+          "z = 1.80; reject H<sub>0</sub>.",
+          "z = 0.30; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &mu; = 7.5% vs. H<sub>a</sub>: &mu; &ne; 7.5% (Two-tailed)",
+        df: "N/A (Standard Normal z); critical values = &plusmn;1.96",
+        calc: mBlock(`SE = ${frac("&sigma;", sqrt("n"))} = ${frac("3.0%", sqrt("36"))} = ${frac("3.0%", "6")} = 0.50%`) +
+              mBlock(`z = ${frac("8.4% &minus; 7.5%", "0.50%")} = ${frac("0.90%", "0.50%")} = <strong>1.80</strong>`),
+        decision: "Because |z| = 1.80 < 1.96, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option B uses the one-tailed critical value (1.645). Option C forgets to divide &sigma; by &radic;n (0.9% / 3.0% = 0.30)."
+      },
+      {
+        id: 2,
+        ref: 338,
+        category: "One-Sample z-Test",
+        stem: `<p>A credit analyst tests whether the mean yield on a portfolio of investment-grade bonds exceeds <strong>5.0%</strong>. A sample of <strong>64 bonds</strong> has a sample mean yield of <strong>5.6%</strong>. The population standard deviation is known to be <strong>2.0%</strong>.</p>
+               <p>At &alpha; = 0.01 (one-tailed z<sub>0.01</sub> = 2.33; two-tailed z<sub>0.005</sub> = 2.58), what are the test statistic and conclusion?</p>`,
+        options: [
+          "z = 2.40; fail to reject H<sub>0</sub>.",
+          "z = 2.40; reject H<sub>0</sub>.",
+          "z = 1.92; fail to reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: &mu; &le; 5.0% vs. H<sub>a</sub>: &mu; > 5.0% (Upper one-tailed)",
+        df: "N/A (Standard Normal z); critical value = +2.33",
+        calc: mBlock(`SE = ${frac("2.0%", sqrt("64"))} = ${frac("2.0%", "8")} = 0.25%`) +
+              mBlock(`z = ${frac("5.6% &minus; 5.0%", "0.25%")} = ${frac("0.60%", "0.25%")} = <strong>2.40</strong>`),
+        decision: "Because z = 2.40 > 2.33, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A mistakenly compares z = 2.40 against the two-tailed critical value (2.58) despite the directional word 'exceeds'."
+      },
+      {
+        id: 3,
+        ref: 339,
+        category: "One-Sample z-Test",
+        stem: `<p>A risk manager tests whether the mean annual return of a hedge fund strategy is less than <strong>12.0%</strong>. A random sample of <strong>64 months</strong> (annualized) produces a sample mean of <strong>10.8%</strong>. The population <em>variance</em> is known to be <strong>16.0%&sup2;</strong>.</p>
+               <p>At &alpha; = 0.05 (one-tailed z<sub>0.05</sub> = &minus;1.645; two-tailed z<sub>0.025</sub> = &minus;1.96), what are the test statistic and conclusion?</p>`,
+        options: [
+          "z = &minus;0.60; fail to reject H<sub>0</sub>.",
+          "z = &minus;2.40; fail to reject H<sub>0</sub>.",
+          "z = &minus;2.40; reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &mu; &ge; 12.0% vs. H<sub>a</sub>: &mu; < 12.0% (Lower one-tailed)",
+        df: "N/A (Standard Normal z); critical value = &minus;1.645",
+        calc: mBlock(`&sigma; = ${sqrt("16.0%&sup2;")} = 4.0% &nbsp;&rArr;&nbsp; SE = ${frac("4.0%", sqrt("64"))} = 0.50%`) +
+              mBlock(`z = ${frac("10.8% &minus; 12.0%", "0.50%")} = ${frac("&minus;1.20%", "0.50%")} = <strong>&minus;2.40</strong>`),
+        decision: "Because z = &minus;2.40 < &minus;1.645, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A forgets to take the square root of the population variance (16.0 / 8 = 2.0%, giving &minus;1.2 / 2.0 = &minus;0.60)."
+      },
+
+      // ==================== 2. ONE-SAMPLE T-TEST (3) ====================,
+      {
+        id: 4,
+        ref: 340,
+        category: "One-Sample t-Test",
+        stem: `<p>An analyst tests whether the mean return of a sector ETF differs from <strong>8.0%</strong>. From a sample of <strong>25 years</strong> (normally distributed), the sample mean is <strong>9.2%</strong> and the sample standard deviation is <strong>3.0%</strong>.</p>
+               <p>At &alpha; = 0.05 (for df = 24: t<sub>0.025</sub> = 2.064, t<sub>0.05</sub> = 1.711), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 2.00; fail to reject H<sub>0</sub>.",
+          "t = 2.00; reject H<sub>0</sub>.",
+          "t = 2.04; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &mu; = 8.0% vs. H<sub>a</sub>: &mu; &ne; 8.0% (Two-tailed)",
+        df: "df = 25 &minus; 1 = <strong>24</strong>; critical values = &plusmn;2.064",
+        calc: mBlock(`SE = ${frac("3.0%", sqrt("25"))} = 0.60% &nbsp;&rArr;&nbsp; t = ${frac("9.2% &minus; 8.0%", "0.60%")} = <strong>2.00</strong>`),
+        decision: "Because |t| = 2.00 < 2.064, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option B uses the one-tailed critical value (1.711). Option C divides s by &radic;(n &minus; 1) = &radic;24 instead of &radic;25."
+      },
+      {
+        id: 5,
+        ref: 341,
+        category: "One-Sample t-Test",
+        stem: `<p>A portfolio manager tests whether her active strategy generates a positive mean excess return (alpha > 0%). Over <strong>16 quarters</strong>, the sample mean excess return is <strong>1.5%</strong> with a sample standard deviation of <strong>2.4%</strong>.</p>
+               <p>At &alpha; = 0.05 (for df = 15: t<sub>0.05</sub> = 1.753, t<sub>0.025</sub> = 2.131), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 0.63; fail to reject H<sub>0</sub>.",
+          "t = 2.50; reject H<sub>0</sub>.",
+          "t = 2.50; fail to reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: &mu; &le; 0% vs. H<sub>a</sub>: &mu; > 0% (Upper one-tailed)",
+        df: "df = 16 &minus; 1 = <strong>15</strong>; critical value = +1.753",
+        calc: mBlock(`SE = ${frac("2.4%", sqrt("16"))} = 0.60% &nbsp;&rArr;&nbsp; t = ${frac("1.5% &minus; 0%", "0.60%")} = <strong>2.50</strong>`),
+        decision: "Because t = 2.50 > 1.753, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A forgets to divide s by &radic;n (1.5 / 2.4 = 0.63)."
+      },
+      {
+        id: 6,
+        ref: 342,
+        category: "One-Sample t-Test",
+        stem: `<p>An analyst tests whether the mean dividend yield of utility stocks is less than <strong>6.0%</strong>. A sample of <strong>36 utilities</strong> has a sample mean yield of <strong>5.1%</strong> and a sample <em>variance</em> of <strong>9.0%&sup2;</strong>.</p>
+               <p>At &alpha; = 0.01 (for df = 35: one-tailed t<sub>0.01</sub> = &minus;2.438; two-tailed t<sub>0.005</sub> = &minus;2.724), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = &minus;0.60; fail to reject H<sub>0</sub>.",
+          "t = &minus;1.80; reject H<sub>0</sub>.",
+          "t = &minus;1.80; fail to reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &mu; &ge; 6.0% vs. H<sub>a</sub>: &mu; < 6.0% (Lower one-tailed)",
+        df: "df = 36 &minus; 1 = <strong>35</strong>; critical value = &minus;2.438",
+        calc: mBlock(`s = ${sqrt("9.0%&sup2;")} = 3.0% &nbsp;&rArr;&nbsp; SE = ${frac("3.0%", sqrt("36"))} = 0.50%`) +
+              mBlock(`t = ${frac("5.1% &minus; 6.0%", "0.50%")} = <strong>&minus;1.80</strong>`),
+        decision: "Because t = &minus;1.80 > &minus;2.438 (not far enough into the left tail), <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option A plugs variance (9.0) directly into SE instead of standard deviation (3.0)."
+      },
+
+      // ==================== 3. POOLED TWO-SAMPLE T-TEST (3) ====================,
+      {
+        id: 7,
+        ref: 343,
+        category: "Pooled Two-Sample t-Test",
+        stem: `<p>A fund analyst tests whether Growth funds and Value funds have different mean returns using two independent samples from normal populations with <strong>equal variances</strong>:</p>
+               <ul>
+                 <li>Growth (Group 1): n<sub>1</sub> = 10, X&#772;<sub>1</sub> = 11.0%, s<sub>1</sub>&sup2; = 12.0%&sup2;</li>
+                 <li>Value (Group 2): n<sub>2</sub> = 10, X&#772;<sub>2</sub> = 8.0%, s<sub>2</sub>&sup2; = 28.0%&sup2;</li>
+               </ul>
+               <p>At &alpha; = 0.05 (for df = 18: t<sub>0.025</sub> = 2.101; t<sub>0.05</sub> = 1.734), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 1.50; fail to reject H<sub>0</sub>.",
+          "t = 1.50; reject H<sub>0</sub>.",
+          "t = 0.67; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> = 0 vs. H<sub>a</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> &ne; 0 (Two-tailed)",
+        df: "df = 10 + 10 &minus; 2 = <strong>18</strong>; critical values = &plusmn;2.101",
+        calc: mBlock(`s<sub>p</sub>&sup2; = ${frac("(9)(12) + (9)(28)", "18")} = 20.0%&sup2; &nbsp;&rArr;&nbsp; SE = ${sqrt(`${frac("20", "10")} + ${frac("20", "10")}`)} = 2.00%`) +
+              mBlock(`t = ${frac("11.0% &minus; 8.0%", "2.00%")} = <strong>1.50</strong>`),
+        decision: "Because |t| = 1.50 < 2.101, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option C forgets to divide s<sub>p</sub>&sup2; by n<sub>1</sub> and n<sub>2</sub> (3.0 / &radic;20 = 0.67)."
+      },
+      {
+        id: 8,
+        ref: 312,
+        category: "Pooled Two-Sample t-Test",
+        stem: `<p>An equity strategist tests whether the mean annual return of small-cap value funds differs from small-cap growth funds using independent samples from normal populations with <strong>equal variances</strong>:</p>
+               <ul>
+                 <li>Value (Group 1): n<sub>1</sub> = 21, X&#772;<sub>1</sub> = 11.4%, s<sub>1</sub> = 6.0%</li>
+                 <li>Growth (Group 2): n<sub>2</sub> = 11, X&#772;<sub>2</sub> = 7.6%, s<sub>2</sub> = 3.0%</li>
+               </ul>
+               <p>At &alpha; = 0.05 (two-tailed t<sub>0.025, 30</sub> = 2.042), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 1.96; fail to reject H<sub>0</sub>.",
+          "t = 2.15; reject H<sub>0</sub>.",
+          "t = 2.39; reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> = 0 vs. H<sub>a</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> &ne; 0 (Two-tailed)",
+        df: "df = 21 + 11 &minus; 2 = <strong>30</strong>; critical values = &plusmn;2.042",
+        calc: mBlock(`s<sub>p</sub>&sup2; = ${frac("(20)(36) + (10)(9)", "30")} = ${frac("810", "30")} = 27.0%&sup2;`) +
+              mBlock(`SE = ${sqrt(`${frac("27", "21")} + ${frac("27", "11")}`)} = ${sqrt("3.7403")} = 1.9340% &nbsp;&rArr;&nbsp; t = ${frac("3.8%", "1.9340%")} = <strong>1.96</strong>`),
+        decision: "Because |t| = 1.96 < 2.042, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option B takes an unweighted average of variances (22.5). Option C uses the unpooled Welch formula (t = 2.39)."
+      },
+      {
+        id: 9,
+        ref: 344,
+        category: "Pooled Two-Sample t-Test",
+        stem: `<p>A fixed-income analyst tests whether the mean yield of corporate bonds exceeds that of Treasury bonds by <strong>more than 2.0%</strong> (H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> &le; 2.0%). Assuming equal population variances:</p>
+               <ul>
+                 <li>Corporate (Group 1): n<sub>1</sub> = 20, X&#772;<sub>1</sub> = 6.8%</li>
+                 <li>Treasury (Group 2): n<sub>2</sub> = 20, X&#772;<sub>2</sub> = 4.2%</li>
+                 <li>Pooled variance: s<sub>p</sub>&sup2; = 1.60%&sup2;</li>
+               </ul>
+               <p>At &alpha; = 0.05 (for df = 38: one-tailed t<sub>0.05</sub> = 1.686; two-tailed t<sub>0.025</sub> = 2.024), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 6.50; reject H<sub>0</sub>.",
+          "t = 1.50; fail to reject H<sub>0</sub>.",
+          "t = 1.50; reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> &le; 2.0% vs. H<sub>a</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> > 2.0% (Upper one-tailed)",
+        df: "df = 20 + 20 &minus; 2 = <strong>38</strong>; critical value = +1.686",
+        calc: mBlock(`SE = ${sqrt(`${frac("1.60", "20")} + ${frac("1.60", "20")}`)} = ${sqrt("0.16")} = 0.40%`) +
+              mBlock(`t = ${frac("(6.8% &minus; 4.2%) &minus; 2.0%", "0.40%")} = ${frac("0.60%", "0.40%")} = <strong>1.50</strong>`),
+        decision: "Because t = 1.50 < 1.686, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option A forgets to subtract the hypothesized spread d<sub>0</sub> = 2.0% in the numerator (2.60% / 0.40% = 6.50)."
+      },
+
+      // ==================== 4. UNPOOLED (WELCH'S) TWO-SAMPLE T-TEST (3) ====================,
+      {
+        id: 10,
+        ref: 346,
+        category: "Unpooled Two-Sample t-Test",
+        stem: `<p>An analyst compares the mean returns of two independent hedge fund strategies whose population variances are unknown and assumed <strong>unequal</strong>:</p>
+               <ul>
+                 <li>Strategy 1: n<sub>1</sub> = 25, X&#772;<sub>1</sub> = 10.5%, s<sub>1</sub> = 5.0%</li>
+                 <li>Strategy 2: n<sub>2</sub> = 16, X&#772;<sub>2</sub> = 7.5%, s<sub>2</sub> = 4.0%</li>
+               </ul>
+               <p>Testing H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> = 0 at &alpha; = 0.05 (modified df = 37, two-tailed t<sub>0.025, 37</sub> = 2.026), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 2.12; reject H<sub>0</sub>.",
+          "t = 2.12; fail to reject H<sub>0</sub>.",
+          "t = 1.50; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> = 0 vs. H<sub>a</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> &ne; 0 (Two-tailed)",
+        df: "Modified Welch df = <strong>37</strong> (given); critical values = &plusmn;2.026",
+        calc: mBlock(`SE = ${sqrt(`${frac("25", "25")} + ${frac("16", "16")}`)} = ${sqrt("2.0")} = 1.4142%`) +
+              mBlock(`t = ${frac("10.5% &minus; 7.5%", "1.4142%")} = <strong>2.12</strong>`),
+        decision: "Because |t| = 2.12 > 2.026, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option C omits the square root on the sum of variance ratios (3.0 / 2.0 = 1.50)."
+      },
+      {
+        id: 11,
+        ref: 347,
+        category: "Unpooled Two-Sample t-Test",
+        stem: `<p>A quant researcher tests whether Factor A's mean return exceeds Factor B's mean return (H<sub>a</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> > 0) using independent samples with <strong>unequal population variances</strong>:</p>
+               <ul>
+                 <li>Factor A: n<sub>1</sub> = 36, X&#772;<sub>1</sub> = 9.0%, s<sub>1</sub> = 6.0%</li>
+                 <li>Factor B: n<sub>2</sub> = 25, X&#772;<sub>2</sub> = 6.0%, s<sub>2</sub> = 10.0%</li>
+               </ul>
+               <p>At &alpha; = 0.05 (modified df = 36, one-tailed t<sub>0.05, 36</sub> = 1.688), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 1.34; reject H<sub>0</sub>.",
+          "t = 1.34; fail to reject H<sub>0</sub>.",
+          "t = 0.60; fail to reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> &le; 0 vs. H<sub>a</sub>: &mu;<sub>A</sub> &minus; &mu;<sub>B</sub> > 0 (Upper one-tailed)",
+        df: "Modified Welch df = <strong>36</strong> (given); critical value = +1.688",
+        calc: mBlock(`SE = ${sqrt(`${frac("36", "36")} + ${frac("100", "25")}`)} = ${sqrt("5.0")} = 2.2361%`) +
+              mBlock(`t = ${frac("9.0% &minus; 6.0%", "2.2361%")} = <strong>1.34</strong>`),
+        decision: "Because t = 1.34 < 1.688, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option C divides by 5.0 instead of &radic;5.0 (3.0 / 5.0 = 0.60)."
+      },
+      {
+        id: 12,
+        ref: 348,
+        category: "Unpooled Two-Sample t-Test",
+        stem: `<p>An analyst tests whether the mean return of Tech stocks differs from Energy stocks using independent samples with <strong>unequal population variances</strong>:</p>
+               <ul>
+                 <li>Tech: n<sub>1</sub> = 16, X&#772;<sub>1</sub> = 15.0%, s<sub>1</sub>&sup2; = 32.0%&sup2;</li>
+                 <li>Energy: n<sub>2</sub> = 25, X&#772;<sub>2</sub> = 10.0%, s<sub>2</sub>&sup2; = 50.0%&sup2;</li>
+               </ul>
+               <p>At &alpha; = 0.05 (modified df = 38, two-tailed t<sub>0.025, 38</sub> = 2.024), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 2.50; fail to reject H<sub>0</sub>.",
+          "t = 1.25; fail to reject H<sub>0</sub>.",
+          "t = 2.50; reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> = 0 vs. H<sub>a</sub>: &mu;<sub>1</sub> &minus; &mu;<sub>2</sub> &ne; 0 (Two-tailed)",
+        df: "Modified Welch df = <strong>38</strong> (given); critical values = &plusmn;2.024",
+        calc: mBlock(`SE = ${sqrt(`${frac("32", "16")} + ${frac("50", "25")}`)} = ${sqrt("4.0")} = 2.00%`) +
+              mBlock(`t = ${frac("15.0% &minus; 10.0%", "2.00%")} = <strong>2.50</strong>`),
+        decision: "Because |t| = 2.50 > 2.024, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option B forgets to take the square root of 4.0 (5.0 / 4.0 = 1.25). Also note variances (s&sup2;) were already provided."
+      },
+
+      // ==================== 5. PAIRED COMPARISONS T-TEST (3) ====================,
+      {
+        id: 13,
+        ref: 349,
+        category: "Paired Comparisons t-Test",
+        stem: `<p>An analyst evaluates whether a fee reduction changed the net returns of the <strong>same 25 mutual funds</strong> by comparing each fund's return after vs. before the change. The mean difference is <strong>d&#772; = 0.80%</strong> with a sample standard deviation of differences <strong>s<sub>d</sub> = 2.00%</strong>.</p>
+               <p>Testing H<sub>0</sub>: &mu;<sub>d</sub> = 0 at &alpha; = 0.05 (for df = 24: t<sub>0.025</sub> = 2.064; t<sub>0.05</sub> = 1.711), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 2.00; fail to reject H<sub>0</sub>.",
+          "t = 2.00; reject H<sub>0</sub>.",
+          "t = 0.40; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>d</sub> = 0 vs. H<sub>a</sub>: &mu;<sub>d</sub> &ne; 0 (Two-tailed)",
+        df: "df = 25 &minus; 1 = <strong>24</strong> (pairs); critical values = &plusmn;2.064",
+        calc: mBlock(`SE = ${frac("2.00%", sqrt("25"))} = 0.40% &nbsp;&rArr;&nbsp; t = ${frac("0.80% &minus; 0", "0.40%")} = <strong>2.00</strong>`),
+        decision: "Because |t| = 2.00 < 2.064, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option B uses the one-tailed critical value (1.711). Option C omits &radic;25 in the standard error."
+      },
+      {
+        id: 14,
+        ref: 350,
+        category: "Paired Comparisons t-Test",
+        stem: `<p>A trading desk tests whether a new execution algorithm improves price improvement (After &minus; Before > 0) across the <strong>same 36 stocks</strong>. The mean paired difference is <strong>d&#772; = 1.20 bps</strong> and the standard deviation of differences is <strong>s<sub>d</sub> = 3.00 bps</strong>.</p>
+               <p>At &alpha; = 0.05 (for df = 35: one-tailed t<sub>0.05</sub> = 1.690; two-tailed t<sub>0.025</sub> = 2.030), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 2.40; fail to reject H<sub>0</sub>.",
+          "t = 2.40; reject H<sub>0</sub>.",
+          "t = 0.40; fail to reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>d</sub> &le; 0 vs. H<sub>a</sub>: &mu;<sub>d</sub> > 0 (Upper one-tailed)",
+        df: "df = 36 &minus; 1 = <strong>35</strong>; critical value = +1.690",
+        calc: mBlock(`SE = ${frac("3.00", sqrt("36"))} = 0.50 bps &nbsp;&rArr;&nbsp; t = ${frac("1.20 &minus; 0", "0.50")} = <strong>2.40</strong>`),
+        decision: "Because t = 2.40 > 1.690, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option C forgets to divide s<sub>d</sub> by &radic;36 (1.20 / 3.00 = 0.40)."
+      },
+      {
+        id: 15,
+        ref: 351,
+        category: "Paired Comparisons t-Test",
+        stem: `<p>A researcher tests whether a new order-routing system reduces execution slippage (After &minus; Before < 0) on the <strong>same 16 institutional orders</strong>. The mean difference is <strong>d&#772; = &minus;1.50 bps</strong> with <strong>s<sub>d</sub> = 2.40 bps</strong>.</p>
+               <p>At &alpha; = 0.01 (for df = 15: one-tailed t<sub>0.01</sub> = &minus;2.602; one-tailed t<sub>0.05</sub> = &minus;1.753), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = &minus;2.50; reject H<sub>0</sub>.",
+          "t = &minus;0.63; fail to reject H<sub>0</sub>.",
+          "t = &minus;2.50; fail to reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &mu;<sub>d</sub> &ge; 0 vs. H<sub>a</sub>: &mu;<sub>d</sub> < 0 (Lower one-tailed)",
+        df: "df = 16 &minus; 1 = <strong>15</strong>; critical value = &minus;2.602",
+        calc: mBlock(`SE = ${frac("2.40", sqrt("16"))} = 0.60 bps &nbsp;&rArr;&nbsp; t = ${frac("&minus;1.50 &minus; 0", "0.60")} = <strong>&minus;2.50</strong>`),
+        decision: "Because t = &minus;2.50 > &minus;2.602 at &alpha; = 0.01, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option A compares &minus;2.50 against the 5% critical value (&minus;1.753) instead of the 1% critical value (&minus;2.602)."
+      },
+
+      // ==================== 6. CHI-SQUARE SINGLE VARIANCE (3) ====================,
+      {
+        id: 16,
+        ref: 352,
+        category: "Chi-Square Single Variance",
+        stem: `<p>A portfolio manager tests whether a balanced fund's monthly return volatility differs from its target standard deviation of <strong>4.0%</strong>. A sample of <strong>25 monthly returns</strong> (normally distributed) has a sample standard deviation of <strong>5.0%</strong>.</p>
+               <p>At &alpha; = 0.05 (for df = 24: two-tailed &chi;&sup2;<sub>0.975</sub> = 12.401 and &chi;&sup2;<sub>0.025</sub> = 39.364; one-tailed &chi;&sup2;<sub>0.05</sub> = 36.415), what are the test statistic and conclusion?</p>`,
+        options: [
+          "&chi;&sup2; = 30.00; fail to reject H<sub>0</sub>.",
+          "&chi;&sup2; = 37.50; reject H<sub>0</sub>.",
+          "&chi;&sup2; = 37.50; fail to reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &sigma;&sup2; = 16.0%&sup2; vs. H<sub>a</sub>: &sigma;&sup2; &ne; 16.0%&sup2; (Two-tailed)",
+        df: "df = 25 &minus; 1 = <strong>24</strong>; asymmetric critical values = 12.401 &amp; 39.364",
+        calc: mBlock(`&chi;&sup2; = ${frac("(24)(5.0%)&sup2;", "(4.0%)&sup2;")} = ${frac("24 &times; 25", "16")} = ${frac("600", "16")} = <strong>37.50</strong>`),
+        decision: "Because 12.401 < 37.50 < 39.364, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option A fails to square s and &sigma;<sub>0</sub> (24 &times; 5 / 4 = 30.00). Option B uses the one-tailed critical value (36.415)."
+      },
+      {
+        id: 17,
+        ref: 353,
+        category: "Chi-Square Single Variance",
+        stem: `<p>A risk committee tests whether a bond fund's return standard deviation exceeds its mandate limit of <strong>3.0%</strong> (H<sub>a</sub>: &sigma;&sup2; > 9.0%&sup2;). From a sample of <strong>21 months</strong> (normal population), the sample standard deviation is <strong>4.5%</strong>.</p>
+               <p>At &alpha; = 0.05 (for df = 20: one-tailed &chi;&sup2;<sub>0.05</sub> = 31.410; two-tailed &chi;&sup2;<sub>0.025</sub> = 34.170), what are the test statistic and conclusion?</p>`,
+        options: [
+          "&chi;&sup2; = 45.00; reject H<sub>0</sub>.",
+          "&chi;&sup2; = 30.00; fail to reject H<sub>0</sub>.",
+          "&chi;&sup2; = 45.00; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &sigma;&sup2; &le; 9.0%&sup2; vs. H<sub>a</sub>: &sigma;&sup2; > 9.0%&sup2; (Upper one-tailed)",
+        df: "df = 21 &minus; 1 = <strong>20</strong>; critical value = 31.410",
+        calc: mBlock(`&chi;&sup2; = ${frac("(20)(4.5%)&sup2;", "(3.0%)&sup2;")} = ${frac("20 &times; 20.25", "9")} = ${frac("405", "9")} = <strong>45.00</strong>`),
+        decision: "Because &chi;&sup2; = 45.00 > 31.410, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option B forgets to square standard deviations (20 &times; 4.5 / 3.0 = 30.00), flipping the decision."
+      },
+      {
+        id: 18,
+        ref: 354,
+        category: "Chi-Square Single Variance",
+        stem: `<p>A volatility-targeting fund tests whether its return standard deviation is strictly below <strong>5.0%</strong> (H<sub>a</sub>: &sigma;&sup2; < 25.0%&sup2;). Over <strong>31 months</strong> (normal population), the sample standard deviation is <strong>3.0%</strong>.</p>
+               <p>At &alpha; = 0.05 (for df = 30: lower one-tailed &chi;&sup2;<sub>0.95</sub> = 18.493; lower two-tailed &chi;&sup2;<sub>0.975</sub> = 16.791), what are the test statistic and conclusion?</p>`,
+        options: [
+          "&chi;&sup2; = 18.00; reject H<sub>0</sub>.",
+          "&chi;&sup2; = 10.80; fail to reject H<sub>0</sub>.",
+          "&chi;&sup2; = 10.80; reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &sigma;&sup2; &ge; 25.0%&sup2; vs. H<sub>a</sub>: &sigma;&sup2; < 25.0%&sup2; (Lower one-tailed)",
+        df: "df = 31 &minus; 1 = <strong>30</strong>; lower critical value = 18.493",
+        calc: mBlock(`&chi;&sup2; = ${frac("(30)(3.0%)&sup2;", "(5.0%)&sup2;")} = ${frac("30 &times; 9", "25")} = ${frac("270", "25")} = <strong>10.80</strong>`),
+        decision: "For a lower-tail test, reject if &chi;&sup2; < 18.493. Since 10.80 < 18.493, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A forgets to square s and &sigma;<sub>0</sub> (30 &times; 3 / 5 = 18.00). Option B reverses the lower-tail rejection rule."
+      },
+
+      // ==================== 7. CHI-SQUARE INDEPENDENCE (3) ====================,
+      {
+        id: 19,
+        ref: 196,
+        category: "Chi-Square Independence",
+        stem: `<p>An analyst samples <strong>200 firms</strong> to test whether dividend policy is independent of earnings growth at &alpha; = 0.05 (critical value for df = 1 is <strong>3.841</strong>; for df = 4 is 9.488):</p>
+               <div class="data-table-wrap"><table class="data-table">
+                 <thead><tr><th></th><th>High Growth</th><th>Low Growth</th><th>Row Total</th></tr></thead>
+                 <tbody>
+                   <tr><td class="row-head">High Yield</td><td>20</td><td>60</td><td><strong>80</strong></td></tr>
+                   <tr><td class="row-head">Low Yield</td><td>60</td><td>60</td><td><strong>120</strong></td></tr>
+                   <tr><td class="row-head">Col Total</td><td><strong>80</strong></td><td><strong>120</strong></td><td><strong>200</strong></td></tr>
+                 </tbody>
+               </table></div>
+               <p>What are the test statistic and conclusion?</p>`,
+        options: [
+          "&chi;&sup2; = 12.50; reject H<sub>0</sub>.",
+          "&chi;&sup2; = 6.25; fail to reject H<sub>0</sub>.",
+          "&chi;&sup2; = 12.50; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: Dividend policy and earnings growth are independent (Right-tail only)",
+        df: "df = (2 &minus; 1)(2 &minus; 1) = <strong>1</strong>; critical value = 3.841",
+        calc: mBlock(`E<sub>ij</sub>: &nbsp; ${frac("80&times;80", "200")}=32, &nbsp; ${frac("80&times;120", "200")}=48, &nbsp; ${frac("120&times;80", "200")}=48, &nbsp; ${frac("120&times;120", "200")}=72`) +
+              mBlock(`&chi;&sup2; = ${frac("144", "32")} + ${frac("144", "48")} + ${frac("144", "48")} + ${frac("144", "72")} = 4.5 + 3.0 + 3.0 + 2.0 = <strong>12.50</strong>`),
+        decision: "Because &chi;&sup2; = 12.50 > 3.841, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Never include the Total row or column when counting r and c (which would wrongly give df = 4 and critical value 9.488)."
+      },
+      {
+        id: 20,
+        ref: 360,
+        category: "Chi-Square Independence",
+        stem: `<p>A consultant tests whether management style (Active vs. Passive) is independent of benchmark outperformance across <strong>100 funds</strong> at &alpha; = 0.05 (critical value for df = 1 is <strong>3.841</strong>; at &alpha; = 0.01 is 6.635):</p>
+               <div class="data-table-wrap"><table class="data-table">
+                 <thead><tr><th></th><th>Outperform</th><th>Underperform</th><th>Row Total</th></tr></thead>
+                 <tbody>
+                   <tr><td class="row-head">Active</td><td>30</td><td>20</td><td><strong>50</strong></td></tr>
+                   <tr><td class="row-head">Passive</td><td>20</td><td>30</td><td><strong>50</strong></td></tr>
+                   <tr><td class="row-head">Col Total</td><td><strong>50</strong></td><td><strong>50</strong></td><td><strong>100</strong></td></tr>
+                 </tbody>
+               </table></div>
+               <p>What are the test statistic and conclusion?</p>`,
+        options: [
+          "&chi;&sup2; = 4.00; fail to reject H<sub>0</sub>.",
+          "&chi;&sup2; = 4.00; reject H<sub>0</sub>.",
+          "&chi;&sup2; = 2.00; fail to reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: Style and outperformance are independent (Right-tail only)",
+        df: "df = (2 &minus; 1)(2 &minus; 1) = <strong>1</strong>; critical value = 3.841",
+        calc: mBlock(`E<sub>ij</sub> for every cell = ${frac("50 &times; 50", "100")} = 25`) +
+              mBlock(`&chi;&sup2; = ${frac("25", "25")} + ${frac("25", "25")} + ${frac("25", "25")} + ${frac("25", "25")} = <strong>4.00</strong>`),
+        decision: "Because &chi;&sup2; = 4.00 > 3.841 at &alpha; = 0.05, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A compares 4.00 against the 1% critical value (6.635) instead of the 5% critical value (3.841)."
+      },
+      {
+        id: 21,
+        ref: null,
+        category: "Chi-Square Independence",
+        stem: `<p>An equity strategist tests whether investment style (Growth vs. Value) is independent of analyst recommendation (Buy, Hold, Sell) across <strong>150 stocks</strong> at &alpha; = 0.05 (critical value for df = 2 is <strong>5.991</strong>; for df = 1 is 3.841):</p>
+               <div class="data-table-wrap"><table class="data-table">
+                 <thead><tr><th></th><th>Buy</th><th>Hold</th><th>Sell</th><th>Row Total</th></tr></thead>
+                 <tbody>
+                   <tr><td class="row-head">Growth</td><td>25</td><td>15</td><td>10</td><td><strong>50</strong></td></tr>
+                   <tr><td class="row-head">Value</td><td>35</td><td>45</td><td>20</td><td><strong>100</strong></td></tr>
+                   <tr><td class="row-head">Col Total</td><td><strong>60</strong></td><td><strong>60</strong></td><td><strong>30</strong></td><td><strong>150</strong></td></tr>
+                 </tbody>
+               </table></div>
+               <p>What are the test statistic and conclusion?</p>`,
+        options: [
+          "&chi;&sup2; = 3.75; reject H<sub>0</sub>.",
+          "&chi;&sup2; = 5.00; fail to reject H<sub>0</sub>.",
+          "&chi;&sup2; = 3.75; fail to reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: Style and analyst recommendation are independent (Right-tail only)",
+        df: "df = (2 &minus; 1)(3 &minus; 1) = <strong>2</strong>; critical value = 5.991",
+        calc: mBlock(`Expected Growth: 20, 20, 10 &nbsp;&nbsp;|&nbsp;&nbsp; Expected Value: 40, 40, 20`) +
+              mBlock(`&chi;&sup2; = ${frac("25", "20")} + ${frac("25", "20")} + 0 + ${frac("25", "40")} + ${frac("25", "40")} + 0 = 1.25 + 1.25 + 0.625 + 0.625 = <strong>3.75</strong>`),
+        decision: "Because &chi;&sup2; = 3.75 < 5.991, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "In a 2&times;3 table, df = (2 &minus; 1)(3 &minus; 1) = 2 (critical value 5.991), not df = 1."
+      },
+
+      // ==================== 8. F-TEST TWO VARIANCES (3) ====================,
+      {
+        id: 22,
+        ref: 355,
+        category: "F-Test Two Variances",
+        stem: `<p>An analyst tests whether two independent, normally distributed equity sectors have equal return variances (H<sub>0</sub>: &sigma;<sub>1</sub>&sup2; = &sigma;<sub>2</sub>&sup2;):</p>
+               <ul>
+                 <li>Sector 1: n<sub>1</sub> = 16, s<sub>1</sub> = 6.0%</li>
+                 <li>Sector 2: n<sub>2</sub> = 21, s<sub>2</sub> = 4.0%</li>
+               </ul>
+               <p>At &alpha; = 0.05 (for df<sub>1</sub> = 15, df<sub>2</sub> = 20: two-tailed upper F<sub>0.025</sub> = 2.57; one-tailed F<sub>0.05</sub> = 2.20), what are the test statistic and conclusion?</p>`,
+        options: [
+          "F = 2.25; fail to reject H<sub>0</sub>.",
+          "F = 2.25; reject H<sub>0</sub>.",
+          "F = 1.50; fail to reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &sigma;<sub>1</sub>&sup2; = &sigma;<sub>2</sub>&sup2; vs. H<sub>a</sub>: &sigma;<sub>1</sub>&sup2; &ne; &sigma;<sub>2</sub>&sup2; (Two-tailed)",
+        df: "df<sub>1</sub> = 15, df<sub>2</sub> = 20; critical value F<sub>0.025</sub> = 2.57",
+        calc: mBlock(`F = ${frac("(6.0%)&sup2;", "(4.0%)&sup2;")} = ${frac("36", "16")} = <strong>2.25</strong>`),
+        decision: "Because F = 2.25 < 2.57, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option B uses the one-tailed critical value (2.20). Option C divides standard deviations without squaring (6 / 4 = 1.50)."
+      },
+      {
+        id: 23,
+        ref: 356,
+        category: "F-Test Two Variances",
+        stem: `<p>A risk analyst tests whether Tech stocks have strictly higher return variance than Utility stocks (H<sub>a</sub>: &sigma;<sub>1</sub>&sup2; > &sigma;<sub>2</sub>&sup2;):</p>
+               <ul>
+                 <li>Tech (Group 1): n<sub>1</sub> = 13, s<sub>1</sub>&sup2; = 45.0%&sup2;</li>
+                 <li>Utilities (Group 2): n<sub>2</sub> = 16, s<sub>2</sub>&sup2; = 15.0%&sup2;</li>
+               </ul>
+               <p>At &alpha; = 0.05 (for df<sub>1</sub> = 12, df<sub>2</sub> = 15: one-tailed F<sub>0.05</sub> = 2.48), what are the test statistic and conclusion?</p>`,
+        options: [
+          "F = 9.00; reject H<sub>0</sub>.",
+          "F = 3.00; reject H<sub>0</sub>.",
+          "F = 3.00; fail to reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: &sigma;<sub>1</sub>&sup2; &le; &sigma;<sub>2</sub>&sup2; vs. H<sub>a</sub>: &sigma;<sub>1</sub>&sup2; > &sigma;<sub>2</sub>&sup2; (Upper one-tailed)",
+        df: "df<sub>1</sub> = 12, df<sub>2</sub> = 15; critical value F<sub>0.05</sub> = 2.48",
+        calc: mBlock(`F = ${frac("45.0%&sup2;", "15.0%&sup2;")} = <strong>3.00</strong>`),
+        decision: "Because F = 3.00 > 2.48, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A squares the already-given variances (45&sup2; / 15&sup2; = 9.00)."
+      },
+      {
+        id: 24,
+        ref: 357,
+        category: "F-Test Two Variances",
+        stem: `<p>An analyst tests whether two independent bond portfolios have equal return variances (H<sub>0</sub>: &sigma;<sub>1</sub>&sup2; = &sigma;<sub>2</sub>&sup2;):</p>
+               <ul>
+                 <li>Portfolio 1: n<sub>1</sub> = 11, s<sub>1</sub> = 3.0%</li>
+                 <li>Portfolio 2: n<sub>2</sub> = 16, s<sub>2</sub> = 6.0%</li>
+               </ul>
+               <p>At &alpha; = 0.05 (larger variance in numerator: df<sub>1</sub> = 15, df<sub>2</sub> = 10, two-tailed F<sub>0.025</sub> = 3.52), what are the test statistic and conclusion?</p>`,
+        options: [
+          "F = 0.25; fail to reject H<sub>0</sub>.",
+          "F = 2.00; fail to reject H<sub>0</sub>.",
+          "F = 4.00; reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &sigma;<sub>1</sub>&sup2; = &sigma;<sub>2</sub>&sup2; vs. H<sub>a</sub>: &sigma;<sub>1</sub>&sup2; &ne; &sigma;<sub>2</sub>&sup2; (Two-tailed)",
+        df: "Larger variance in numerator: df<sub>1</sub> = 15, df<sub>2</sub> = 10; critical value = 3.52",
+        calc: mBlock(`F = ${frac("(6.0%)&sup2;", "(3.0%)&sup2;")} = ${frac("36", "9")} = <strong>4.00</strong>`),
+        decision: "Because F = 4.00 > 3.52, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A puts the smaller variance in the numerator (9 / 36 = 0.25). Option B forgets to square standard deviations."
+      },
+
+      // ==================== 9. T-TEST FOR CORRELATION R (3) ====================,
+      {
+        id: 25,
+        ref: 358,
+        category: "t-Test for Correlation",
+        stem: `<p>An analyst calculates a sample correlation of <strong>r = 0.60</strong> between oil prices and airline stock returns over <strong>18 months</strong> (n = 18).</p>
+               <p>Testing H<sub>0</sub>: &rho; = 0 vs. H<sub>a</sub>: &rho; &ne; 0 at &alpha; = 0.05 (two-tailed t<sub>0.025, 16</sub> = 2.120), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 3.00; reject H<sub>0</sub>.",
+          "t = 2.40; reject H<sub>0</sub>.",
+          "t = 3.75; reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: &rho; = 0 vs. H<sub>a</sub>: &rho; &ne; 0 (Two-tailed)",
+        df: "df = 18 &minus; 2 = <strong>16</strong>; critical values = &plusmn;2.120",
+        calc: mBlock(`t = ${frac(`0.60 &times; ${sqrt("16")}`, sqrt("1 &minus; 0.36"))} = ${frac("2.40", "0.80")} = <strong>3.00</strong>`),
+        decision: "Because |t| = 3.00 > 2.120, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option C forgets the square root in the denominator (2.40 / 0.64 = 3.75)."
+      },
+      {
+        id: 26,
+        ref: 359,
+        category: "t-Test for Correlation",
+        stem: `<p>A portfolio manager observes a sample correlation of <strong>r = &minus;0.60</strong> between gold returns and real interest rates over <strong>11 quarters</strong> (n = 11).</p>
+               <p>Testing H<sub>0</sub>: &rho; = 0 vs. H<sub>a</sub>: &rho; &ne; 0 at &alpha; = 0.05 (for df = 9: two-tailed t<sub>0.025</sub> = 2.262; one-tailed t<sub>0.05</sub> = 1.833), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = &minus;2.25; reject H<sub>0</sub>.",
+          "t = &minus;2.25; fail to reject H<sub>0</sub>.",
+          "t = &minus;2.81; reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: &rho; = 0 vs. H<sub>a</sub>: &rho; &ne; 0 (Two-tailed)",
+        df: "df = 11 &minus; 2 = <strong>9</strong>; critical values = &plusmn;2.262",
+        calc: mBlock(`t = ${frac(`&minus;0.60 &times; ${sqrt("9")}`, sqrt("1 &minus; 0.36"))} = ${frac("&minus;1.80", "0.80")} = <strong>&minus;2.25</strong>`),
+        decision: "Because |t| = 2.25 < 2.262, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option A uses the one-tailed critical value (1.833). Option C omits the square root in the denominator."
+      },
+      {
+        id: 27,
+        ref: null,
+        category: "t-Test for Correlation",
+        stem: `<p>A fixed-income researcher tests whether the correlation between inflation expectations and 10-year Treasury yields is strictly positive (H<sub>a</sub>: &rho; > 0). Across <strong>11 years</strong> (n = 11), the sample correlation is <strong>r = 0.80</strong>.</p>
+               <p>At &alpha; = 0.01 (for df = 9: one-tailed t<sub>0.01</sub> = 2.821), what are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 2.40; fail to reject H<sub>0</sub>.",
+          "t = 6.67; reject H<sub>0</sub>.",
+          "t = 4.00; reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: &rho; &le; 0 vs. H<sub>a</sub>: &rho; > 0 (Upper one-tailed)",
+        df: "df = 11 &minus; 2 = <strong>9</strong>; critical value = +2.821",
+        calc: mBlock(`t = ${frac(`0.80 &times; ${sqrt("11 &minus; 2")}`, sqrt("1 &minus; 0.64"))} = ${frac("0.80 &times; 3", "0.60")} = ${frac("2.40", "0.60")} = <strong>4.00</strong>`),
+        decision: "Because t = 4.00 > 2.821, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A omits the denominator &radic;(1 &minus; r&sup2;). Option B forgets the square root in the denominator (2.40 / 0.36 = 6.67)."
+      },
+
+      // ==================== 10. REGRESSION SLOPE T & ANOVA F (3) ====================,
+      {
+        id: 28,
+        ref: 362,
+        category: "Regression t & ANOVA F",
+        stem: `<p>An equity analyst regresses a mutual fund's monthly returns on S&amp;P 500 returns over <strong>38 months</strong> (n = 38):</p>
+               <div class="data-table-wrap"><table class="data-table">
+                 <thead><tr><th>Parameter</th><th>Coefficient</th><th>Standard Error</th><th>Default t-Stat</th></tr></thead>
+                 <tbody>
+                   <tr><td class="row-head">Intercept (b&#770;<sub>0</sub>)</td><td>0.0025</td><td>0.0040</td><td>0.63</td></tr>
+                   <tr><td class="row-head">Market Beta (b&#770;<sub>1</sub>)</td><td>1.2400</td><td>0.1200</td><td>10.33</td></tr>
+                 </tbody>
+               </table></div>
+               <p>She tests whether the fund's beta differs from <strong>1.0</strong> (H<sub>0</sub>: B<sub>1</sub> = 1.0 vs. H<sub>a</sub>: B<sub>1</sub> &ne; 1.0) at &alpha; = 0.05 (for df = 36: two-tailed t<sub>0.025</sub> = 2.028; one-tailed t<sub>0.05</sub> = 1.688). What are the test statistic and conclusion?</p>`,
+        options: [
+          "t = 10.33; reject H<sub>0</sub>.",
+          "t = 2.00; reject H<sub>0</sub>.",
+          "t = 2.00; fail to reject H<sub>0</sub>."
+        ],
+        correct: 2,
+        hypotheses: "H<sub>0</sub>: B<sub>1</sub> = 1.0 vs. H<sub>a</sub>: B<sub>1</sub> &ne; 1.0 (Two-tailed)",
+        df: "df = 38 &minus; 2 = <strong>36</strong>; critical values = &plusmn;2.028",
+        calc: mBlock(`t = ${frac("1.24 &minus; 1.00", "0.12")} = ${frac("0.24", "0.12")} = <strong>2.00</strong>`),
+        decision: "Because |t| = 2.00 < 2.028, <strong>fail to reject H<sub>0</sub></strong>.",
+        trap: "Option A uses the default software t-stat (10.33), which tests B<sub>1</sub> = 0 instead of B<sub>1</sub> = 1.0. Option B uses the one-tailed critical value."
+      },
+      {
+        id: 29,
+        ref: 363,
+        category: "Regression t & ANOVA F",
+        stem: `<p>An analyst runs a simple linear regression (k = 1) over <strong>22 years</strong> (n = 22) and obtains the following partial ANOVA table:</p>
+               <div class="data-table-wrap"><table class="data-table">
+                 <thead><tr><th>Source</th><th>df</th><th>Sum of Squares (SS)</th><th>Mean Square (MS)</th></tr></thead>
+                 <tbody>
+                   <tr><td class="row-head">Regression (RSS)</td><td>1</td><td>60.0</td><td>?</td></tr>
+                   <tr><td class="row-head">Residual (SSE)</td><td>?</td><td>180.0</td><td>?</td></tr>
+                   <tr><td class="row-head">Total (SST)</td><td>21</td><td>240.0</td><td>&mdash;</td></tr>
+                 </tbody>
+               </table></div>
+               <p>Testing overall model significance at &alpha; = 0.05 (critical F<sub>0.05, 1, 20</sub> = 4.35), what are the F-statistic and conclusion?</p>`,
+        options: [
+          "F = 2.58; fail to reject H<sub>0</sub>.",
+          "F = 6.67; reject H<sub>0</sub>.",
+          "F = 7.00; reject H<sub>0</sub>."
+        ],
+        correct: 1,
+        hypotheses: "H<sub>0</sub>: B<sub>1</sub> = 0 vs. H<sub>a</sub>: B<sub>1</sub> &ne; 0 (ANOVA F-test is right-tail only)",
+        df: "df<sub>1</sub> = 1, df<sub>2</sub> = 22 &minus; 1 &minus; 1 = <strong>20</strong>; critical F = 4.35",
+        calc: mBlock(`MSR = ${frac("60.0", "1")} = 60.0 &nbsp;&nbsp;|&nbsp;&nbsp; MSE = ${frac("180.0", "20")} = 9.0 &nbsp;&rArr;&nbsp; F = ${frac("60.0", "9.0")} = <strong>6.67</strong>`),
+        decision: "Because F = 6.67 > 4.35, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option A takes &radic;6.67 = 2.58 (the slope t-stat, not F). Option C divides SSE by df<sub>total</sub> = 21 instead of 20."
+      },
+      {
+        id: 30,
+        ref: 364,
+        category: "Regression t & ANOVA F",
+        stem: `<p>A quant analyst estimates a multiple regression with <strong>k = 3</strong> independent variables over <strong>n = 24</strong> observations:</p>
+               <div class="data-table-wrap"><table class="data-table">
+                 <thead><tr><th>Source</th><th>df</th><th>Sum of Squares (SS)</th><th>Mean Square (MS)</th></tr></thead>
+                 <tbody>
+                   <tr><td class="row-head">Regression (RSS)</td><td>3</td><td>150.0</td><td>?</td></tr>
+                   <tr><td class="row-head">Residual (SSE)</td><td>?</td><td>250.0</td><td>?</td></tr>
+                   <tr><td class="row-head">Total (SST)</td><td>23</td><td>400.0</td><td>&mdash;</td></tr>
+                 </tbody>
+               </table></div>
+               <p>Testing whether at least one slope coefficient differs from zero at &alpha; = 0.05 (critical F<sub>0.05, 3, 20</sub> = 3.10), what are the F-statistic and conclusion?</p>`,
+        options: [
+          "F = 4.00; reject H<sub>0</sub>.",
+          "F = 4.00; fail to reject H<sub>0</sub>.",
+          "F = 12.00; reject H<sub>0</sub>."
+        ],
+        correct: 0,
+        hypotheses: "H<sub>0</sub>: B<sub>1</sub> = B<sub>2</sub> = B<sub>3</sub> = 0 vs. H<sub>a</sub>: At least one B<sub>j</sub> &ne; 0 (Right-tail only)",
+        df: "df<sub>1</sub> = 3, df<sub>2</sub> = 24 &minus; 3 &minus; 1 = <strong>20</strong>; critical F = 3.10",
+        calc: mBlock(`MSR = ${frac("150.0", "3")} = 50.0 &nbsp;&nbsp;|&nbsp;&nbsp; MSE = ${frac("250.0", "20")} = 12.5 &nbsp;&rArr;&nbsp; F = ${frac("50.0", "12.5")} = <strong>4.00</strong>`),
+        decision: "Because F = 4.00 > 3.10, <strong>reject H<sub>0</sub></strong>.",
+        trap: "Option C forgets to divide RSS by k = 3 (150.0 / 12.5 = 12.00)."
+      },
+      {
+        id: 31,
+        ref: 6,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An investor buys one share of a non-dividend-paying stock for $100 at t = 0. At t = 1 the price is $120 and she buys a second share. At t = 2 the price is $110 and she sells both shares. Her money-weighted return and her annualized time-weighted return are closest to:<\/p>",
+        options: [
+          "MWR = 0.00%; TWR = 4.88%",
+          "MWR = 4.88%; TWR = 0.00%",
+          "MWR = 0.00%; TWR = 5.00%"
+        ],
+        correct: 0,
+        explanation: "<p>The <strong>time-weighted return (TWR)<\/strong> links each period's return and ignores how much money was invested when. Year 1 is +20% and year 2 is <span class=\"mi\">110/120 - 1 = -8.33%<\/span>. Linking them gives <span class=\"mi\">1.20 × 0.9167 = 1.10<\/span>, so 10% over two years. Annualized with a geometric mean: <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1.10<\/span><\/span> - 1 = 4.88%<\/span>.<\/p>\n<p>The <strong>money-weighted return (MWR)<\/strong> is the IRR of her own cash flows: −100 at t = 0, −120 at t = 1 and +220 at t = 2. Solving <span class=\"mi\">-100 - <span class=\"frac\"><span class=\"frac-num\">120<\/span><span class=\"frac-den\">1+r<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">220<\/span><span class=\"frac-den\">(1+r)<sup>2<\/sup><\/span><\/span> = 0<\/span> gives <span class=\"mi\">r = 0%<\/span>. Quick check: she put in $220 in total and got $220 back.<\/p>\n<p>The MWR comes out lower because she put more money in right before the bad year. MWR reflects the investor's timing decisions, and TWR strips them out. That's why TWR is the standard for judging a manager who doesn't control client cash flows. Option B swaps the two measures. Option C annualizes by dividing 10% by 2, but a compounded multi-year return has to be annualized with a geometric mean.<\/p>"
+      },
+      {
+        id: 32,
+        ref: 9,
+        category: "Probability Concepts",
+        stem: "<p>Before an earnings release, an analyst estimates that the company will beat consensus with probability 30%, meet it with 50%, and miss it with 20%. From past releases, the stock closes up on the day 80% of the time after a beat, 40% after a meet, and 10% after a miss. She's travelling when the results come out and only sees that the stock closed up. What is her updated probability that the company beat consensus?<\/p>",
+        options: [
+          "52.2%",
+          "24.0%",
+          "80.0%"
+        ],
+        correct: 0,
+        explanation: "<p>Bayes' formula updates a prior probability once you learn something new:<\/p>\n<div class=\"math-block\">P(<span class=\"mtext\">Beat<\/span> | <span class=\"mtext\">Up<\/span>) = <span class=\"frac\"><span class=\"frac-num\">P(<span class=\"mtext\">Up<\/span> | <span class=\"mtext\">Beat<\/span>)   P(<span class=\"mtext\">Beat<\/span>)<\/span><span class=\"frac-den\">P(<span class=\"mtext\">Up<\/span>)<\/span><\/span><\/div>\n<p>First, use the total probability rule across all three outcomes to find the overall chance of an up close:<\/p>\n<div class=\"math-block\">P(<span class=\"mtext\">Up<\/span>) = 0.30(0.80) + 0.50(0.40) + 0.20(0.10) = 0.46<\/div>\n<p>Then <span class=\"mi\">P(<span class=\"mtext\">Beat<\/span> | <span class=\"mtext\">Up<\/span>) = 0.24 / 0.46 ≈ 52.2%<\/span>. The up close lifts the chance of a beat from 30% to about 52%. It's still far from certain, because companies that only meet consensus often close up too.<\/p>\n<ul><li>B is the joint probability of a beat and an up close. It leaves out the division by <span class=\"mi\">P(<span class=\"mtext\">Up<\/span>)<\/span>.<\/li><li>C flips the conditional. 80% is <span class=\"mi\">P(<span class=\"mtext\">Up<\/span> | <span class=\"mtext\">Beat<\/span>)<\/span>, not <span class=\"mi\">P(<span class=\"mtext\">Beat<\/span> | <span class=\"mtext\">Up<\/span>)<\/span>.<\/li><\/ul>"
+      },
+      {
+        id: 33,
+        ref: 12,
+        category: "Probability Concepts",
+        stem: "<p>An analyst puts a 30% prior probability on a company having strong management. With strong management, the company beats consensus EPS in a quarter with probability 0.70. Otherwise, the probability is 0.40. Given management quality, quarterly results are independent. The company beats consensus in <strong>two consecutive quarters<\/strong>. The updated probability that management is strong is closest to:<\/p>",
+        options: [
+          "42.9%",
+          "49.0%",
+          "56.8%"
+        ],
+        correct: 2,
+        explanation: "<p>Because the two quarters are independent given management quality, you multiply the probabilities. Two beats happen with probability <span class=\"mi\">0.70<sup>2<\/sup> = 0.49<\/span> if management is strong and <span class=\"mi\">0.40<sup>2<\/sup> = 0.16<\/span> if it isn't. The total probability of two beats is <span class=\"mi\">0.30(0.49) + 0.70(0.16) = 0.259<\/span>. Then:<\/p>\n<div class=\"math-block\">P(<span class=\"mtext\">Strong<\/span> | <span class=\"mtext\">2 beats<\/span>) = <span class=\"frac\"><span class=\"frac-num\">0.147<\/span><span class=\"frac-den\">0.259<\/span><\/span> ≈ 56.8%<\/div>\n<p>You get the same answer updating one quarter at a time: 30% becomes 42.9% after the first beat, then 56.8% after the second. Option A only uses one quarter of evidence. Option B is <span class=\"mi\">P(<span class=\"mtext\">2 beats<\/span> | <span class=\"mtext\">Strong<\/span>)<\/span>, which flips the conditional.<\/p>"
+      },
+      {
+        id: 34,
+        ref: 24,
+        category: "One-Sample t-Test",
+        stem: "<p>A random sample of 64 monthly returns has a sample mean of 1.25% and a sample standard deviation of 2.40%. An analyst tests <span class=\"mi\">H<sub>0<\/sub>: μ = 1.00%<\/span> against <span class=\"mi\">H<sub>a<\/sub>: μ ≠ 1.00%<\/span> at the 5% significance level, using a large-sample z-test. The test statistic and the correct decision are closest to:<\/p>",
+        options: [
+          "0.83; reject <span class=\"mi\">H<sub>0<\/sub><\/span>",
+          "0.83; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>",
+          "6.67; reject <span class=\"mi\">H<sub>0<\/sub><\/span>"
+        ],
+        correct: 1,
+        explanation: "<p>The standard error is <span class=\"mi\">2.40% / <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">64<\/span><\/span> = 0.30%<\/span>, so<\/p>\n<div class=\"math-block\">z = <span class=\"frac\"><span class=\"frac-num\">1.25% - 1.00%<\/span><span class=\"frac-den\">0.30%<\/span><\/span> ≈ 0.83<\/div>\n<p>For a two-tailed test at 5%, the critical values are ±1.96. Since 0.83 is inside that range, we fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>. That doesn't prove the true mean is 1%. It only means the sample isn't strong enough evidence against it. A has the right statistic but the wrong decision. C divides by <span class=\"mi\">n<\/span> instead of <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">n<\/span><\/span><\/span>, which inflates the statistic to 6.67.<\/p>"
+      },
+      {
+        id: 35,
+        ref: 34,
+        category: "Regression & ANOVA",
+        stem: "<p>An analyst regresses a stock's monthly excess return (Y) on the market's monthly excess return (X) using 32 months of data. The sample covariance of X and Y is 0.0024, the standard deviation of X is 0.04, and the standard deviation of Y is 0.08. The two-tailed 5% critical t-value with 30 degrees of freedom is about 2.04. Which statement is most accurate?<\/p>",
+        options: [
+          "The F-statistic is about 39.9, so the slope is significant.",
+          "The t-statistic on the slope is about 6.21, so the slope is significantly different from zero at the 5% level.",
+          "The coefficient of determination is 0.75, so the market explains 75% of the variation in the stock's excess returns."
+        ],
+        correct: 1,
+        explanation: "<p>The correlation is <span class=\"mi\">r = 0.0024/(0.04 × 0.08) = 0.75<\/span>. In a regression with one independent variable, <span class=\"mi\">R<sup>2<\/sup> = r<sup>2<\/sup> = 0.5625<\/span>, so the market explains about 56% of the variation. The slope, which is the stock's beta, is <span class=\"mi\">0.0024/0.04<sup>2<\/sup> = 1.5<\/span>.<\/p>\n<div class=\"math-block\">F = <span class=\"frac\"><span class=\"frac-num\">R<sup>2<\/sup>/k<\/span><span class=\"frac-den\">(1 - R<sup>2<\/sup>)/(n - k - 1)<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.5625<\/span><span class=\"frac-den\">0.4375/30<\/span><\/span> ≈ 38.6<\/div>\n<p>Here <span class=\"mi\">k<\/span> is the number of independent variables (1) and <span class=\"mi\">n<\/span> is the number of observations (32). With one independent variable, <span class=\"mi\">t = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">F<\/span><\/span> ≈ 6.21<\/span>. That's above 2.04, so the slope is significant. A divides by 31 degrees of freedom instead of 30. You lose one degree of freedom for the intercept and one for the slope. C confuses r with <span class=\"mi\">R<sup>2<\/sup><\/span>, a trap that comes up all the time on the exam.<\/p>"
+      },
+      {
+        id: 36,
+        ref: 44,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An endowment must earn at least 4% this year to cover its spending rule, and it wants to minimize the probability of falling short. Returns are approximately normal, and the risk-free rate is 2%.<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Portfolio<\/th><th>Expected return<\/th><th>Standard deviation<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">X<\/td><td>9%<\/td><td>12%<\/td><\/tr><tr><td class=\"row-head\">Y<\/td><td>11%<\/td><td>18%<\/td><\/tr><tr><td class=\"row-head\">Z<\/td><td>7%<\/td><td>8%<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Using Roy's safety-first criterion, which portfolio should it choose?<\/p>",
+        options: [
+          "Portfolio X",
+          "Portfolio Y",
+          "Portfolio Z"
+        ],
+        correct: 0,
+        explanation: "<p>The safety-first ratio is <span class=\"mi\">SFRatio = <span class=\"frac\"><span class=\"frac-num\">E(R<sub>p<\/sub>) - R<sub>L<\/sub><\/span><span class=\"frac-den\">σ<sub>p<\/sub><\/span><\/span><\/span>, where <span class=\"mi\">R<sub>L<\/sub><\/span> is the minimum acceptable return. It measures how many standard deviations the expected return sits above that threshold. With normal returns, the shortfall probability is <span class=\"mi\">N(-SFRatio)<\/span>, so the highest ratio wins. With <span class=\"mi\">R<sub>L<\/sub> = 4%<\/span>, the ratios are 0.417 for X, 0.389 for Y and 0.375 for Z. X wins, with a shortfall probability of about 34%.<\/p>\n<p>Y is the trap of chasing the highest expected return. Z is the trap of using the 2% risk-free rate instead of the threshold, which turns this into a Sharpe ratio and makes Z (0.625) look best.<\/p>"
+      },
+      {
+        id: 37,
+        ref: 54,
+        category: "Time Value of Money",
+        stem: "<p>A non-dividend-paying stock had annual continuously compounded returns of +10%, −20% and +15% over three consecutive years. Its three-year holding period return and equivalent annual discrete compound return are closest to:<\/p>",
+        options: [
+          "5.00% and 1.67%",
+          "5.13% and 1.68%",
+          "1.20% and 0.40%"
+        ],
+        correct: 1,
+        explanation: "<p>Continuously compounded returns are log returns, <span class=\"mi\">r = <span class=\"mtext\">ln<\/span>(P<sub>1<\/sub>/P<sub>0<\/sub>)<\/span>, so they add across periods: <span class=\"mi\">0.10 - 0.20 + 0.15 = 0.05<\/span>. The holding period return is <span class=\"mi\">e<sup>0.05<\/sup> - 1 = 5.13%<\/span>. The annual log return is <span class=\"mi\">0.05/3 = 0.016667<\/span>, which converts to a discrete annual return of <span class=\"mi\">e<sup>0.016667<\/sup> - 1 = 1.68%<\/span>. As a check, <span class=\"mi\">1.0168<sup>3<\/sup> ≈ 1.0513<\/span>.<\/p>\n<p>A stops at the continuously compounded figures and never converts them with the exponential. C multiplies the returns as if they were discrete. Remember that log returns add, while discrete returns multiply.<\/p>"
+      },
+      {
+        id: 38,
+        ref: 64,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>State<\/th><th>Probability<\/th><th>Return on X<\/th><th>Return on Y<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Boom<\/td><td>0.25<\/td><td>20%<\/td><td>15%<\/td><\/tr><tr><td class=\"row-head\">Normal<\/td><td>0.50<\/td><td>10%<\/td><td>10%<\/td><\/tr><tr><td class=\"row-head\">Recession<\/td><td>0.25<\/td><td>−10%<\/td><td>5%<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The covariance (in %²) and the correlation between X and Y are closest to:<\/p>",
+        options: [
+          "Covariance 37.5, correlation 0.32",
+          "Covariance 37.5, correlation 0.97",
+          "Covariance 50.0, correlation 0.98"
+        ],
+        correct: 1,
+        explanation: "<p>Weight every calculation by the state probabilities.<\/p>\n<ul><li>Expected returns are <span class=\"mi\">E(X) = 7.5%<\/span> and <span class=\"mi\">E(Y) = 10%<\/span>.<\/li><li>Covariance is <span class=\"mi\">0.25(12.5)(5) + 0.5(2.5)(0) + 0.25(-17.5)(-5) = 37.5<\/span>.<\/li><li>Variances are 118.75 for X and 12.5 for Y, so the standard deviations are about 10.90% and 3.54%.<\/li><li>Correlation is <span class=\"mi\">37.5 / (10.90 × 3.54) ≈ 0.97<\/span>.<\/li><\/ul>\n<p>A divides the covariance by X's variance, which gives the slope of Y on X (beta), not the correlation. C treats the three states as equally likely, which is a common slip with probability tables.<\/p>"
+      },
+      {
+        id: 39,
+        ref: 74,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An analyst samples 25 monthly returns of a fund whose returns are roughly normal. The sample mean is 8.4%, the sample standard deviation is 6.0%, and the population variance is unknown. The 95% confidence interval for the population mean is closest to:<\/p>",
+        options: [
+          "6.05% to 10.75%",
+          "5.92% to 10.88%",
+          "5.87% to 10.93%"
+        ],
+        correct: 1,
+        explanation: "<p>A confidence interval is the point estimate plus or minus the reliability factor times the standard error. When the population is normal and its variance is unknown, use the t-distribution with <span class=\"mi\">n - 1<\/span> degrees of freedom. That matters most with a small sample like 25.<\/p>\n<ol><li>The standard error is <span class=\"mi\">s/<span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">n<\/span><\/span> = 6.0%/5 = 1.2%<\/span>.<\/li><li>The reliability factor is <span class=\"mi\">t<sub>0.025, 24<\/sub> = 2.064<\/span>.<\/li><li>The interval is <span class=\"mi\">8.4% ± 2.064 × 1.2% = 8.4% ± 2.48%<\/span>, or 5.92% to 10.88%.<\/li><\/ol>\n<p>A uses <span class=\"mi\">z = 1.96<\/span>, which gives ±2.35%. That's only right when the population variance is known, or by convention with large samples, so here it understates the uncertainty. C divides by <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">24<\/span><\/span><\/span> for the standard error, which gives ±2.53%. The <span class=\"mi\">n - 1<\/span> belongs in the sample standard deviation and the degrees of freedom, not in the standard error.<\/p>"
+      },
+      {
+        id: 40,
+        ref: 84,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An analyst covers five companies about to report earnings. Each one independently has a 30% chance of beating the consensus EPS estimate. What's the probability that at least two of the five beat?<\/p>",
+        options: [
+          "30.9%",
+          "47.2%",
+          "83.2%"
+        ],
+        correct: 1,
+        explanation: "<p>Each company is an independent trial with two outcomes and <span class=\"mi\">p = 0.3<\/span>, so the number of beats follows a binomial distribution with <span class=\"mi\">n = 5<\/span>. The probability of exactly <span class=\"mi\">x<\/span> beats is <span class=\"mi\">P(X = x) = <span class=\"binom\">(<\/span><span class=\"frac\"><span class=\"frac-num\">n<\/span><span class=\"frac-den\">x<\/span><\/span><span class=\"binom\">)<\/span>p<sup>x<\/sup>(1-p)<sup>n-x<\/sup><\/span>.<\/p>\n<p>It's quickest to subtract the zero-beat and one-beat cases from 1:<\/p>\n<ul><li><span class=\"mi\">P(X = 0) = 0.7<sup>5<\/sup> = 0.16807<\/span><\/li><li><span class=\"mi\">P(X = 1) = 5 × 0.3 × 0.7<sup>4<\/sup> = 0.36015<\/span><\/li><li><span class=\"mi\">P(X ≥ 2) = 1 - 0.16807 - 0.36015 = 0.4718<\/span>, or about 47.2%<\/li><\/ul>\n<p>A, 30.9%, is the probability of exactly two beats, <span class=\"mi\">10 × 0.3<sup>2<\/sup> × 0.7<sup>3<\/sup><\/span>. C, 83.2%, is the probability of at least one beat. These questions often hinge on a phrase like \"at least,\" \"more than\" or \"exactly,\" so pin down which outcomes it covers before you calculate.<\/p>"
+      },
+      {
+        id: 41,
+        ref: 94,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>A fund posted six annual returns: 8%, −4%, 1%, 12%, −2%, 5%. An investor cares only about returns below a 2% target. Using the sample formula, what is the fund's target downside deviation?<\/p>",
+        options: [
+          "2.97%",
+          "3.26%",
+          "5.15%"
+        ],
+        correct: 1,
+        explanation: "<p>Unlike standard deviation, target downside deviation counts only shortfalls below a specified target, <span class=\"mi\">B<\/span>:<\/p>\n<div class=\"math-block\">s<sub><span class=\"mtext\">target<\/span><\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\"><span class=\"frac\"><span class=\"frac-num\">Σ<sub>R<sub>i<\/sub> &lt; B<\/sub>(R<sub>i<\/sub>-B)<sup>2<\/sup><\/span><span class=\"frac-den\">n-1<\/span><\/span><\/span><\/span><\/div>\n<p>Only three returns contribute to the numerator. Measured in percentage points, their squared shortfalls are:<\/p>\n<ul><li>−4%: <span class=\"mi\">(-4-2)<sup>2<\/sup>=36<\/span><\/li><li>1%: <span class=\"mi\">(1-2)<sup>2<\/sup>=1<\/span><\/li><li>−2%: <span class=\"mi\">(-2-2)<sup>2<\/sup>=16<\/span><\/li><\/ul>\n<p>The sum is 53. The denominator uses the <strong>full sample size minus one<\/strong>, not just the number of below-target observations:<\/p>\n<div class=\"math-block\">s<sub><span class=\"mtext\">target<\/span><\/sub>=<span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">53/5<\/span><\/span>≈3.26%<\/div>\n<p>A divides by 6 rather than 5. C divides by only the number of below-target observations minus one, giving <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">53/2<\/span><\/span><\/span>. Above-target years contribute zero shortfall, but they remain part of the sample.<\/p>"
+      },
+      {
+        id: 42,
+        ref: 104,
+        category: "t-Test for Correlation",
+        stem: "<p>An analyst estimates the sample correlation between monthly changes in a commodity index and a currency's returns over 32 months and gets <span class=\"mi\">r = 0.35<\/span>. She tests <span class=\"mi\">H<sub>0<\/sub>: ρ = 0<\/span> against <span class=\"mi\">H<sub>a<\/sub>: ρ ≠ 0<\/span> at the 5% level. The two-tailed critical t-value at 30 degrees of freedom is 2.042. Which of these gives the right test statistic and conclusion?<\/p>",
+        options: [
+          "<span class=\"mi\">t ≈ 1.92<\/span>, so she fails to reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">t ≈ 2.05<\/span>, so she rejects <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">t ≈ 2.18<\/span>, so she rejects <span class=\"mi\">H<sub>0<\/sub><\/span>."
+        ],
+        correct: 1,
+        explanation: "<p>To test whether a population correlation is zero, use a t-statistic with <span class=\"mi\">n - 2<\/span> degrees of freedom:<\/p>\n<div class=\"math-block\">t = <span class=\"frac\"><span class=\"frac-num\">r<span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">n-2<\/span><\/span><\/span><span class=\"frac-den\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1-r<sup>2<\/sup><\/span><\/span><\/span><\/span><\/div>\n<p>The numerator is <span class=\"mi\">0.35 × <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">30<\/span><\/span> ≈ 0.35 × 5.4772 ≈ 1.9170<\/span>. The denominator is <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1 - 0.1225<\/span><\/span> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">0.8775<\/span><\/span> ≈ 0.93675<\/span>. That gives <span class=\"mi\">t ≈ 2.046<\/span>. Since <span class=\"mi\">2.046 &gt; 2.042<\/span>, she rejects <span class=\"mi\">H<sub>0<\/sub><\/span>, only just: the correlation is significantly different from zero. With a bigger sample, even a modest correlation becomes significant, because <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">n-2<\/span><\/span><\/span> grows with <span class=\"mi\">n<\/span>.<\/p>\n<p>A leaves out the <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1-r<sup>2<\/sup><\/span><\/span><\/span> denominator, which gives <span class=\"mi\">1.92<\/span> and flips the decision. C divides by <span class=\"mi\">1 - r<sup>2<\/sup><\/span> instead of its square root, which gives <span class=\"mi\">2.18<\/span>. C reaches the right conclusion with the wrong statistic, so it isn't the right answer.<\/p>"
+      },
+      {
+        id: 43,
+        ref: 114,
+        category: "Chi-Square Single Variance",
+        stem: "<p>A risk manager wants to know whether a fund's monthly return volatility exceeds the 4% limit in its mandate. A sample of 25 monthly returns has a standard deviation of 5.2%. She tests <span class=\"mi\">H<sub>0<\/sub>: σ<sup>2<\/sup> ≤ (4%)<sup>2<\/sup><\/span> against <span class=\"mi\">H<sub>a<\/sub>: σ<sup>2<\/sup> &gt; (4%)<sup>2<\/sup><\/span> at the 5% significance level. The upper-tail 5% critical value of <span class=\"mi\">χ<sup>2<\/sup><\/span> with 24 degrees of freedom is 36.415. What is the test statistic, and what does she conclude?<\/p>",
+        options: [
+          "<span class=\"mi\">χ<sup>2<\/sup> = 31.20<\/span>, so she fails to reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">χ<sup>2<\/sup> = 40.56<\/span>, so she rejects <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">χ<sup>2<\/sup> = 42.25<\/span>, so she rejects <span class=\"mi\">H<sub>0<\/sub><\/span>."
+        ],
+        correct: 1,
+        explanation: "<p>To test a single population variance, assuming the population is normal, use the chi-square statistic with <span class=\"mi\">n-1<\/span> degrees of freedom:<\/p>\n<div class=\"math-block\">χ<sup>2<\/sup> = <span class=\"frac\"><span class=\"frac-num\">(n-1)s<sup>2<\/sup><\/span><span class=\"frac-den\">σ<sub>0<\/sub><sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">24 × 5.2<sup>2<\/sup><\/span><span class=\"frac-den\">4<sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">648.96<\/span><span class=\"frac-den\">16<\/span><\/span> = 40.56<\/div>\n<p>This is an upper-tail test, because <span class=\"mi\">H<sub>a<\/sub><\/span> says \"greater than.\" Since <span class=\"mi\">40.56 &gt; 36.415<\/span>, she rejects <span class=\"mi\">H<sub>0<\/sub><\/span>: there's significant evidence that volatility is above the 4% limit.<\/p>\n<p>The chi-square distribution can't go below zero and is skewed to the right. That's why a two-tailed test has two different critical values instead of plus and minus the same number. To compare two variances, you'd use the F-test instead, <span class=\"mi\">F = s<sub>1<\/sub><sup>2<\/sup>/s<sub>2<\/sub><sup>2<\/sup><\/span>.<\/p>\n<p>A uses standard deviations instead of variances (<span class=\"mi\">24 × 5.2/4<\/span>), and that flips the conclusion. C uses <span class=\"mi\">n = 25<\/span> instead of <span class=\"mi\">n - 1 = 24<\/span>.<\/p>"
+      },
+      {
+        id: 44,
+        ref: 124,
+        category: "Time Value of Money",
+        stem: "<p>Marta, aged 40, plans to retire in exactly 25 years. She wants to withdraw €60,000 at the <strong>beginning<\/strong> of each year of retirement for 20 years, with the first withdrawal on her retirement date (25 years from today). To fund this, she will make 25 equal annual deposits, with the <strong>first deposit today<\/strong> and the last one a year before she retires. Her account earns 6% a year, compounded annually, and the balance should be zero after the last withdrawal. The annual deposit she needs is closest to:<\/p>",
+        options: [
+          "€11,834",
+          "€12,544",
+          "€13,296"
+        ],
+        correct: 1,
+        explanation: "<p>The trick is to get the timing right on <strong>both<\/strong> cash-flow streams. Draw a timeline and pick one valuation date. The retirement date, <span class=\"mi\">t = 25<\/span>, is the easiest.<\/p>\n<p><strong>Step 1: value the withdrawals at <span class=\"mi\">t = 25<\/span>.<\/strong> The first withdrawal falls <em>on<\/em> <span class=\"mi\">t = 25<\/span>, so the 20 withdrawals are an <strong>annuity due<\/strong> valued at that date:<\/p>\n<div class=\"math-block\">PV<sub>25<\/sub> = 60,000 × <span class=\"frac\"><span class=\"frac-num\">1 - 1.06<sup>-20<\/sup><\/span><span class=\"frac-den\">0.06<\/span><\/span> × 1.06 = 60,000 × 11.4699 × 1.06 ≈ €729,487<\/div>\n<p><strong>Step 2: value the deposits at <span class=\"mi\">t = 25<\/span>.<\/strong> The deposits fall at <span class=\"mi\">t = 0, 1, …, 24<\/span>. That is 25 payments, each made at the <em>start<\/em> of its year, so this is also an annuity due. Its future value at <span class=\"mi\">t = 25<\/span> is the ordinary-annuity FV factor times <span class=\"mi\">1.06<\/span>:<\/p>\n<div class=\"math-block\">FV<sub>25<\/sub> = PMT × <span class=\"frac\"><span class=\"frac-num\">1.06<sup>25<\/sup> - 1<\/span><span class=\"frac-den\">0.06<\/span><\/span> × 1.06 = PMT × 54.8645 × 1.06 = PMT × 58.1564<\/div>\n<p><strong>Step 3: set them equal.<\/strong><\/p>\n<div class=\"math-block\">PMT = <span class=\"frac\"><span class=\"frac-num\">729,487<\/span><span class=\"frac-den\">58.1564<\/span><\/span> ≈ €12,544<\/div>\n<p>(Check: treating both streams as ordinary annuities gives the same answer, <span class=\"mi\">688,195 / 54.8645 ≈ €12,544<\/span>, because shifting <em>both<\/em> streams by one year changes nothing. The mistakes come from shifting only one of them.)<\/p>\n<p>A (€11,834) treats the withdrawals as an ordinary annuity (first withdrawal at <span class=\"mi\">t = 26<\/span>), so the amount needed at retirement is too low (€688,195), but it still treats the deposits as an annuity due. C (€13,296) values the withdrawals correctly as an annuity due but treats the deposits as an ordinary annuity (deposits at <span class=\"mi\">t = 1<\/span> to <span class=\"mi\">25<\/span>), so each deposit gets one year less of growth.<\/p>\n<p>On a calculator: set BGN mode, N = 20, I/Y = 6, PMT = 60,000, FV = 0, then CPT PV = 729,487. Next, in BGN mode, N = 25, I/Y = 6, PV = 0, FV = −729,487, then CPT PMT = 12,544.<\/p>"
+      },
+      {
+        id: 45,
+        ref: 134,
+        category: "Chi-Square Independence",
+        stem: "<p>An analyst classifies 200 equity funds by size and by whether they beat their benchmark over five years:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th><\/th><th>Outperformed<\/th><th>Underperformed<\/th><th>Total<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Small funds<\/td><td>50<\/td><td>50<\/td><td>100<\/td><\/tr><tr><td class=\"row-head\">Large funds<\/td><td>30<\/td><td>70<\/td><td>100<\/td><\/tr><tr><td class=\"row-head\">Total<\/td><td>80<\/td><td>120<\/td><td>200<\/td><\/tr><\/tbody><\/table><\/div>\n<p>She tests whether performance is independent of fund size at the <strong>1% significance level<\/strong>. Critical values of the chi-square distribution at 1% are 6.635 (1 df), 9.210 (2 df) and 11.345 (3 df). The test statistic, its degrees of freedom and the conclusion are:<\/p>",
+        options: [
+          "<span class=\"mi\">χ<sup>2<\/sup> = 8.33<\/span> with 3 df; fail to reject independence.",
+          "<span class=\"mi\">χ<sup>2<\/sup> = 5.00<\/span> with 1 df; fail to reject independence.",
+          "<span class=\"mi\">χ<sup>2<\/sup> = 8.33<\/span> with 1 df; reject independence."
+        ],
+        correct: 2,
+        explanation: "<p>A <strong>chi-square test of independence<\/strong> checks whether two categorical variables are related, using a <strong>contingency table<\/strong> of observed frequencies. It is a nonparametric test. The hypotheses are <span class=\"mi\">H<sub>0<\/sub><\/span>: the variables are independent (fund size has no bearing on performance), <span class=\"mi\">H<sub>a<\/sub><\/span>: they are not independent.<\/p>\n<p><strong>Step 1: expected frequencies.<\/strong> Under independence, each cell's expected count is the row total times the column total divided by the grand total:<\/p>\n<div class=\"math-block\">E<sub>ij<\/sub> = <span class=\"frac\"><span class=\"frac-num\">(<span class=\"mtext\">row <\/span> i <span class=\"mtext\"> total<\/span>) × (<span class=\"mtext\">column <\/span> j <span class=\"mtext\"> total<\/span>)<\/span><span class=\"frac-den\"><span class=\"mtext\">grand total<\/span><\/span><\/span><\/div>\n<p>Small/outperformed: <span class=\"mi\">100 × 80 / 200 = 40<\/span>; small/underperformed: <span class=\"mi\">100 × 120 / 200 = 60<\/span>. The large-fund row has the same totals, so its expected counts are also 40 and 60.<\/p>\n<p><strong>Step 2: test statistic.<\/strong> Sum over <strong>all<\/strong> cells:<\/p>\n<div class=\"math-block\">χ<sup>2<\/sup> = Σ<sub>i,j<\/sub> <span class=\"frac\"><span class=\"frac-num\">(O<sub>ij<\/sub> - E<sub>ij<\/sub>)<sup>2<\/sup><\/span><span class=\"frac-den\">E<sub>ij<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">(50-40)<sup>2<\/sup><\/span><span class=\"frac-den\">40<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">(50-60)<sup>2<\/sup><\/span><span class=\"frac-den\">60<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">(30-40)<sup>2<\/sup><\/span><span class=\"frac-den\">40<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">(70-60)<sup>2<\/sup><\/span><span class=\"frac-den\">60<\/span><\/span> = 2.50 + 1.67 + 2.50 + 1.67 = 8.33<\/div>\n<p><strong>Step 3: degrees of freedom.<\/strong> For a table with <span class=\"mi\">r<\/span> rows and <span class=\"mi\">c<\/span> columns, <span class=\"mi\">df = (r-1)(c-1) = (2-1)(2-1) = 1<\/span>. Once one cell is set, the row and column totals fix the other three.<\/p>\n<p><strong>Step 4: decision.<\/strong> The test is one-tailed (right tail): <span class=\"mi\">8.33 &gt; 6.635<\/span>, so reject <span class=\"mi\">H<sub>0<\/sub><\/span>. Performance and fund size appear related; small funds outperformed more often than independence would predict.<\/p>\n<p>A uses <span class=\"mi\">df = <span class=\"mtext\">cells<\/span> - 1 = 3<\/span>, the rule for a goodness-of-fit test with four categories, not for a contingency table. With the larger critical value of 11.345 it wrongly fails to reject. B sums only the outperformed column (<span class=\"mi\">2.50 + 2.50 = 5.00<\/span>), leaving out half the cells, and 5.00 falls short of 6.635.<\/p>"
+      },
+      {
+        id: 46,
+        ref: 144,
+        category: "F-Test Two Variances",
+        stem: "<p>A risk analyst wants to test whether the monthly returns of Fund X are <strong>more<\/strong> volatile than those of Fund Y. From independent samples drawn from normal populations, Fund X has a sample standard deviation of 6.6% over 31 months and Fund Y has 4.5% over 25 months. She tests <span class=\"mi\">H<sub>0<\/sub>: σ<sub>X<\/sub><sup>2<\/sup> ≤ σ<sub>Y<\/sub><sup>2<\/sup><\/span> against <span class=\"mi\">H<sub>a<\/sub>: σ<sub>X<\/sub><sup>2<\/sup> &gt; σ<sub>Y<\/sub><sup>2<\/sup><\/span> at the 5% significance level. Selected critical values of the F-distribution (numerator df, denominator df):<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Upper-tail area<\/th><th>F(30, 24)<\/th><th>F(24, 30)<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">0.05<\/td><td>1.94<\/td><td>1.89<\/td><\/tr><tr><td class=\"row-head\">0.025<\/td><td>2.21<\/td><td>2.14<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The test statistic and conclusion are:<\/p>",
+        options: [
+          "F ≈ 1.47; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "F ≈ 2.15; reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "F ≈ 2.15; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>, because it is below the critical value of 2.21."
+        ],
+        correct: 1,
+        explanation: "<p>To compare the variances of two normal populations, use the <strong>F-statistic<\/strong>, the ratio of the two sample <strong>variances<\/strong> (not standard deviations):<\/p>\n<div class=\"math-block\">F = <span class=\"frac\"><span class=\"frac-num\">s<sub>X<\/sub><sup>2<\/sup><\/span><span class=\"frac-den\">s<sub>Y<\/sub><sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">6.6<sup>2<\/sup><\/span><span class=\"frac-den\">4.5<sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">43.56<\/span><span class=\"frac-den\">20.25<\/span><\/span> ≈ 2.151<\/div>\n<p>It has <span class=\"mi\">n<sub>X<\/sub> - 1 = 30<\/span> numerator and <span class=\"mi\">n<sub>Y<\/sub> - 1 = 24<\/span> denominator degrees of freedom. Because the alternative is one-sided (\"more volatile\"), the whole 5% goes in the upper tail, so the critical value is <span class=\"mi\">F<sub>0.05<\/sub>(30, 24) = 1.94<\/span>. Since <span class=\"mi\">2.151 &gt; 1.94<\/span>, reject <span class=\"mi\">H<sub>0<\/sub><\/span>: there is evidence at the 5% level that Fund X's returns are more variable. (Conventionally the larger variance goes in the numerator, so only the upper tail is needed; for a two-sided test you would compare with the 0.025 value.)<\/p>\n<p>A divides the standard deviations (<span class=\"mi\">6.6/4.5 = 1.47<\/span>) instead of the variances. C computes F correctly but uses the 0.025 critical value, which belongs to a <strong>two-tailed<\/strong> test at 5%; a one-tailed alternative uses the 0.05 column. Note also that the df order matters: F(24, 30) would apply only if Fund Y's variance were in the numerator.<\/p>"
+      },
+      {
+        id: 47,
+        ref: 154,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>Ewa Lis buys shares of an equity ETF in three monthly purchases. In month 1 she invests €1,200 at a price of €20.00 per share, in month 2 she invests €1,200 at €25.00, and in month 3 she doubles her contribution and invests €2,400 at €40.00. Her average cost per share is <em>closest to<\/em>:<\/p>",
+        options: [
+          "€26.09",
+          "€28.57",
+          "€31.25"
+        ],
+        correct: 1,
+        explanation: "<p>The average cost per share is the total amount invested divided by the total number of shares bought. When the amount invested is the same each period (pure cost averaging), this equals the <strong>harmonic mean<\/strong> of the prices. When the amounts differ, it is a <strong>weighted harmonic mean<\/strong>, with the weights equal to each purchase's share of the total amount invested.<\/p>\n<p>Shares bought: <span class=\"mi\">1,200/20 = 60<\/span>, <span class=\"mi\">1,200/25 = 48<\/span> and <span class=\"mi\">2,400/40 = 60<\/span>, so 168 shares for €4,800.<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Average cost<\/span> = <span class=\"frac\"><span class=\"frac-num\">4,800<\/span><span class=\"frac-den\">168<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\"><span class=\"frac\"><span class=\"frac-num\">0.25<\/span><span class=\"frac-den\">20<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">0.25<\/span><span class=\"frac-den\">25<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">0.50<\/span><span class=\"frac-den\">40<\/span><\/span><\/span><\/span> = €28.57<\/div>\n<p>The weighted harmonic mean is always at most the weighted arithmetic mean of the same prices, because a fixed euro amount buys more shares when the price is low. That is the arithmetic advantage of cost averaging.<\/p>\n<p>A is the <em>unweighted<\/em> harmonic mean, <span class=\"mi\">3/(1/20 + 1/25 + 1/40) = €26.09<\/span>. It would be correct only if all three investments were equal; it ignores that the largest purchase was made at the highest price. C is the arithmetic mean of the prices weighted by the euro amounts, <span class=\"mi\">(0.25 × 20 + 0.25 × 25 + 0.50 × 40) = €31.25<\/span>. It weights by money rather than by shares, so it overstates the price at which most shares were actually acquired. (The simple arithmetic mean of the three prices, €28.33, is not the cost per share either.)<\/p>"
+      },
+      {
+        id: 48,
+        ref: 164,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An investor puts €400,000 of his own money into a portfolio and borrows a further €600,000 at 5% a year, so €1,000,000 is invested. Over the year the portfolio's assets lose 6% before costs. The investor pays the interest on the loan, and the manager charges a fee of 1% of total (gross) assets. The investor's return on his own equity for the year is closest to:<\/p>",
+        options: [
+          "−17.5%",
+          "−23.5%",
+          "−25.0%"
+        ],
+        correct: 2,
+        explanation: "<p>Leverage magnifies returns in both directions, because the borrowed money must be repaid with interest whatever the portfolio earns. Work in euros first, then divide by the investor's equity:<\/p>\n<ul><li>Investment result: <span class=\"mi\">1,000,000 × (-6%) = -€60,000<\/span><\/li><li>Interest on the loan: <span class=\"mi\">600,000 × 5% = €30,000<\/span><\/li><li>Fee on gross assets: <span class=\"mi\">1,000,000 × 1% = €10,000<\/span><\/li><\/ul>\n<div class=\"math-block\">r<sub>equity<\/sub> = <span class=\"frac\"><span class=\"frac-num\">-60,000 - 30,000 - 10,000<\/span><span class=\"frac-den\">400,000<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">-100,000<\/span><span class=\"frac-den\">400,000<\/span><\/span> = -25.0%<\/div>\n<p>The same answer comes from the leveraged-return formula in the Rates and Returns reading, using the portfolio return net of the fee, <span class=\"mi\">r = -6% - 1% = -7%<\/span>, and the ratio of borrowed funds to equity, <span class=\"mi\">V<sub>B<\/sub> / V<sub>E<\/sub> = 600,000 / 400,000 = 1.5<\/span>:<\/p>\n<div class=\"math-block\">r<sub>L<\/sub> = r + <span class=\"frac\"><span class=\"frac-num\">V<sub>B<\/sub><\/span><span class=\"frac-den\">V<sub>E<\/sub><\/span><\/span>(r - r<sub>D<\/sub>) = -7% + 1.5(-7% - 5%) = -7% - 18% = -25.0%<\/div>\n<p>The term <span class=\"mi\">(r - r<sub>D<\/sub>)<\/span> shows why leverage hurts badly here: every borrowed euro lost 7% and also cost 5% in interest, a 12% shortfall on €600,000.<\/p>\n<p>A, −17.5%, forgets the interest on the loan: <span class=\"mi\">(-60,000 - 10,000)/400,000<\/span>. Borrowing is never free; interest is owed whether the portfolio gains or loses.<\/p>\n<p>B, −23.5%, charges the 1% fee on the investor's equity (€4,000) instead of on the €1,000,000 of gross assets the manager actually runs: <span class=\"mi\">(-60,000 - 30,000 - 4,000)/400,000<\/span>.<\/p>"
+      },
+      {
+        id: 49,
+        ref: 169,
+        category: "Time Value of Money",
+        stem: "<p>An investor deposits €10,000 into a savings account that offers a nominal annual interest rate of 8%, compounded quarterly.<\/p>\n<p>What is the effective annual rate (EAR)?<\/p>",
+        options: [
+          "8.00%",
+          "8.24%",
+          "8.30%"
+        ],
+        correct: 1,
+        explanation: "<p>The effective annual rate accounts for compounding within the year.<\/p>\n<div class=\"math-block\">EAR = (1+<span class=\"frac\"><span class=\"frac-num\">r<\/span><span class=\"frac-den\">m<\/span><\/span>)<sup>m<\/sup> - 1<\/div>\n<p>where <span class=\"mi\">r = 8% = 0.08<\/span> and <span class=\"mi\">m = 4<\/span> (quarterly compounding):<\/p>\n<div class=\"math-block\">EAR = (1+<span class=\"frac\"><span class=\"frac-num\">0.08<\/span><span class=\"frac-den\">4<\/span><\/span>)<sup>4<\/sup> - 1 = (1.02)<sup>4<\/sup> - 1 = 1.082432 - 1 = 0.082432 ≈ 8.24%<\/div>\n<p>The €10,000 deposit does not affect the EAR. The EAR is a rate, so it does not depend on the amount invested.<\/p>\n<p>A, 8.00%, is the nominal annual rate. It ignores compounding within the year.<\/p>\n<p>C, 8.30%, is the effective annual rate if the same 8% nominal rate were compounded monthly: <span class=\"mi\">(1 + 0.08/12)<sup>12<\/sup> - 1 ≈ 8.30%<\/span>.<\/p>"
+      },
+      {
+        id: 50,
+        ref: 176,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An analyst models a hedge fund's monthly returns. The population of monthly returns has a mean of 0.8% and a standard deviation of 4.8%. The returns are <strong>not<\/strong> normally distributed (they are skewed with fat tails). The analyst draws a random sample of 64 monthly returns.<\/p>\n<p>The probability that the sample mean monthly return falls between 0.2% and 2.0% is closest to:<\/p>",
+        options: [
+          "14.8%",
+          "36.9%",
+          "81.9%"
+        ],
+        correct: 2,
+        explanation: "<p>The <strong>central limit theorem<\/strong> says that for a random sample of size <span class=\"mi\">n<\/span> from any population with mean <span class=\"mi\">μ<\/span> and finite variance <span class=\"mi\">σ<sup>2<\/sup><\/span>, the distribution of the sample mean <span class=\"mi\"><span class=\"mbar\">X<\/span><\/span> is approximately normal when <span class=\"mi\">n<\/span> is large (as a rule of thumb, <span class=\"mi\">n ≥ 30<\/span>), with mean <span class=\"mi\">μ<\/span> and variance <span class=\"mi\">σ<sup>2<\/sup>/n<\/span>. This holds even though individual returns are skewed and fat-tailed, which is why the non-normality in the stem does not stop us.<\/p>\n<p>The standard deviation of the sample mean is the <strong>standard error<\/strong>:<\/p>\n<div class=\"math-block\">σ<sub><span class=\"mbar\">X<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">σ<\/span><span class=\"frac-den\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">n<\/span><\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">4.8%<\/span><span class=\"frac-den\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">64<\/span><\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">4.8%<\/span><span class=\"frac-den\">8<\/span><\/span> = 0.6%<\/div>\n<p>Standardize each bound by subtracting the mean and dividing by the standard error:<\/p>\n<div class=\"math-block\">z<sub><span class=\"mtext\">low<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">0.2% - 0.8%<\/span><span class=\"frac-den\">0.6%<\/span><\/span> = -1.0    z<sub><span class=\"mtext\">high<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">2.0% - 0.8%<\/span><span class=\"frac-den\">0.6%<\/span><\/span> = +2.0<\/div>\n<div class=\"math-block\">P(-1 ≤ Z ≤ 2) = N(2) - N(-1) = 0.9772 - 0.1587 = 0.8185 ≈ 81.9%<\/div>\n<p>A uses the population standard deviation (4.8%) instead of the standard error. Then <span class=\"mi\">z<sub><span class=\"mtext\">low<\/span><\/sub> = -0.6/4.8 = -0.125<\/span> and <span class=\"mi\">z<sub><span class=\"mtext\">high<\/span><\/sub> = 1.2/4.8 = 0.25<\/span>, so the probability is <span class=\"mi\">N(0.25) - N(-0.125) = 0.5987 - 0.4503 ≈ 14.8%<\/span>. That answers a different question: the probability that a <strong>single<\/strong> month's return falls in the range (and it would also wrongly assume single returns are normal). Averaging 64 months shrinks the dispersion by a factor of <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">64<\/span><\/span> = 8<\/span>.<\/p>\n<p>B uses the correct standard error but forgets to subtract the mean: <span class=\"mi\">z = 0.2/0.6 = 0.33<\/span> and <span class=\"mi\">z = 2.0/0.6 = 3.33<\/span>, giving <span class=\"mi\">N(3.33) - N(0.33) = 0.9996 - 0.6304 ≈ 36.9%<\/span>. Standardizing always measures distance from the mean.<\/p>"
+      },
+      {
+        id: 51,
+        ref: 190,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An analyst wants to know whether hedge fund performance persists. She ranks eight funds by their Sharpe ratio in 2025 (1 = best) and ranks the same funds again by their 2026 Sharpe ratio:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Fund<\/th><th>2025 rank<\/th><th>2026 rank<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">P<\/td><td>1<\/td><td>2<\/td><\/tr><tr><td class=\"row-head\">Q<\/td><td>2<\/td><td>1<\/td><\/tr><tr><td class=\"row-head\">R<\/td><td>3<\/td><td>4<\/td><\/tr><tr><td class=\"row-head\">S<\/td><td>4<\/td><td>3<\/td><\/tr><tr><td class=\"row-head\">T<\/td><td>5<\/td><td>6<\/td><\/tr><tr><td class=\"row-head\">U<\/td><td>6<\/td><td>8<\/td><\/tr><tr><td class=\"row-head\">V<\/td><td>7<\/td><td>5<\/td><\/tr><tr><td class=\"row-head\">W<\/td><td>8<\/td><td>7<\/td><\/tr><\/tbody><\/table><\/div>\n<p>She tests <span class=\"mi\">H<sub>0<\/sub>: ρ<sub>s<\/sub> = 0<\/span> against <span class=\"mi\">H<sub>a<\/sub>: ρ<sub>s<\/sub> ≠ 0<\/span> at the 5% significance level using the t-statistic with <span class=\"mi\">n - 2<\/span> degrees of freedom. The two-tailed 5% critical value for 6 degrees of freedom is 2.447.<\/p>\n<p>Which of the following is closest to the Spearman rank correlation, the test statistic and the correct conclusion?<\/p>",
+        options: [
+          "<span class=\"mi\">r<sub>s<\/sub> ≈ 0.83<\/span>, <span class=\"mi\">t ≈ 2.04<\/span>: fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">r<sub>s<\/sub> ≈ 0.83<\/span>, <span class=\"mi\">t ≈ 3.69<\/span>: reject <span class=\"mi\">H<sub>0<\/sub><\/span>; there is significant evidence of performance persistence.",
+          "<span class=\"mi\">r<sub>s<\/sub> ≈ 0.17<\/span>, <span class=\"mi\">t ≈ 0.41<\/span>: fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>."
+        ],
+        correct: 1,
+        explanation: "<p>The Spearman rank correlation is a <strong>nonparametric<\/strong> measure. It uses only the ranks of the observations, so it does not require the data to be normally distributed and is not distorted by outliers. That makes it a good choice for small samples of fund returns, which are often skewed. It is the ordinary correlation coefficient computed on ranks, and with no tied ranks it simplifies to:<\/p>\n<div class=\"math-block\">r<sub>s<\/sub> = 1 - <span class=\"frac\"><span class=\"frac-num\">6Σ d<sub>i<\/sub><sup>2<\/sup><\/span><span class=\"frac-den\">n(n<sup>2<\/sup> - 1)<\/span><\/span><\/div>\n<p>where <span class=\"mi\">d<sub>i<\/sub><\/span> is the difference between the two ranks of observation <span class=\"mi\">i<\/span>.<\/p>\n<p><strong>Step 1: rank differences.<\/strong> <span class=\"mi\">d = <span class=\"mtext\">2025 rank<\/span> - <span class=\"mtext\">2026 rank<\/span><\/span>: <span class=\"mi\">-1, 1, -1, 1, -1, -2, 2, 1<\/span>. Squared: <span class=\"mi\">1, 1, 1, 1, 1, 4, 4, 1<\/span>, so <span class=\"mi\">Σ d<sub>i<\/sub><sup>2<\/sup> = 14<\/span>.<\/p>\n<p><strong>Step 2: the coefficient.<\/strong> With <span class=\"mi\">n = 8<\/span>, <span class=\"mi\">n(n<sup>2<\/sup> - 1) = 8 × 63 = 504<\/span>:<\/p>\n<div class=\"math-block\">r<sub>s<\/sub> = 1 - <span class=\"frac\"><span class=\"frac-num\">6 × 14<\/span><span class=\"frac-den\">504<\/span><\/span> = 1 - 0.1667 = 0.8333<\/div>\n<p><strong>Step 3: the test statistic.<\/strong> The same t-test used for an ordinary correlation applies:<\/p>\n<div class=\"math-block\">t = <span class=\"frac\"><span class=\"frac-num\">r<sub>s<\/sub><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">n-2<\/span><\/span><\/span><span class=\"frac-den\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1 - r<sub>s<\/sub><sup>2<\/sup><\/span><\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.8333 × <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">6<\/span><\/span><\/span><span class=\"frac-den\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1 - 0.6944<\/span><\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">2.0412<\/span><span class=\"frac-den\">0.5528<\/span><\/span> ≈ 3.69<\/div>\n<p><strong>Step 4: decision.<\/strong> <span class=\"mi\">3.69 &gt; 2.447<\/span>, so reject <span class=\"mi\">H<sub>0<\/sub><\/span>. Funds that ranked well in 2025 tended to rank well in 2026.<\/p>\n<p>A computes <span class=\"mi\">r<sub>s<\/sub><\/span> correctly but leaves out the <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1 - r<sub>s<\/sub><sup>2<\/sup><\/span><\/span><\/span> in the denominator (<span class=\"mi\">0.8333 × <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">6<\/span><\/span> = 2.04<\/span>). Because <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1 - r<sub>s<\/sub><sup>2<\/sup><\/span><\/span> &lt; 1<\/span>, omitting it understates the statistic and leads to the wrong conclusion.<\/p>\n<p>C stops at <span class=\"mi\">6Σ d<sub>i<\/sub><sup>2<\/sup> / [n(n<sup>2<\/sup> - 1)] = 0.1667<\/span> and forgets to subtract it from 1. That fraction measures <em>disagreement<\/em> between the rankings, not correlation.<\/p>"
+      },
+      {
+        id: 52,
+        ref: 197,
+        category: "Chi-Square Single Variance",
+        stem: "<p>A portfolio manager claims her fund's annualized return standard deviation is equal to 12.0%. An analyst collects a random sample of 25 monthly returns (annualized) and finds a sample standard deviation of 15.0%. Assuming fund returns are normally distributed, test the manager's claim at the 5% significance level. Critical values for <span class=\"mi\">df = 24<\/span> at <span class=\"mi\">α = 0.05<\/span>: two-tailed lower 12.401 and upper 39.364, and one-tailed upper 36.415. Based on the data, the analyst should:<\/p>",
+        options: [
+          "Fail to reject the null hypothesis because the test statistic is 30.00, which falls between 12.401 and 39.364.",
+          "Fail to reject the null hypothesis because the test statistic is 37.50, which falls between 12.401 and 39.364.",
+          "Reject the null hypothesis because the test statistic is 37.50, which exceeds 36.415."
+        ],
+        correct: 1,
+        explanation: "<p>To test a hypothesis about a single population variance, assuming the population is normally distributed, use the chi-square statistic with <span class=\"mi\">n - 1<\/span> degrees of freedom.<\/p>\n<p><strong>Step 1: state the hypotheses.<\/strong> The manager claims that the standard deviation is <em>equal to<\/em> 12.0%, so the test is two-tailed:<\/p>\n<ul><li><span class=\"mi\">H<sub>0<\/sub>: σ<sup>2<\/sup> = 0.12<sup>2<\/sup><\/span><\/li><li><span class=\"mi\">H<sub>a<\/sub>: σ<sup>2<\/sup> ≠ 0.12<sup>2<\/sup><\/span><\/li><\/ul>\n<p><strong>Step 2: convert to variances.<\/strong><\/p>\n<div class=\"math-block\">σ<sub>0<\/sub><sup>2<\/sup> = 0.12<sup>2<\/sup> = 0.0144,    s<sup>2<\/sup> = 0.15<sup>2<\/sup> = 0.0225<\/div>\n<p><strong>Step 3: compute the test statistic.<\/strong> With <span class=\"mi\">n = 25<\/span>, <span class=\"mi\">df = n - 1 = 24<\/span>:<\/p>\n<div class=\"math-block\">χ<sup>2<\/sup> = <span class=\"frac\"><span class=\"frac-num\">(n - 1)s<sup>2<\/sup><\/span><span class=\"frac-den\">σ<sub>0<\/sub><sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">24 × 0.0225<\/span><span class=\"frac-den\">0.0144<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.54<\/span><span class=\"frac-den\">0.0144<\/span><\/span> = 37.50<\/div>\n<p><strong>Step 4: make the decision.<\/strong> Because the test is two-tailed, reject <span class=\"mi\">H<sub>0<\/sub><\/span> only if <span class=\"mi\">χ<sup>2<\/sup><\/span> is below 12.401 or above 39.364. Since <span class=\"mi\">12.401 &lt; 37.50 &lt; 39.364<\/span>, fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>. The data do not provide significant evidence against the manager's claim at the 5% level.<\/p>\n<p>The chi-square test of a variance requires the population to be normally distributed. The chi-square distribution is bounded below by zero and is skewed to the right (asymmetric), so the two critical values of a two-tailed test are not symmetric around the distribution's mean, unlike the z- and t-distributions.<\/p>\n<p>A uses standard deviations instead of variances in the formula: <span class=\"mi\">24 × 15 / 12 = 30.00<\/span>. The statistic must use <span class=\"mi\">s<sup>2<\/sup><\/span> and <span class=\"mi\">σ<sub>0<\/sub><sup>2<\/sup><\/span>, which gives 37.50.<\/p>\n<p>C computes the statistic correctly (37.50) but compares it with 36.415, the upper critical value of a one-tailed (upper-tail) test. The claim is \"equal to\", so the test is two-tailed, and the relevant upper critical value is 39.364. Because <span class=\"mi\">37.50 &lt; 39.364<\/span>, <span class=\"mi\">H<sub>0<\/sub><\/span> is not rejected.<\/p>"
+      },
+      {
+        id: 53,
+        ref: 202,
+        category: "Paired Comparisons t-Test",
+        stem: "<p>An analyst compares two equity funds, Fund P and Fund Q, that invest in the same market. Over the same 10 months, Fund P's monthly returns have a mean of 1.55% and a standard deviation of 1.8%, and Fund Q's have a mean of 0.80% and a standard deviation of 1.6%. Because both funds respond to the same monthly market moves, their returns are highly correlated. The analyst computes the monthly difference <span class=\"mi\">d<sub>i<\/sub> = R<sub>P,i<\/sub> - R<sub>Q,i<\/sub><\/span> for each month: the mean difference is 0.75% and the sample standard deviation of the differences is 0.80%. She tests <span class=\"mi\">H<sub>0<\/sub>: μ<sub>d<\/sub> = 0<\/span> against <span class=\"mi\">H<sub>a<\/sub>: μ<sub>d<\/sub> ≠ 0<\/span>. Selected critical values of the t-distribution:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>df<\/th><th>one-tailed 0.05<\/th><th>one-tailed 0.025<\/th><th>one-tailed 0.01<\/th><th>one-tailed 0.005<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">9<\/td><td>1.833<\/td><td>2.262<\/td><td>2.821<\/td><td>3.250<\/td><\/tr><tr><td class=\"row-head\">18<\/td><td>1.734<\/td><td>2.101<\/td><td>2.552<\/td><td>2.878<\/td><\/tr><\/tbody><\/table><\/div>\n<p>The appropriate test statistic and conclusion are closest to:<\/p>",
+        options: [
+          "<span class=\"mi\">t ≈ 0.98<\/span>; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span> at the 5% significance level.",
+          "<span class=\"mi\">t ≈ 2.96<\/span>; reject <span class=\"mi\">H<sub>0<\/sub><\/span> at the 5% significance level but not at the 1% level.",
+          "<span class=\"mi\">t ≈ 2.96<\/span>; reject <span class=\"mi\">H<sub>0<\/sub><\/span> at both the 5% and the 1% significance levels."
+        ],
+        correct: 1,
+        explanation: "<p>When two samples are <strong>dependent<\/strong> (the same months, the same market shocks), the right test is the <em>paired comparisons<\/em> test on the mean of the differences, not the test of a difference between two independent means. Taking differences removes the shared market component, so the differences vary much less than either fund's returns.<\/p>\n<p>The test statistic uses the standard error of the mean difference, with <span class=\"mi\">n - 1 = 9<\/span> degrees of freedom:<\/p>\n<div class=\"math-block\">t = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mbar\">d<\/span> - μ<sub>d0<\/sub><\/span><span class=\"frac-den\">s<sub>d<\/sub> / <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">n<\/span><\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.75 - 0<\/span><span class=\"frac-den\">0.80 / <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">10<\/span><\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.75<\/span><span class=\"frac-den\">0.2530<\/span><\/span> ≈ 2.96<\/div>\n<p>The test is two-tailed, so each tail holds half of the significance level:<\/p>\n<ul><li>5% level: use the 0.025 column, critical value 2.262. Since <span class=\"mi\">2.96 &gt; 2.262<\/span>, reject <span class=\"mi\">H<sub>0<\/sub><\/span>.<\/li><li>1% level: use the 0.005 column, critical value 3.250. Since <span class=\"mi\">2.96 &lt; 3.250<\/span>, fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>.<\/li><\/ul>\n<p>So the mean difference is significant at 5% but not at 1%.<\/p>\n<p>A is wrong because it treats the two return series as independent samples. With equal sample sizes the pooled variance is <span class=\"mi\">(1.8<sup>2<\/sup> + 1.6<sup>2<\/sup>)/2 = 2.90<\/span>, the standard error is <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">2.90 × (1/10 + 1/10)<\/span><\/span> = 0.762<\/span>, and <span class=\"mi\">t = 0.75/0.762 ≈ 0.98<\/span> (df 18). That ignores the strong correlation between the funds and badly overstates the noise in the difference.<\/p>\n<p>C uses the right statistic but the wrong critical value for the 1% test: the 0.01 column (2.821) is for a <em>one-tailed<\/em> 1% test. A two-tailed 1% test needs 0.5% in each tail, so the critical value is 3.250.<\/p>"
+      },
+      {
+        id: 54,
+        ref: 212,
+        category: "Regression & ANOVA",
+        stem: "<p>An analyst regresses a fund's annual return, <span class=\"mi\">Y<\/span> (in %), on GDP growth, <span class=\"mi\">X<\/span> (in %), using <span class=\"mi\">n = 32<\/span> annual observations. The results are:<\/p>\n<ul><li>intercept <span class=\"mi\"><span class=\"mhat\">b<\/span><sub>0<\/sub> = 1.2<\/span> and slope <span class=\"mi\"><span class=\"mhat\">b<\/span><sub>1<\/sub> = 0.8<\/span>;<\/li><li>standard error of the estimate (SEE) <span class=\"mi\">= 2.0<\/span>;<\/li><li>sample mean of <span class=\"mi\">X<\/span>: <span class=\"mi\"><span class=\"mbar\">X<\/span> = 3.0<\/span>; sample variance of <span class=\"mi\">X<\/span>: <span class=\"mi\">s<sub>X<\/sub><sup>2<\/sup> = 4.0<\/span>.<\/li><\/ul>\n<p>The analyst forecasts GDP growth of 5.0% next year. The two-tailed 5% critical <span class=\"mi\">t<\/span>-value with 30 degrees of freedom is 2.042.<\/p>\n<p>The 95% prediction interval for next year's fund return is <em>closest<\/em> to:<\/p>",
+        options: [
+          "0.99% to 9.41%",
+          "1.12% to 9.28%",
+          "1.16% to 9.24%"
+        ],
+        correct: 0,
+        explanation: "<p>A prediction interval for a single new value of <span class=\"mi\">Y<\/span> is wider than SEE alone suggests, because it has two sources of uncertainty: the random error of the new observation, and the error in the estimated coefficients. The second part grows the further the forecast <span class=\"mi\">X<\/span> is from <span class=\"mi\"><span class=\"mbar\">X<\/span><\/span>.<\/p>\n<p>Step 1, point forecast:<\/p>\n<div class=\"math-block\"><span class=\"mhat\">Y<\/span> = 1.2 + 0.8 × 5.0 = 5.2%<\/div>\n<p>Step 2, standard error of the forecast:<\/p>\n<div class=\"math-block\">s<sub>f<\/sub><sup>2<\/sup> = <span class=\"mtext\">SEE<\/span><sup>2<\/sup> [1 + <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">n<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">(X - <span class=\"mbar\">X<\/span>)<sup>2<\/sup><\/span><span class=\"frac-den\">(n-1)  s<sub>X<\/sub><sup>2<\/sup><\/span><\/span>] = 4.0 [1 + <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">32<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">(5-3)<sup>2<\/sup><\/span><span class=\"frac-den\">31 × 4<\/span><\/span>]<\/div>\n<div class=\"math-block\">s<sub>f<\/sub><sup>2<\/sup> = 4.0 × (1 + 0.03125 + 0.03226) = 4.2540,    s<sub>f<\/sub> = 2.0625<\/div>\n<p>Step 3, interval with <span class=\"mi\">n - 2 = 30<\/span> degrees of freedom:<\/p>\n<div class=\"math-block\"><span class=\"mhat\">Y<\/span> ± t<sub>c<\/sub>  s<sub>f<\/sub> = 5.2 ± 2.042 × 2.0625 = 5.2 ± 4.21<\/div>\n<p>This gives 0.99% to 9.41%.<\/p>\n<p>B uses SEE instead of <span class=\"mi\">s<sub>f<\/sub><\/span>: <span class=\"mi\">5.2 ± 2.042 × 2.0 = 5.2 ± 4.08<\/span>, giving 1.12% to 9.28%. That ignores the estimation error in the coefficients, so the interval is too narrow.<\/p>\n<p>C uses the correct <span class=\"mi\">s<sub>f<\/sub><\/span> but the normal critical value 1.96 instead of the <span class=\"mi\">t<\/span>-value: <span class=\"mi\">5.2 ± 1.96 × 2.0625 = 5.2 ± 4.04<\/span>, giving 1.16% to 9.24%. With a sample estimate of the error variance and only 30 degrees of freedom, the <span class=\"mi\">t<\/span>-distribution is required.<\/p>"
+      },
+      {
+        id: 55,
+        ref: 246,
+        category: "Time Value of Money",
+        stem: "<p>At the beginning of each quarter, a saver deposits 1,500 into an account that earns a stated annual rate of 8%, compounded quarterly. The deposits continue for 6 years. The value of the account at the end of the 6 years, one quarter after the last deposit, is closest to:<\/p>",
+        options: [
+          "45,630",
+          "47,480",
+          "46,550"
+        ],
+        correct: 2,
+        explanation: "<p>The deposits are made at the beginning of each quarter, so this is an annuity due. The quarterly rate is 8%/4 = 2%, and there are 6 × 4 = 24 deposits. The future value of an ordinary annuity, valued at the time of the last deposit, is 1,500 × [(1.02^24 − 1) / 0.02] = 45,632.79. Valuing the account one quarter later gives each deposit one extra quarter of interest: 45,632.79 × 1.02 = 46,545.45, closest to 46,550. The value 45,630 is the ordinary-annuity value at the last deposit, and 47,480 compounds that ordinary-annuity value for two extra quarters.<\/p>"
+      },
+      {
+        id: 56,
+        ref: 247,
+        category: "Time Value of Money",
+        stem: "<p>A grant will pay 3,000 at the end of each year for 4 years, with the first payment one year from today. The discount rate is 5% compounded annually. The present value of the grant today is closest to:<\/p>",
+        options: [
+          "10,637",
+          "11,169",
+          "12,000"
+        ],
+        correct: 0,
+        explanation: "<p>The present value of an ordinary annuity is 3,000 × [1 − (1.05)^−4] / 0.05 = 10,637.27, closest to 10,637. The choice 12,000 is the undiscounted sum of the four payments. The choice 11,169 treats the payments as an annuity due by multiplying 10,637.27 by 1.05, but the first payment is one year from today, not today.<\/p>"
+      },
+      {
+        id: 57,
+        ref: 248,
+        category: "Time Value of Money",
+        stem: "<p>An investment grows from 1,000 to 1,082.40 over one year, with interest compounded continuously and no deposits or withdrawals. The stated annual rate with continuous compounding is closest to:<\/p>",
+        options: [
+          "7.92%",
+          "8.24%",
+          "8.00%"
+        ],
+        correct: 0,
+        explanation: "<p>The growth factor is 1,082.40 / 1,000 = 1.08240. With continuous compounding, the stated annual rate is the natural logarithm of the growth factor: ln(1.08240) = 0.0792, or 7.92%. The effective annual rate is 8.24%, which is the growth rate itself, not the continuously compounded stated rate. The choice 8.00% is a rounded stated rate that does not match the logarithm.<\/p>"
+      },
+      {
+        id: 58,
+        ref: 249,
+        category: "Regression & ANOVA",
+        stem: "<p>The correlation between the returns of Fund A and Fund B is 0.60. The standard deviation of Fund A's returns is 10%, and the standard deviation of Fund B's returns is 15%. In the regression of Fund B's returns on Fund A's returns, the slope coefficient is closest to:<\/p>",
+        options: [
+          "0.40",
+          "0.60",
+          "0.90"
+        ],
+        correct: 2,
+        explanation: "<p>The slope in a regression of Y on X is the correlation multiplied by the standard deviation of Y and divided by the standard deviation of X: 0.60 × (15% / 10%) = 0.90. The choice 0.60 is the correlation itself. The choice 0.40 reverses the standard deviations: 0.60 × (10% / 15%) = 0.40.<\/p>"
+      },
+      {
+        id: 60,
+        ref: 251,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>Ten funds have returns, ranked from lowest to highest, of −4%, −1%, 0%, 2%, 3%, 5%, 6%, 8%, 9%, and 12%. Using the position (n + 1) × y / 100 for the yth percentile, the 40th percentile is closest to:<\/p>",
+        options: [
+          "2%",
+          "3%",
+          "5%"
+        ],
+        correct: 0,
+        explanation: "<p>The position of the 40th percentile is (10 + 1) × 40 / 100 = 4.4. The fourth ranked return is 2% and the fifth is 3%. Interpolating gives 2% + 0.4 × (3% − 2%) = 2.4%, which is closest to 2%. The fifth return, 3%, is not the interpolated percentile, and 5% is the sixth return.<\/p>"
+      },
+      {
+        id: 61,
+        ref: 252,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>A unimodal distribution of monthly returns has a long left tail. Compared with its median, the mean of this distribution is most likely:<\/p>",
+        options: [
+          "equal to the median.",
+          "greater than the median.",
+          "less than the median."
+        ],
+        correct: 2,
+        explanation: "<p>A long left tail indicates negative skewness. In a negatively skewed unimodal distribution, the mean is pulled toward the left tail and is less than the median. The mean equals the median in a symmetric distribution, and it is greater than the median when skewness is positive.<\/p>"
+      },
+      {
+        id: 62,
+        ref: 253,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>A regulator tests whether a fund's reported volatility equals its stated target. The reported volatility does equal the target, but the test rejects that equality. The test has most likely produced:<\/p>",
+        options: [
+          "a Type II error.",
+          "a correct rejection.",
+          "a Type I error."
+        ],
+        correct: 2,
+        explanation: "<p>Rejecting a true null hypothesis is a Type I error. Here the null hypothesis, that reported volatility equals the target, is true, and the test rejects it. A Type II error is failing to reject a false null hypothesis.<\/p>"
+      },
+      {
+        id: 63,
+        ref: 254,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>An analyst finds that monthly returns on two bond funds move closely together, and the correlation is 0.88. A colleague says the correlation proves that one fund's return causes the other's return. The colleague is most likely:<\/p>",
+        options: [
+          "correct, because a high correlation establishes causation.",
+          "incorrect, because correlation describes linear association and does not by itself establish causation.",
+          "incorrect, because a correlation of 0.88 indicates a weak association."
+        ],
+        correct: 1,
+        explanation: "<p>A correlation of 0.88 indicates a strong positive linear association. Correlation does not by itself establish that one variable causes the other.<\/p>"
+      },
+      {
+        id: 64,
+        ref: 255,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>A simple linear regression of fund returns on a market index has R-squared of 0.36. Which interpretation is most appropriate?<\/p>",
+        options: [
+          "The slope of the regression is 0.36.",
+          "The correlation between the fund and the index is 0.36.",
+          "About 36% of the variation in the fund's returns is explained by the market index."
+        ],
+        correct: 2,
+        explanation: "<p>R-squared is the proportion of variation in the dependent variable explained by the independent variable. In a simple regression it is the square of the correlation, so the correlation is not 0.36. It is not the slope.<\/p>"
+      },
+      {
+        id: 65,
+        ref: 256,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>Two analysts estimate the same population mean. They use random samples from the same population, but the second analyst's sample is four times as large as the first. The standard error of the sample mean for the larger sample is most likely:<\/p>",
+        options: [
+          "one quarter of the standard error for the smaller sample.",
+          "one half of the standard error for the smaller sample.",
+          "the same as the standard error for the smaller sample."
+        ],
+        correct: 1,
+        explanation: "<p>The standard error of the sample mean falls with the square root of the sample size. If the sample size is multiplied by four, the square root of the sample size doubles, so the standard error is halved, not reduced to one quarter and not left unchanged.<\/p>"
+      },
+      {
+        id: 66,
+        ref: 257,
+        category: "Simulation",
+        stem: "<p>An analyst estimates a portfolio's possible future losses by replaying the actual sequence of market returns from the past ten years, without assuming a probability distribution for those returns. This approach is best described as:<\/p>",
+        options: [
+          "historical simulation.",
+          "Monte Carlo simulation.",
+          "a single scenario stress test."
+        ],
+        correct: 0,
+        explanation: "<p>Historical simulation uses observed past returns to represent possible outcomes and does not require a specified probability distribution. Monte Carlo simulation draws random samples from assumed distributions. A single scenario stress test examines one specified adverse case rather than a distribution of past outcomes.<\/p>"
+      },
+      {
+        id: 67,
+        ref: 258,
+        category: "Regression & ANOVA",
+        stem: "<p>Compared with a simple linear regression fitted to the same data, a highly flexible machine-learning model is most likely to:<\/p>",
+        options: [
+          "fit the training data less closely and generalize better.",
+          "eliminate the need to separate training data from evaluation data.",
+          "fit the training data more closely but risk fitting noise that does not persist out of sample."
+        ],
+        correct: 2,
+        explanation: "<p>A flexible model can fit training data very closely, including noise, and then perform poorly on new data. That risk is overfitting. Flexibility does not generally reduce the training fit, and evaluation on data not used for fitting remains necessary.<\/p>"
+      },
+      {
+        id: 68,
+        ref: 317,
+        category: "Returns, Statistics & Risk Measures",
+        stem: "<p>Monthly returns on a portfolio were 2%, −1%, 4%, −3%, 1%, and 0%. The target return is 1%. An analyst wants the sample target semideviation of these monthly returns. The result is closest to:<\/p>",
+        options: [
+          "1.87%",
+          "2.05%",
+          "2.29%"
+        ],
+        correct: 1,
+        explanation: "<p>Returns below the 1% target are −1%, −3%, and 0%. Their squared deviations from the target are (−1 − 1)^2 = 4, (−3 − 1)^2 = 16, and (0 − 1)^2 = 1, a sum of 21. The sample target semideviation divides by n − 1 = 5: sqrt(21/5) = sqrt(4.2) = 2.05%. Dividing by n = 6 gives sqrt(21/6) = 1.87%. Dividing by 4 gives sqrt(21/4) = 2.29%.<\/p>"
+      },
+      {
+        id: 69,
+        ref: 326,
+        category: "Regression & ANOVA",
+        stem: "<p>An equity analyst models a software company's annual operating revenue, <span class=\"mi\">Y<sub>t<\/sub><\/span> (in $ millions), over time <span class=\"mi\">t<\/span> (in years, where <span class=\"mi\">t = 1, 2, …, 12<\/span>) using a log-lin simple linear regression:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">ln<\/span>(Y<sub>t<\/sub>) = 3.80 + 0.080 t<\/div>\n<p>Using this estimated regression equation, the analyst's point forecast for operating revenue in Year 15 (<span class=\"mi\">t = 15<\/span>) and the exact implied annual compound growth rate of revenue are <em>closest<\/em> to:<\/p>",
+        options: [
+          "Forecast revenue of $141.80 million and an implied annual compound growth rate of 8.00%.",
+          "Forecast revenue of $148.41 million and an implied annual compound growth rate of 8.00%.",
+          "Forecast revenue of $148.41 million and an implied annual compound growth rate of 8.33%."
+        ],
+        correct: 2,
+        explanation: "<p>In CFA Level I Quantitative Methods, a <strong>log-lin model<\/strong> transforms only the dependent variable using the natural logarithm while keeping the independent variable linear: <span class=\"mi\"><span class=\"mtext\">ln<\/span>(Y<sub>t<\/sub>) = b<sub>0<\/sub> + b<sub>1<\/sub> X<sub>t<\/sub> + ε<sub>t<\/sub><\/span>. This functional form is widely used to model variables that grow at a constant <em>exponential<\/em> (continuously compounded) rate over time, because taking the natural log turns an exponential growth curve into a straight line.<\/p>\n<p><strong>Step 1: Compute the point forecast for Year 15 (<span class=\"mi\">t = 15<\/span>).<\/strong> First substitute <span class=\"mi\">t = 15<\/span> into the regression equation to get the predicted <em>natural log<\/em> of revenue:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">ln<\/span>(<span class=\"mhat\">Y<\/span><sub>15<\/sub>) = 3.80 + 0.080(15) = 3.80 + 1.20 = 5.00<\/div>\n<p>Because the left-hand side is <span class=\"mi\"><span class=\"mtext\">ln<\/span>(<span class=\"mhat\">Y<\/span><sub>15<\/sub>)<\/span>, convert back to dollars by taking the exponential (antilog base <span class=\"mi\">e<\/span>):<\/p>\n<div class=\"math-block\"><span class=\"mhat\">Y<\/span><sub>15<\/sub> = e<sup>5.00<\/sup> ≈ 148.4132 ≈ $148.41<span class=\"mtext\"> million<\/span><\/div>\n<p><strong>Step 2: Find the exact implied annual compound growth rate.<\/strong> Compare the predicted revenue in any year <span class=\"mi\">t + 1<\/span> with year <span class=\"mi\">t<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\"><span class=\"mhat\">Y<\/span><sub>t+1<\/sub><\/span><span class=\"frac-den\"><span class=\"mhat\">Y<\/span><sub>t<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">e<sup>b<sub>0<\/sub> + b<sub>1<\/sub>(t+1)<\/sup><\/span><span class=\"frac-den\">e<sup>b<sub>0<\/sub> + b<sub>1<\/sub> t<\/sup><\/span><\/span> = e<sup>b<sub>1<\/sub><\/sup><\/div>\n<p>Thus, the exact discrete annual compound growth rate is:<\/p>\n<div class=\"math-block\">g = e<sup>b<sub>1<\/sub><\/sup> - 1 = e<sup>0.080<\/sup> - 1 ≈ 1.083287 - 1 = 0.083287 = 8.33%<\/div>\n<p>The slope coefficient <span class=\"mi\">b<sub>1<\/sub> = 0.080<\/span> is the <em>continuously compounded<\/em> (instantaneous) annual growth rate; for small values it is a close approximation to the discrete rate, but the exact annual compound rate is always <span class=\"mi\">e<sup>b<sub>1<\/sub><\/sup> - 1 = 8.33%<\/span>, making <strong>C<\/strong> correct.<\/p>\n<p>Option B gets the Year 15 forecast right (<span class=\"mi\">e<sup>5.00<\/sup> = $148.41<\/span> million) but mistakes the continuous rate <span class=\"mi\">b<sub>1<\/sub> = 8.00%<\/span> for the exact discrete annual compound growth rate. Option A makes that same mistake <em>and<\/em> carries it into the forecast by exponentiating only the intercept (<span class=\"mi\">e<sup>3.80<\/sup> ≈ $44.70<\/span> million) and compounding discretely at <span class=\"mi\">8.00%<\/span> per year: <span class=\"mi\">44.7012 × (1.08)<sup>15<\/sup> ≈ $141.80<\/span> million, which understates the exponential forecast from the log-lin model.<\/p>"
+      },
+      {
+        id: 70,
+        ref: 336,
+        category: "Regression & ANOVA",
+        stem: "<p>An analyst estimates a simple linear regression of a manufacturing sector ETF's annual excess return (<span class=\"mi\">Y<\/span>, measured in percentage points) on an industrial production surprise index (<span class=\"mi\">X<\/span>) using <span class=\"mi\">n = 26<\/span> annual observations. The regression yields a total sum of squares (<span class=\"mi\"><span class=\"mtext\">SST<\/span><\/span>) of <span class=\"mi\">480.0<\/span> and a coefficient of determination (<span class=\"mi\">R<sup>2<\/sup><\/span>) of <span class=\"mi\">0.40<\/span>.<\/p>\n<p>Based on this output, the regression's <span class=\"mi\">F<\/span>-statistic and standard error of the estimate (<span class=\"mi\">s<sub>e<\/sub><\/span>) are <em>closest<\/em> to:<\/p>",
+        options: [
+          "<span class=\"mi\">F = 16.00<\/span> and <span class=\"mi\">s<sub>e<\/sub> = 3.46<\/span>.",
+          "<span class=\"mi\">F = 16.67<\/span> and <span class=\"mi\">s<sub>e<\/sub> = 3.39<\/span>.",
+          "<span class=\"mi\">F = 36.00<\/span> and <span class=\"mi\">s<sub>e<\/sub> = 2.83<\/span>."
+        ],
+        correct: 0,
+        explanation: "<p>In a simple linear regression (<span class=\"mi\">Y<sub>i<\/sub> = b<sub>0<\/sub> + b<sub>1<\/sub> X<sub>i<\/sub> + ε<sub>i<\/sub><\/span>), the analysis of variance (ANOVA) decomposes total variation in the dependent variable (<span class=\"mi\"><span class=\"mtext\">SST<\/span><\/span>) into variation explained by the regression (<span class=\"mi\"><span class=\"mtext\">SSR<\/span><\/span>) and unexplained residual variation (<span class=\"mi\"><span class=\"mtext\">SSE<\/span><\/span>):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">SST<\/span> = <span class=\"mtext\">SSR<\/span> + <span class=\"mtext\">SSE<\/span><\/div>\n<p>Because the coefficient of determination <span class=\"mi\">R<sup>2<\/sup><\/span> is the fraction of total variation explained by the regression (<span class=\"mi\">R<sup>2<\/sup> = <span class=\"mtext\">SSR<\/span> / <span class=\"mtext\">SST<\/span><\/span>), we can recover both <span class=\"mi\"><span class=\"mtext\">SSR<\/span><\/span> and <span class=\"mi\"><span class=\"mtext\">SSE<\/span><\/span> directly:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">SSR<\/span> = R<sup>2<\/sup> × <span class=\"mtext\">SST<\/span> = 0.40 × 480.0 = 192.0<\/div>\n<div class=\"math-block\"><span class=\"mtext\">SSE<\/span> = (1 - R<sup>2<\/sup>) × <span class=\"mtext\">SST<\/span> = 0.60 × 480.0 = 288.0<\/div>\n<p><strong>Step 1: Compute degrees of freedom and mean squares.<\/strong> A simple linear regression has <span class=\"mi\">k = 1<\/span> independent variable (so regression degrees of freedom <span class=\"mi\">df<sub>R<\/sub> = 1<\/span>) and estimates two parameters (intercept <span class=\"mi\">b<sub>0<\/sub><\/span> and slope <span class=\"mi\">b<sub>1<\/sub><\/span>), leaving residual degrees of freedom <span class=\"mi\">df<sub>E<\/sub> = n - 2 = 26 - 2 = 24<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">MSR<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">SSR<\/span><\/span><span class=\"frac-den\">1<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">192.0<\/span><span class=\"frac-den\">1<\/span><\/span> = 192.0<\/div>\n<div class=\"math-block\"><span class=\"mtext\">MSE<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">SSE<\/span><\/span><span class=\"frac-den\">n - 2<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">288.0<\/span><span class=\"frac-den\">24<\/span><\/span> = 12.0<\/div>\n<p><strong>Step 2: Compute the <span class=\"mi\">F<\/span>-statistic and standard error of the estimate (<span class=\"mi\">s<sub>e<\/sub><\/span>).<\/strong> The <span class=\"mi\">F<\/span>-statistic tests whether the regression as a whole (and, in simple linear regression, the slope <span class=\"mi\">b<sub>1<\/sub><\/span>) is statistically significant by taking the ratio of explained variance per degree of freedom to unexplained variance per degree of freedom. The standard error of the estimate (<span class=\"mi\">s<sub>e<\/sub><\/span>) is the square root of <span class=\"mi\"><span class=\"mtext\">MSE<\/span><\/span> and measures the typical size of the regression residuals in the same units as <span class=\"mi\">Y<\/span>:<\/p>\n<div class=\"math-block\">F = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">MSR<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">MSE<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">192.0<\/span><span class=\"frac-den\">12.0<\/span><\/span> = 16.00<\/div>\n<div class=\"math-block\">s<sub>e<\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\"><span class=\"mtext\">MSE<\/span><\/span><\/span> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">12.0<\/span><\/span> ≈ 3.46<\/div>\n<p>(As a quick cross-check in simple linear regression, <span class=\"mi\">F = <span class=\"frac\"><span class=\"frac-num\">R<sup>2<\/sup><\/span><span class=\"frac-den\">1 - R<sup>2<\/sup><\/span><\/span> × (n - 2) = <span class=\"frac\"><span class=\"frac-num\">0.40<\/span><span class=\"frac-den\">0.60<\/span><\/span> × 24 = 16.00<\/span>, and <span class=\"mi\">|t<sub>b<sub>1<\/sub><\/sub>| = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">F<\/span><\/span> = 4.00<\/span>.)<\/p>\n<p>Option B uses <span class=\"mi\">n - 1 = 25<\/span> degrees of freedom instead of <span class=\"mi\">n - 2 = 24<\/span>, a common mistake from univariate sample variance that forgets simple linear regression estimates <em>two<\/em> parameters (<span class=\"mi\">b<sub>0<\/sub><\/span> and <span class=\"mi\">b<sub>1<\/sub><\/span>): <span class=\"mi\"><span class=\"mtext\">MSE<\/span> = 288.0 / 25 = 11.52<\/span>, yielding <span class=\"mi\">s<sub>e<\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">11.52<\/span><\/span> ≈ 3.39<\/span> and <span class=\"mi\">F = 192.0 / 11.52 = 16.67<\/span>.<\/p>\n<p>Option C swaps <span class=\"mi\"><span class=\"mtext\">SSR<\/span><\/span> and <span class=\"mi\"><span class=\"mtext\">SSE<\/span><\/span>—treating <span class=\"mi\">0.40 × 480.0 = 192.0<\/span> as the unexplained error and <span class=\"mi\">288.0<\/span> as the explained variation—which gives <span class=\"mi\"><span class=\"mtext\">MSE<\/span> = 192.0 / 24 = 8.00<\/span>, <span class=\"mi\">s<sub>e<\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">8.00<\/span><\/span> ≈ 2.83<\/span>, and <span class=\"mi\">F = 288.0 / 8.00 = 36.00<\/span>.<\/p>"
+      },
+      {
+        id: 71,
+        ref: 345,
+        category: "Pooled Two-Sample t-Test",
+        stem: "<p>An analyst tests whether emerging-market funds outperform developed-market funds (<span class=\"mi\">H<sub>a<\/sub>: μ<sub>1<\/sub> - μ<sub>2<\/sub> &gt; 0<\/span>) using independent samples with equal population variances:<\/p>\n<ul><li>Emerging (Group 1): <span class=\"mi\">n<sub>1<\/sub> = 16<\/span>, <span class=\"mi\"><span class=\"mbar\">X<\/span><sub>1<\/sub> = 14.0%<\/span>, <span class=\"mi\">s<sub>1<\/sub> = 4.0%<\/span><\/li><li>Developed (Group 2): <span class=\"mi\">n<sub>2<\/sub> = 11<\/span>, <span class=\"mi\"><span class=\"mbar\">X<\/span><sub>2<\/sub> = 10.0%<\/span>, <span class=\"mi\">s<sub>2<\/sub> = 6.0%<\/span><\/li><\/ul>\n<p>At <span class=\"mi\">α = 0.05<\/span> (for df = 25: one-tailed <span class=\"mi\">t<sub>0.05<\/sub> = 1.708<\/span>; two-tailed <span class=\"mi\">t<sub>0.025<\/sub> = 2.060<\/span>), what are the test statistic and conclusion?<\/p>",
+        options: [
+          "<span class=\"mi\">t = 2.08<\/span>; reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">t = 1.93<\/span>; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">t = 2.08<\/span>; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>."
+        ],
+        correct: 0,
+        explanation: "<p>\"Outperform\" makes the alternative directional, so the test is upper one-tailed: <span class=\"mi\">H<sub>0<\/sub>: μ<sub>1<\/sub> - μ<sub>2<\/sub> ≤ 0<\/span> versus <span class=\"mi\">H<sub>a<\/sub>: μ<sub>1<\/sub> - μ<sub>2<\/sub> &gt; 0<\/span>. The samples are independent and the population variances are assumed equal, so the pooled <span class=\"mi\">t<\/span>-test is used, with <span class=\"mi\">df = 16 + 11 - 2 = 25<\/span>.<\/p>\n<div class=\"math-block\">s<sub>p<\/sub><sup>2<\/sup> = <span class=\"frac\"><span class=\"frac-num\">(n<sub>1<\/sub> - 1)s<sub>1<\/sub><sup>2<\/sup> + (n<sub>2<\/sub> - 1)s<sub>2<\/sub><sup>2<\/sup><\/span><span class=\"frac-den\">n<sub>1<\/sub> + n<sub>2<\/sub> - 2<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">(15)(4.0<sup>2<\/sup>) + (10)(6.0<sup>2<\/sup>)<\/span><span class=\"frac-den\">25<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">240 + 360<\/span><span class=\"frac-den\">25<\/span><\/span> = 24.0%<sup>2<\/sup><\/div>\n<div class=\"math-block\">s<sub><span class=\"mbar\">X<\/span><sub>1<\/sub> - <span class=\"mbar\">X<\/span><sub>2<\/sub><\/sub> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\"><span class=\"frac\"><span class=\"frac-num\">24.0<\/span><span class=\"frac-den\">16<\/span><\/span> + <span class=\"frac\"><span class=\"frac-num\">24.0<\/span><span class=\"frac-den\">11<\/span><\/span><\/span><\/span> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">1.5000 + 2.1818<\/span><\/span> = <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">3.6818<\/span><\/span> = 1.9188%<\/div>\n<div class=\"math-block\">t = <span class=\"frac\"><span class=\"frac-num\">14.0% - 10.0%<\/span><span class=\"frac-den\">1.9188%<\/span><\/span> = 2.08<\/div>\n<p>Reject <span class=\"mi\">H<sub>0<\/sub><\/span> if <span class=\"mi\">t &gt; 1.708<\/span>. Because <span class=\"mi\">2.08 &gt; 1.708<\/span>, the analyst rejects <span class=\"mi\">H<sub>0<\/sub><\/span> and concludes that emerging-market funds have a higher mean return.<\/p>\n<ul><li>B uses the unpooled standard error, <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">16/16 + 36/11<\/span><\/span> = 2.0674%<\/span>, giving <span class=\"mi\">t = 4.0 / 2.0674 = 1.93<\/span>. That formula is for unequal population variances, which the question rules out.<\/li><li>C computes the pooled statistic correctly but compares it with the two-tailed critical value 2.060. Because the alternative is one-sided, the critical value is 1.708, and 2.08 exceeds it.<\/li><\/ul>"
+      },
+      {
+        id: 72,
+        ref: 361,
+        category: "Regression & ANOVA",
+        stem: "<p>An analyst runs a simple linear regression of quarterly sales growth (<span class=\"mi\">Y<\/span>) on consumer confidence changes (<span class=\"mi\">X<\/span>) over 32 quarters (<span class=\"mi\">n = 32<\/span>). The estimated slope is <span class=\"mi\"><span class=\"mhat\">b<\/span><sub>1<\/sub> = 0.45<\/span> with a standard error of <span class=\"mi\">s<sub><span class=\"mhat\">b<\/span><sub>1<\/sub><\/sub> = 0.15<\/span>.<\/p>\n<p>Testing <span class=\"mi\">H<sub>0<\/sub>: B<sub>1<\/sub> = 0<\/span> versus <span class=\"mi\">H<sub>a<\/sub>: B<sub>1<\/sub> ≠ 0<\/span> at <span class=\"mi\">α = 0.05<\/span> (two-tailed <span class=\"mi\">t<sub>0.025, 30<\/sub> = 2.042<\/span>), what are the test statistic and conclusion?<\/p>",
+        options: [
+          "<span class=\"mi\">t = 3.00<\/span>; reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">t = 3.00<\/span>; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>.",
+          "<span class=\"mi\">t = 0.33<\/span>; fail to reject <span class=\"mi\">H<sub>0<\/sub><\/span>."
+        ],
+        correct: 0,
+        explanation: "<p>In a simple linear regression, the hypothesis that the slope equals a hypothesized value <span class=\"mi\">B<sub>1<\/sub><\/span> is tested with<\/p>\n<div class=\"math-block\">t = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mhat\">b<\/span><sub>1<\/sub> - B<sub>1<\/sub><\/span><span class=\"frac-den\">s<sub><span class=\"mhat\">b<\/span><sub>1<\/sub><\/sub><\/span><\/span><\/div>\n<p>which has <span class=\"mi\">n - 2<\/span> degrees of freedom. Here <span class=\"mi\">df = 32 - 2 = 30<\/span>, and the hypothesized slope is zero:<\/p>\n<div class=\"math-block\">t = <span class=\"frac\"><span class=\"frac-num\">0.45 - 0<\/span><span class=\"frac-den\">0.15<\/span><\/span> = 3.00<\/div>\n<p>Reject <span class=\"mi\">H<sub>0<\/sub><\/span> if <span class=\"mi\">|t| &gt; 2.042<\/span>. Because <span class=\"mi\">3.00 &gt; 2.042<\/span>, the analyst rejects <span class=\"mi\">H<sub>0<\/sub><\/span> and concludes that the slope is significantly different from zero.<\/p>\n<ul><li>B computes <span class=\"mi\">t = 3.00<\/span> correctly but fails to reject <span class=\"mi\">H<sub>0<\/sub><\/span>. The statistic exceeds the critical value.<\/li><li>C inverts the ratio: <span class=\"mi\">0.15 / 0.45 = 0.33<\/span>.<\/li><\/ul>"
+      },
+      {
+        id: 73,
+        ref: 371,
+        category: "Simulation",
+        stem: "<p>Which of the following best summarizes the main idea behind using the Cholesky decomposition in a simulation process?<\/p>",
+        options: [
+          "Correlated random normal variables can be obtained from simple random normal variables through applying a mathematical technique.",
+          "Excess noise from the input data can be eliminated, leading to stronger results.",
+          "More efficient simulations can be conducted by being more strategic on how random scenarios are generated."
+        ],
+        correct: 0,
+        explanation: "<p>The Cholesky decomposition factors a covariance or correlation matrix into a lower triangular matrix and its transpose:<\/p>\n<div class=\"math-block\">Σ = LL<sup>T<\/sup><\/div>\n<p>Drawing a vector <span class=\"mi\">z<\/span> of independent standard normal random variables and computing <span class=\"mi\">Lz<\/span> gives correlated normal variables with covariance <span class=\"mi\">Σ<\/span>. This is how a simulation generates several correlated series, such as the returns of multiple assets, from simple independent draws.<\/p>\n<ul><li>B describes noise removal or data cleaning. The Cholesky decomposition does not remove noise; it imposes the desired correlation structure on the random draws.<\/li><li>C describes variance-reduction or sampling techniques, such as stratified sampling or antithetic sampling, which choose scenarios more strategically to make a simulation more efficient. Cholesky's purpose is to create correlated variables.<\/li><\/ul>"
+      },
+      {
+        id: 74,
+        ref: 372,
+        category: "Simulation",
+        stem: "<p>Relative to analytical methods, a limitation of Monte Carlo simulation is the:<\/p>",
+        options: [
+          "inability to perform \"what if\" analysis.",
+          "requirement of needing historical data.",
+          "lower precision in specifying cause-and-effect relationships."
+        ],
+        correct: 2,
+        explanation: "<p>Monte Carlo simulation estimates a distribution of outcomes by generating many random trials. The results are statistical estimates rather than exact solutions, and they give less insight into cause-and-effect relationships than analytical methods, which express those relationships directly in formulas.<\/p>\n<ul><li>A is incorrect because Monte Carlo simulation is well suited to \"what if\" analysis: the analyst changes the inputs or assumptions and reruns the simulation to see how the distribution of outcomes changes.<\/li><li>B is incorrect because Monte Carlo simulation can draw values from assumed distributions and parameters. It is historical simulation that requires historical data.<\/li><\/ul>"
+      },
+      {
+        id: 75,
+        ref: 373,
+        category: "Simulation",
+        stem: "<p>A typical implicit assumption when conducting a Monte Carlo simulation to produce a risk-neutral valuation of a contingent claim is that:<\/p>",
+        options: [
+          "the underlying security has zero drift.",
+          "each generated path is equally probable.",
+          "the calculated value of the contingent claim increases as volatility increases."
+        ],
+        correct: 1,
+        explanation: "<p>Under risk-neutral valuation, the simulation generates paths of the underlying security under the risk-neutral probability measure. Each generated path is treated as equally probable. The payoff on each path is calculated, those payoffs are discounted at the risk-free rate, and the average of the discounted payoffs is the estimated value of the contingent claim.<\/p>\n<ul><li>A is incorrect because under risk-neutral valuation the underlying security drifts at the risk-free rate (adjusted for any income, such as dividends), not necessarily at zero.<\/li><li>C describes a property of plain vanilla options, whose values generally increase with volatility. It is a result of the valuation, not an assumption of the simulation, and it does not hold for every contingent claim.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnFormulas = document.getElementById("btn-formulas");
+    const btnCloseFormulas = document.getElementById("btn-close-formulas");
+    const elFormulaModal = document.getElementById("formula-modal");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "02-quantitative-methods.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+    btnFormulas.addEventListener("click", () => elFormulaModal.classList.remove("hidden"));
+    btnCloseFormulas.addEventListener("click", () => elFormulaModal.classList.add("hidden"));
+    elFormulaModal.addEventListener("click", (e) => {
+      if (e.target === elFormulaModal) elFormulaModal.classList.add("hidden");
+    });
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elFormulaModal.classList.contains("hidden")) {
+        if (e.key === "Escape") elFormulaModal.classList.add("hidden");
+        return;
+      }
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">The replacement questions taken from saequus/cfa-level1-eval v1.1.0 are AI-written and were reviewed by the owner. Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

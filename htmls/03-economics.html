@@ -1,0 +1,1770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Economics: Practice Quiz (38 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Economics: Practice Quiz</h1>
+          <p>38 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 38 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (38 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 38</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 38</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 38 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 38</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 38</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 38 CFA Level I Economics practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 15,
+        category: "Relative purchasing power parity",
+        stem: "<p>The spot rate is 1.2500 USD/GBP, meaning dollars per pound. Expected inflation over the next year is 3% in the US and 1% in the UK. Under relative PPP, the expected spot rate in one year is closest to:<\/p>",
+        options: [
+          "1.2255",
+          "1.2748",
+          "1.2875"
+        ],
+        correct: 1,
+        explanation: "<p>Relative PPP says the currency with higher inflation depreciates by roughly the inflation gap. Because this rate is quoted in dollars per pound, the US inflation rate goes in the numerator:<\/p>\n<div class=\"math-block\">S<sub>1<\/sub> = 1.2500 × <span class=\"frac\"><span class=\"frac-num\">1.03<\/span><span class=\"frac-den\">1.01<\/span><\/span> ≈ 1.2748<\/div>\n<p>US inflation is higher, so the dollar weakens and one pound costs more dollars. A flips the inflation ratio, which would make the dollar stronger instead. C applies only US inflation and ignores the UK's.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 25,
+        category: "Covered interest rate parity",
+        stem: "<p>The EUR/USD spot rate is 1.1000, meaning USD per EUR. The one-year risk-free rate is 4.0% in the US and 2.0% in the euro area. If covered interest rate parity holds and there are no transaction costs, the one-year forward rate in USD per EUR is closest to:<\/p>",
+        options: [
+          "1.0788",
+          "1.1216",
+          "1.1440"
+        ],
+        correct: 1,
+        explanation: "<p>Covered interest rate parity says you shouldn't be able to earn a risk-free profit by borrowing in one currency, investing in the other, and locking in the exchange rate with a forward. For a quote in price currency per base currency (here USD per EUR), the price currency's rate goes on top:<\/p>\n<div class=\"math-block\">F = S × <span class=\"frac\"><span class=\"frac-num\">1 + r<sub>USD<\/sub><\/span><span class=\"frac-den\">1 + r<sub>EUR<\/sub><\/span><\/span> = 1.1000 × <span class=\"frac\"><span class=\"frac-num\">1.04<\/span><span class=\"frac-den\">1.02<\/span><\/span> ≈ 1.1216<\/div>\n<p>The currency with the higher interest rate trades at a forward discount. Dollar rates are higher, so the dollar is cheaper in the forward market and it takes more dollars to buy one euro. A flips the ratio. C multiplies by the dollar rate alone and forgets to divide by the euro rate.<\/p>"
+      },
+      {
+        id: 3,
+        ref: 35,
+        category: "Monopoly pricing",
+        stem: "<p>A firm is the only supplier in its market. Market demand is <span class=\"mi\">P = 100 - 2Q<\/span> and the firm's total cost is <span class=\"mi\">TC = 200 + 20Q + 0.5Q<sup>2<\/sup><\/span>. The profit-maximizing price and economic profit are closest to:<\/p>",
+        options: [
+          "$46.67 and $155.56",
+          "$50.00 and $237.50",
+          "$68.00 and $440.00"
+        ],
+        correct: 2,
+        explanation: "<p>A firm maximizes profit where marginal revenue (MR) equals marginal cost (MC). With linear demand, MR has the same intercept and twice the slope, <span class=\"mi\">MR = 100 - 4Q<\/span>. The slope doubles because selling one more unit means cutting the price on every unit sold. Marginal cost is <span class=\"mi\">MC = 20 + Q<\/span>. The fixed cost of 200 doesn't affect the output decision. Setting MR equal to MC gives <span class=\"mi\">Q = 16<\/span>. The monopolist then charges the highest price demand allows at that quantity, <span class=\"mi\">P = 100 - 32 = 68<\/span>.<\/p>\n<p>Profit is <span class=\"mi\">68 × 16 - (200 + 320 + 128) = 1,088 - 648 = 440<\/span>. Price is above marginal cost (68 vs. 36). That gap is the monopoly markup, and it's what creates a deadweight loss compared with perfect competition. A sets price equal to marginal cost, which is the perfect-competition rule. B maximizes revenue (MR = 0) and ignores costs.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 45,
+        category: "Monetary policy stance",
+        stem: "<p>A central bank targets 2.0% inflation, and current inflation is 3.0%. Trend real GDP growth is estimated at 2.5%, and the policy rate is 5.0%. Using the neutral-rate framework, what is the current stance of monetary policy?<\/p>",
+        options: [
+          "Contractionary, because the policy rate is above the neutral rate of 4.5%",
+          "Expansionary, because the policy rate is below the neutral rate of 5.5%",
+          "Expansionary, because the real policy rate of 2.0% is below trend growth of 2.5%"
+        ],
+        correct: 0,
+        explanation: "<p>The neutral rate is the rate that neither stimulates nor slows the economy. It equals trend real growth plus the inflation <em>target<\/em>: <span class=\"mi\">2.5% + 2.0% = 4.5%<\/span>. When the policy rate is above neutral, policy is contractionary, and when it's below neutral, policy is expansionary. A rate of 5.0% is above 4.5%, so policy is contractionary, which makes sense for a bank trying to pull 3% inflation back down to its target.<\/p>\n<p>B uses current inflation instead of the target. C compares a real rate built from current inflation with real growth, which isn't the framework and gives the wrong conclusion.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 55,
+        category: "Fiscal policy and the multiplier",
+        stem: "<p>An economy has a marginal propensity to consume of 0.80 out of disposable income and a proportional income tax rate of 25%. The government raises spending by €40 billion and leaves tax rates unchanged. Assume no crowding out and no change in imports. Which choice best describes the change in equilibrium GDP and in the budget balance?<\/p>",
+        options: [
+          "GDP rises by €100 billion, and the deficit widens by €15 billion",
+          "GDP rises by €200 billion, and the deficit narrows by €10 billion",
+          "GDP rises by €100 billion, and the deficit widens by €40 billion"
+        ],
+        correct: 0,
+        explanation: "<p>Each round of spending is <span class=\"mi\">c(1-t)<\/span> times the round before it, where <span class=\"mi\">c<\/span> is the marginal propensity to consume and <span class=\"mi\">t<\/span> is the tax rate. That makes the multiplier <span class=\"mi\"><span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">1-c(1-t)<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">1-0.60<\/span><\/span> = 2.5<\/span>, so GDP rises by <span class=\"mi\">2.5 × 40 = €100<\/span> billion. The higher income brings in <span class=\"mi\">0.25 × 100 = €25<\/span> billion of extra tax, so the deficit widens by only €15 billion. That partial offset is what's meant by automatic stabilisers.<\/p>\n<p>B uses the no-tax multiplier of 5. C ignores the extra tax revenue that comes with higher income.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 65,
+        category: "Welfare effects of a tariff",
+        stem: "<p>A small country imports wheat and can't influence the world price. Domestic demand is <span class=\"mi\">Q<sub>d<\/sub> = 200 - 2P<\/span>, domestic supply is <span class=\"mi\">Q<sub>s<\/sub> = -40 + 2P<\/span>, and the world price is 40. The government imposes a tariff of 10 per unit. What is the net national welfare loss?<\/p>",
+        options: [
+          "200",
+          "600",
+          "1,100"
+        ],
+        correct: 0,
+        explanation: "<p>Because the country is small, the whole tariff passes into the domestic price, which rises from 40 to 50.<\/p>\n<ul><li>Under free trade, demand is 120 and domestic supply is 40, so imports are 80.<\/li><li>With the tariff, demand is 100 and supply is 60, so imports fall to 40.<\/li><li>Consumers lose <span class=\"mi\">10 × (120+100)/2 = 1,100<\/span>.<\/li><li>Producers gain <span class=\"mi\">10 × (40+60)/2 = 500<\/span>.<\/li><li>Tariff revenue is <span class=\"mi\">10 × 40 = 400<\/span>.<\/li><li>The net loss is <span class=\"mi\">1,100 - 500 - 400 = 200<\/span>. It's two deadweight triangles of 100 each, one from the production distortion and one from the consumption distortion.<\/li><\/ul>\n<p>C counts only the consumer loss, but most of that is a transfer to producers and the government. B forgets that the tariff revenue stays in the country.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 75,
+        category: "Business cycle indicators",
+        stem: "<p>An economist sees the following in the latest data:<\/p>\n<ul><li>Average weekly manufacturing hours and new orders for consumer goods have fallen for three straight months, and the yield curve spread has narrowed sharply.<\/li><li>Industrial production and nonfarm payrolls are still rising, though more slowly.<\/li><li>The inventory-to-sales ratio has been rising.<\/li><\/ul>\n<p>The economy is most likely in:<\/p>",
+        options: [
+          "the early recovery phase, as firms rebuild inventories",
+          "the late expansion phase, approaching a peak",
+          "the trough of a contraction"
+        ],
+        correct: 1,
+        explanation: "<p>Indicators are grouped by when they turn.<\/p>\n<ul><li><strong>Leading<\/strong> indicators turn before the economy does: weekly manufacturing hours, initial jobless claims, new orders, building permits, stock prices, the yield spread and consumer expectations.<\/li><li><strong>Coincident<\/strong> indicators move with the economy: industrial production, nonfarm payrolls, real personal income and manufacturing and trade sales.<\/li><li><strong>Lagging<\/strong> indicators turn after it: the inventory-to-sales ratio, average length of unemployment, unit labor costs, the prime rate and outstanding commercial and industrial loans.<\/li><\/ul>\n<p>Here the leading indicators have turned down while the coincident ones are still rising. That's the classic sign of an approaching peak: the economy is still growing, but the forward-looking measures point to a slowdown. The rising inventory-to-sales ratio fits too. Late in an expansion, sales slow before firms cut production, so unsold inventory builds up. Firms also cut hours before they cut jobs, which is why weekly hours are a leading indicator and payrolls are coincident.<\/p>\n<p>A is wrong because in an early recovery, sales rebound faster than inventories, so the ratio usually falls, and leading indicators would be rising. C is wrong because at a trough, industrial production and payrolls would be weak or bottoming out, not still rising, and leading indicators would usually be starting to turn up.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 85,
+        category: "Uncovered interest rate parity",
+        stem: "<p>The spot rate is 1.1000 USD per EUR. The one-year risk-free rate is 4% in the US and 2% in the eurozone. Under uncovered interest rate parity, the expected USD/EUR spot rate in one year is closest to:<\/p>",
+        options: [
+          "1.0784",
+          "1.1216",
+          "1.1220"
+        ],
+        correct: 1,
+        explanation: "<p>Uncovered interest rate parity says the expected spot rate moves to offset the interest rate gap. With the quote as USD per EUR, the US rate goes in the numerator:<\/p>\n<div class=\"math-block\">E(S<sub>1<\/sub>) = 1.1000 × <span class=\"frac\"><span class=\"frac-num\">1.04<\/span><span class=\"frac-den\">1.02<\/span><\/span> ≈ 1.1216<\/div>\n<p>Under this theory, the higher-yielding currency, the dollar, is expected to weaken, so a euro should cost more dollars in a year.<\/p>\n<p>A puts the rates the wrong way round, which would mean the euro weakens. C uses the linear shortcut, <span class=\"mi\">1.10 × (1 + 0.04 - 0.02)<\/span>. It's close, but it isn't the exact relationship.<\/p>"
+      },
+      {
+        id: 9,
+        ref: 95,
+        category: "Cross rates and triangular arbitrage",
+        stem: "<p>A trader sees these bid–offer quotes:<\/p>\n<ul><li>USD per EUR: 1.0850–1.0854<\/li><li>JPY per USD: 150.20–150.25<\/li><li>Dealer X's direct JPY per EUR quote: 163.10–163.15<\/li><\/ul>\n<p>Starting with ¥100 million and ignoring other costs, which statement is most accurate?<\/p>",
+        options: [
+          "There's no arbitrage because Dealer X's quote is within about 0.1% of the cross-rate midpoint.",
+          "Buy EUR through USD, then sell EUR to Dealer X, earning about ¥11,400.",
+          "Buy EUR from Dealer X, then sell EUR through USD, earning about ¥11,400."
+        ],
+        correct: 1,
+        explanation: "<p>The synthetic JPY-per-EUR quote through USD is:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Bid<\/span>=1.0850×150.20=162.967<\/div>\n<div class=\"math-block\"><span class=\"mtext\">Offer<\/span>=1.0854×150.25=163.08135<\/div>\n<p>You can buy euros through USD for ¥163.08135 each and sell them to Dealer X for ¥163.10 each. Dealer X's bid exceeds the synthetic offer, creating an arbitrage.<\/p>\n<ol><li>Buy USD at 150.25 JPY per USD: ¥100 million becomes $665,557.40.<\/li><li>Buy EUR at 1.0854 USD per EUR: you receive €613,190.90.<\/li><li>Sell those euros to Dealer X at 163.10: you receive approximately ¥100,011,436.<\/li><\/ol>\n<p>The profit is approximately <strong>¥11,436<\/strong>.<\/p>\n<p>A is wrong because executable bids and offers—not proximity to a midpoint—determine arbitrage. C reverses the profitable trade: you'd pay 163.15 per euro and receive only 162.967 through USD, losing about ¥112,000.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 105,
+        category: "The Marshall–Lerner condition with a trade imbalance",
+        stem: "<p>Country D's exports are worth 40 and its imports 60, both in domestic currency, so it runs a trade deficit. The price elasticity of demand for its exports is <span class=\"mi\">ε<sub>X<\/sub> = 0.8<\/span>, and its own price elasticity of demand for imports is <span class=\"mi\">ε<sub>M<\/sub> = 0.3<\/span>. If the domestic currency depreciates, what happens to D's trade balance?<\/p>",
+        options: [
+          "It improves, because <span class=\"mi\">ε<sub>X<\/sub> + ε<sub>M<\/sub> = 1.1 &gt; 1<\/span>.",
+          "It worsens, because <span class=\"mi\">ω<sub>X<\/sub>ε<sub>X<\/sub> + ω<sub>M<\/sub>(ε<sub>M<\/sub> - 1) ≈ -0.10 &lt; 0<\/span>.",
+          "It improves, because <span class=\"mi\">ω<sub>X<\/sub>ε<sub>X<\/sub> + ω<sub>M<\/sub>ε<sub>M<\/sub> = 0.50 &gt; 0<\/span>."
+        ],
+        correct: 1,
+        explanation: "<p>A depreciation pulls the trade balance in two directions. Exports get cheaper abroad, so export volumes rise, by an amount that depends on <span class=\"mi\">ε<sub>X<\/sub><\/span>. Imports get dearer at home, so import volumes fall, by an amount that depends on <span class=\"mi\">ε<sub>M<\/sub><\/span>. But every unit still imported now costs more in domestic currency. The balance improves only if the volume effects beat that price effect. The general Marshall–Lerner condition weights each side by its share of total trade:<\/p>\n<div class=\"math-block\">ω<sub>X<\/sub>ε<sub>X<\/sub> + ω<sub>M<\/sub>(ε<sub>M<\/sub> - 1) &gt; 0,   ω<sub>X<\/sub> = <span class=\"frac\"><span class=\"frac-num\">X<\/span><span class=\"frac-den\">X+M<\/span><\/span>, ω<sub>M<\/sub> = <span class=\"frac\"><span class=\"frac-num\">M<\/span><span class=\"frac-den\">X+M<\/span><\/span><\/div>\n<p>Here <span class=\"mi\">ω<sub>X<\/sub> = 0.4<\/span> and <span class=\"mi\">ω<sub>M<\/sub> = 0.6<\/span>. The export term is <span class=\"mi\">0.4 × 0.8 = 0.32<\/span>, and the import term is <span class=\"mi\">0.6 × (0.3 - 1) = -0.42<\/span>. They sum to <span class=\"mi\">-0.10<\/span>, so the balance gets worse. The \"−1\" captures the higher price paid on imports that keep coming in. Because D starts with a deficit, imports carry the bigger weight, and their price effect dominates.<\/p>\n<p>A uses the shortcut <span class=\"mi\">ε<sub>X<\/sub> + ε<sub>M<\/sub> &gt; 1<\/span>, which only holds when trade starts out balanced. C drops the −1, so it leaves out the price effect entirely. The related J-curve says elasticities are low in the short run. So even a country that meets the condition in the long run often sees its balance get worse right after a depreciation, before volumes adjust.<\/p>"
+      },
+      {
+        id: 11,
+        ref: 115,
+        category: "Perfect competition",
+        stem: "<p>Kalvo Mills sells flour in a perfectly competitive market where the price is €18 per unit. At the output where marginal cost equals price, 1,000 units, Kalvo's average total cost is €21 and its average variable cost is €16. All of its fixed costs are sunk in the short run. Which statement about Kalvo's best course of action is most accurate?<\/p>",
+        options: [
+          "Kalvo should shut down now, because the price is below its average total cost and every unit it sells loses money.",
+          "Kalvo should keep producing in the short run, losing €3,000 instead of €5,000, but should leave the industry in the long run if the price stays at €18.",
+          "Kalvo should keep producing in both the short run and the long run, because each unit adds €2 toward fixed costs."
+        ],
+        correct: 1,
+        explanation: "<p>A firm in perfect competition takes the market price as given and produces where <span class=\"mi\">P = MC<\/span>. Two cost levels decide what it should do:<\/p>\n<ul><li><strong>Breakeven point:<\/strong> <span class=\"mi\">P = <span class=\"mtext\">min<\/span> ATC<\/span>. Above this price the firm makes an economic profit, and below it the firm makes a loss.<\/li><li><strong>Shutdown point:<\/strong> <span class=\"mi\">P = <span class=\"mtext\">min<\/span> AVC<\/span>. Below this price the firm can't even cover the costs it would avoid by stopping, so it should shut down at once.<\/li><\/ul>\n<p>When <span class=\"mi\">AVC ≤ P &lt; ATC<\/span>, the firm should keep producing in the short run, but it can't stay in the long run, because all costs are variable in the long run.<\/p>\n<p>Here, fixed costs are <span class=\"mi\">(ATC - AVC) × Q = (21 - 16) × 1,000 = €5,000<\/span>.<\/p>\n<ul><li>If Kalvo produces, its loss is <span class=\"mi\">(P - ATC) × Q = (18 - 21) × 1,000 = -€3,000<\/span>.<\/li><li>If it shuts down, it still pays the fixed costs, so its loss is <span class=\"mi\">-€5,000<\/span>.<\/li><\/ul>\n<p>Each unit brings in <span class=\"mi\">P - AVC = €2<\/span> more than its variable cost. That gives a €2,000 contribution toward fixed costs, so producing is better in the short run. In the long run, if the price stays below the minimum ATC, Kalvo should exit. As firms leave, market supply shifts left and the price rises until the firms that remain break even.<\/p>\n<p>A compares price with ATC instead of AVC. That's the breakeven test, not the shutdown test. C is right about the short run, but no firm stays in the long run at a price below ATC.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 125,
+        category: "Concentration measures",
+        stem: "<p>An industry has five firms with market shares of 30%, 25%, 20%, 15% and 10%. The two smallest firms (15% and 10%) announce a merger, and analysts expect the market shares to stay the same afterward. Which of the following best describes the effect of the merger on industry concentration?<\/p>",
+        options: [
+          "The Herfindahl–Hirschman Index rises by 300 to 2,550, and the four-firm concentration ratio rises from 90% to 100%.",
+          "The Herfindahl–Hirschman Index rises by 625 to 2,875, and the four-firm concentration ratio rises from 90% to 100%.",
+          "The Herfindahl–Hirschman Index rises by 300 to 2,550, but the four-firm concentration ratio is unchanged at 90%."
+        ],
+        correct: 0,
+        explanation: "<p>Level I covers two ways to measure how concentrated a market is:<\/p>\n<ul><li>The <strong>N-firm concentration ratio<\/strong> is the sum of the market shares of the N largest firms. It is simple, but a merger <em>among<\/em> the top N firms does not change it, and it ignores how shares are spread inside the top group.<\/li><li>The <strong>Herfindahl–Hirschman Index (HHI)<\/strong> is the sum of the <em>squared<\/em> market shares of all firms (shares in percent, so the maximum is <span class=\"mi\">100<sup>2<\/sup> = 10,000<\/span> for a monopoly). Squaring gives large firms more weight, so the HHI does pick up mergers.<\/li><\/ul>\n<p><strong>Before the merger:<\/strong><\/p>\n<div class=\"math-block\">HHI = 30<sup>2<\/sup> + 25<sup>2<\/sup> + 20<sup>2<\/sup> + 15<sup>2<\/sup> + 10<sup>2<\/sup> = 900 + 625 + 400 + 225 + 100 = 2,250<\/div>\n<div class=\"math-block\">CR<sub>4<\/sub> = 30 + 25 + 20 + 15 = 90%<\/div>\n<p><strong>After the merger<\/strong> the shares are 30%, 25% (merged firm), 25% and 20%:<\/p>\n<div class=\"math-block\">HHI = 900 + 625 + 625 + 400 = 2,550,   Δ HHI = 300<\/div>\n<p>A shortcut: when two firms with shares <span class=\"mi\">a<\/span> and <span class=\"mi\">b<\/span> merge, <span class=\"mi\">Δ HHI = (a+b)<sup>2<\/sup> - a<sup>2<\/sup> - b<sup>2<\/sup> = 2ab = 2(15)(10) = 300<\/span>.<\/p>\n<div class=\"math-block\">CR<sub>4<\/sub> = 30 + 25 + 25 + 20 = 100%<\/div>\n<p>The concentration ratio rises because a firm from <em>outside<\/em> the top four (the 10% firm) is now inside the merged top-four firm. Before, the top four did not include it. Now there are only four firms, so they hold the whole market.<\/p>\n<p>B adds the merged firm's squared share (<span class=\"mi\">25<sup>2<\/sup> = 625<\/span>) without removing the two squared shares it replaces (<span class=\"mi\">15<sup>2<\/sup> + 10<sup>2<\/sup> = 325<\/span>), so it overstates the increase. C gets the HHI right but applies the textbook rule (\"concentration ratios ignore mergers\") too mechanically. That rule holds only for a merger between two firms that are <em>already<\/em> in the top N. Here the smaller partner was fifth, so <span class=\"mi\">CR<sub>4<\/sub><\/span> goes up.<\/p>\n<p>A broader point for the exam: neither measure accounts for barriers to entry or potential competition. A highly concentrated market with low entry barriers (a contestable market) may still behave competitively.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 135,
+        category: "Interaction of fiscal and monetary policy",
+        stem: "<p>The government of Lumeria passes a large debt-financed package of tax cuts and infrastructure spending. At the same time, the independent central bank, worried about inflation, raises its policy rate and begins selling government bonds from its balance sheet. An economist makes three statements about the likely effects. Which statement is most consistent with the CFA Program curriculum?<\/p>",
+        options: [
+          "\"With expansionary fiscal policy and restrictive monetary policy, real interest rates should rise and the public sector's share of GDP should increase.\"",
+          "\"Because the central bank is tightening as much as the government is easing, the two policies cancel out, leaving interest rates and the public sector's share of GDP unchanged.\"",
+          "\"If households are Ricardian, they will spend the full amount of the tax cuts, so the fiscal stimulus to aggregate demand will be larger than otherwise.\""
+        ],
+        correct: 0,
+        explanation: "<p>Fiscal policy (government spending and taxes) and monetary policy (the central bank's control of interest rates and money) work through different channels, so their <strong>mix<\/strong> shapes not only total demand but also interest rates and the split of output between the public and private sectors. The curriculum's four combinations are:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Fiscal<\/th><th>Monetary<\/th><th>Interest rates<\/th><th>Output and composition<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Expansionary<\/td><td>Restrictive<\/td><td>Higher<\/td><td>Public sector share of GDP rises; private investment is crowded out<\/td><\/tr><tr><td class=\"row-head\">Restrictive<\/td><td>Expansionary<\/td><td>Lower<\/td><td>Private sector share rises (more investment, consumption)<\/td><\/tr><tr><td class=\"row-head\">Expansionary<\/td><td>Expansionary<\/td><td>Lower<\/td><td>Strong rise in aggregate demand; public and private both grow<\/td><\/tr><tr><td class=\"row-head\">Restrictive<\/td><td>Restrictive<\/td><td>Higher<\/td><td>Aggregate demand falls; public and private both shrink<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Lumeria is in the first row. Government borrowing raises the demand for loanable funds while the central bank pushes rates up and drains liquidity (selling bonds is a contractionary open market operation). Both forces raise real interest rates. Higher rates discourage private investment and interest-sensitive consumption (<strong>crowding out<\/strong>), while the government directly takes a bigger slice of output, so the public sector's share of GDP rises. That is statement A.<\/p>\n<p>B is wrong because the two policies do not cancel on composition even if their effects on total demand partly offset: the mix shifts output toward the public sector and pushes rates up from both sides. C reverses <strong>Ricardian equivalence<\/strong>. Ricardian households expect today's debt-financed tax cut to mean higher taxes later, so they <strong>save<\/strong> the tax cut rather than spend it. Under full Ricardian equivalence, the tax cut has no effect on aggregate demand, so the stimulus is smaller, not larger.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 145,
+        category: "Oligopoly",
+        stem: "<p>Two identical firms are the only producers of a specialty chemical. Market (inverse) demand is <span class=\"mi\">P = 120 - Q<\/span>, where <span class=\"mi\">Q = q<sub>1<\/sub> + q<sub>2<\/sub><\/span> is total output in thousands of tonnes and <span class=\"mi\">P<\/span> is in euros per tonne. Each firm has a constant marginal cost of €30 per tonne and no fixed costs. Each firm chooses its output simultaneously, taking its rival's output as given (Cournot behaviour). In the Nash equilibrium, the market price and each firm's profit are <em>closest<\/em> to:<\/p>",
+        options: [
+          "Price €60; profit of €900 thousand per firm.",
+          "Price €75; profit of €1,012.5 thousand per firm.",
+          "Price €30; zero economic profit for each firm."
+        ],
+        correct: 0,
+        explanation: "<p>In the <strong>Cournot model<\/strong> of oligopoly, each firm picks the output that maximizes its own profit, treating the rival's output as fixed. The equilibrium is where both choices are mutual best responses (a Nash equilibrium).<\/p>\n<p>Firm 1's profit is:<\/p>\n<div class=\"math-block\">π<sub>1<\/sub> = (120 - q<sub>1<\/sub> - q<sub>2<\/sub>) q<sub>1<\/sub> - 30 q<sub>1<\/sub><\/div>\n<p>Setting the derivative with respect to <span class=\"mi\">q<sub>1<\/sub><\/span> to zero gives <span class=\"mi\">90 - 2q<sub>1<\/sub> - q<sub>2<\/sub> = 0<\/span>, so Firm 1's <strong>reaction function<\/strong> is <span class=\"mi\">q<sub>1<\/sub> = 45 - q<sub>2<\/sub>/2<\/span> (and symmetrically <span class=\"mi\">q<sub>2<\/sub> = 45 - q<sub>1<\/sub>/2<\/span>). Because the firms are identical, <span class=\"mi\">q<sub>1<\/sub> = q<sub>2<\/sub> = q<\/span>, so <span class=\"mi\">q = 45 - q/2<\/span>, giving <span class=\"mi\">q = 30<\/span>. Then:<\/p>\n<div class=\"math-block\">Q = 60,  P = 120 - 60 = 60,  π<sub>i<\/sub> = (60 - 30)× 30 = 900<\/div>\n<p>A useful shortcut for <span class=\"mi\">n<\/span> identical Cournot firms with linear demand <span class=\"mi\">P = a - Q<\/span> and marginal cost <span class=\"mi\">c<\/span>: each firm produces <span class=\"mi\">(a - c)/(n+1)<\/span>. Here <span class=\"mi\">(120 - 30)/3 = 30<\/span>. As <span class=\"mi\">n<\/span> grows, the outcome moves toward perfect competition (<span class=\"mi\">P = MC<\/span>); with <span class=\"mi\">n = 1<\/span> it is the monopoly outcome.<\/p>\n<p>Cournot sits between the two benchmarks:<\/p>\n<ul><li><strong>Monopoly/cartel:<\/strong> <span class=\"mi\">MR = 120 - 2Q = 30<\/span> gives <span class=\"mi\">Q = 45<\/span>, <span class=\"mi\">P = 75<\/span>, total profit <span class=\"mi\">45 × 45 = 2,025<\/span>, or 1,012.5 each if split. This is option B. It requires collusion, and each firm would have an incentive to cheat (raise output), so it is not a Cournot equilibrium.<\/li><li><strong>Perfect competition:<\/strong> <span class=\"mi\">P = MC = 30<\/span>, <span class=\"mi\">Q = 90<\/span>, zero economic profit. This is option C, which you also get by wrongly letting each firm produce the full monopoly quantity of 45 as if its rival did not exist.<\/li><\/ul>"
+      },
+      {
+        id: 15,
+        ref: 155,
+        category: "Monopolistic competition",
+        stem: "<p>Many independent coffee chains compete in a city. Each sells a slightly differentiated product, advertises heavily, and entry and exit are easy. Currently the typical chain is earning a positive economic profit. Assuming no change in costs, in long-run equilibrium the typical chain will <em>most likely<\/em>:<\/p>",
+        options: [
+          "produce where price equals marginal cost and minimum average total cost, as in perfect competition, but at a higher cost because of advertising.",
+          "earn zero economic profit, with price equal to average total cost but above marginal cost, and produce less than the output that minimizes average total cost.",
+          "continue to earn a positive economic profit, because product differentiation acts as a barrier to entry."
+        ],
+        correct: 1,
+        explanation: "<p>In <strong>monopolistic competition<\/strong> each firm faces a downward-sloping demand curve (its product is differentiated), so it maximizes profit where <span class=\"mi\">MR = MC<\/span> and sets <span class=\"mi\">P &gt; MR = MC<\/span>. Barriers to entry are low, however. In the short run a firm can earn a positive economic profit, but that profit attracts entrants with close substitutes. Entry takes customers from each existing firm: its demand curve shifts left (and becomes more elastic) until it is just <strong>tangent to the ATC curve<\/strong>. At that point:<\/p>\n<ul><li><span class=\"mi\">P = ATC<\/span>, so economic profit is zero, and entry stops.<\/li><li><span class=\"mi\">P &gt; MC<\/span>, because demand still slopes down, so there is some allocative inefficiency (markup over marginal cost).<\/li><li>The tangency lies on the <em>downward-sloping<\/em> part of the ATC curve, so output is below the minimum-ATC output: each firm has <strong>excess capacity<\/strong>.<\/li><\/ul>\n<p>So B describes the long-run equilibrium.<\/p>\n<p>A describes perfect competition, where a horizontal demand curve gives <span class=\"mi\">P = MR = MC = <span class=\"mtext\">min<\/span> ATC<\/span>. A downward-sloping demand curve cannot be tangent to ATC at its minimum. C is wrong because differentiation gives a firm some pricing power but does not stop new firms entering with their own versions of the product. Sustained positive economic profit requires high barriers to entry, as in monopoly or some oligopolies.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 165,
+        category: "Exchange rate regimes",
+        stem: "<p>A small open economy is choosing an exchange rate regime and its central bank compares the main options. Which of the following statements is most accurate?<\/p>",
+        options: [
+          "Under a conventional fixed peg, the currency is held within a narrow band of about ±1% around parity, reserves are not required to back the monetary base fully, and the central bank keeps some limited room for discretionary monetary policy.",
+          "Under a currency board, the monetary authority can act as lender of last resort to domestic banks, as long as every unit of domestic currency it issues is backed by foreign reserves.",
+          "A target zone is a fixed-parity regime whose permitted fluctuation band is narrower than the band of a conventional fixed peg, which gives the central bank less discretion."
+        ],
+        correct: 0,
+        explanation: "<p>The International Trade and Capital Flows / Currency Exchange Rates readings rank regimes from most to least rigid: no separate legal tender (dollarization or a monetary union), currency board, conventional fixed peg, target zone, crawling peg, crawling band, managed float, independent float. As a regime becomes less rigid, the central bank gains monetary policy freedom and loses exchange rate credibility.<\/p>\n<ul><li><strong>Conventional fixed peg:<\/strong> the currency is pegged to another currency or a basket, and the rate may move within margins of about ±1% around the central parity. The central bank defends the peg by intervening directly (buying or selling foreign currency) or indirectly (interest rate policy, credit rules). Unlike a currency board, there is no rigid rule tying the monetary base to reserves, and the traditional central bank functions remain, so some limited monetary discretion exists. Statement A is accurate.<\/li><li><strong>Currency board:<\/strong> a legislated commitment to exchange domestic currency for a named foreign currency at a fixed rate, with the domestic currency issued only when fully backed by foreign reserves. Because it cannot create money that is not backed by reserves, the monetary authority <strong>cannot act as lender of last resort<\/strong> and has essentially no independent monetary policy; domestic interest rates follow the anchor country's. So B is wrong.<\/li><li><strong>Target zone:<\/strong> like a fixed peg, but with <strong>wider<\/strong> fluctuation bands (for example ±2% or more). The wider band gives the central bank <strong>more<\/strong> room for discretionary policy, not less. So C reverses both facts.<\/li><\/ul>\n<p>The crawling peg (not tested here) adds periodic, small adjustments of the parity, often to offset inflation differences with the anchor country; a crawling band combines that with widening margins.<\/p>"
+      },
+      {
+        id: 17,
+        ref: 177,
+        category: "Money creation and the quantity theory of money",
+        stem: "<p>The central bank of a small economy buys €50 million of government bonds from commercial banks in an open market operation. The required reserve ratio is 12.5%, banks hold no excess reserves, and the public does not change its cash holdings, so every euro lent is redeposited in the banking system. Before the operation, the broad money supply was €8,000 million.<\/p>\n<p>Over the same period, the velocity of money is constant and real GDP grows by 2%. Using the quantity theory of money in growth-rate form, the inflation rate implied by the maximum expansion of the money supply is closest to:<\/p>",
+        options: [
+          "2.4%.",
+          "3.0%.",
+          "5.0%."
+        ],
+        correct: 1,
+        explanation: "<p>Two steps: find how much money the operation can create, then turn money growth into inflation.<\/p>\n<p><strong>Step 1: the money multiplier.<\/strong> When the central bank buys bonds from banks, it pays by crediting their reserve accounts, so bank reserves rise by €50 million. Banks must hold only 12.5% of deposits as reserves, so they lend out the rest, the loans are redeposited, and the process repeats. The maximum total increase in deposits (and so in broad money) is the new reserves times the money multiplier <span class=\"mi\">1/RR<\/span>:<\/p>\n<div class=\"math-block\">Δ M = <span class=\"frac\"><span class=\"frac-num\">Δ <span class=\"mtext\">Reserves<\/span><\/span><span class=\"frac-den\">RR<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">50<\/span><span class=\"frac-den\">0.125<\/span><\/span> = €400 <span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\">%Δ M = <span class=\"frac\"><span class=\"frac-num\">400<\/span><span class=\"frac-den\">8,000<\/span><\/span> = 5.0%<\/div>\n<p><strong>Step 2: the quantity theory.<\/strong> The equation of exchange is <span class=\"mi\">MV = PY<\/span>. In growth rates it is approximately <span class=\"mi\">%Δ M + %Δ V = %Δ P + %Δ Y<\/span>. With velocity constant (<span class=\"mi\">%Δ V = 0<\/span>):<\/p>\n<div class=\"math-block\">%Δ P ≈ %Δ M - %Δ Y = 5.0% - 2.0% = 3.0%<\/div>\n<p>(The exact version, <span class=\"mi\">1.05/1.02 - 1 = 2.94%<\/span>, is also closest to 3.0%.)<\/p>\n<p>A, 2.4%, uses the wrong multiplier <span class=\"mi\">(1 - RR)/RR = 7<\/span>, giving €350 million of new money. That formula counts only the deposits created <em>after<\/em> the first round of lending (the expansion when someone deposits cash that was already counted in the money supply). Here the central bank injects brand-new reserves, so the whole €400 million is new money: <span class=\"mi\">350/8,000 = 4.375%<\/span> and <span class=\"mi\">4.375% - 2% ≈ 2.4%<\/span>.<\/p>\n<p>C, 5.0%, is the money growth rate itself. It ignores real output growth: when the economy produces 2% more goods, part of the extra money is absorbed by higher real transactions rather than higher prices. Money growth equals inflation only when both velocity and real output are constant.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 191,
+        category: "Regional trading blocs",
+        stem: "<p>Three regional trading arrangements have the following features:<\/p>\n<ul><li><strong>Bloc X:<\/strong> members have removed all tariffs and quotas on trade with one another, but each member sets its own tariffs on imports from non-members.<\/li><li><strong>Bloc Y:<\/strong> members have removed all barriers to trade with one another, apply a common external tariff to non-members, and allow labor and capital to move freely between members. Each member keeps its own currency, central bank and fiscal policy.<\/li><li><strong>Bloc Z:<\/strong> has all the features of Bloc Y, plus common economic institutions, coordinated economic policy, and a single currency managed by one central bank.<\/li><\/ul>\n<p>Which statement is most accurate?<\/p>",
+        options: [
+          "Bloc X is a customs union, because its members trade with one another free of tariffs.",
+          "Bloc Y is a common market, and unlike Bloc X it does not need rules of origin to stop non-member goods from entering through the member with the lowest external tariff.",
+          "Bloc Z is an economic union, and adopting a single currency is the feature that distinguishes an economic union from a common market."
+        ],
+        correct: 1,
+        explanation: "<p>Regional trading agreements form a ladder. Each level keeps everything from the level below and adds one feature:<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Level<\/th><th>Adds<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Free trade area (FTA)<\/td><td>No barriers to trade among members<\/td><\/tr><tr><td class=\"row-head\">Customs union<\/td><td>A common trade policy (common external tariff) toward non-members<\/td><\/tr><tr><td class=\"row-head\">Common market<\/td><td>Free movement of factors of production (labor and capital)<\/td><\/tr><tr><td class=\"row-head\">Economic union<\/td><td>Common economic institutions and coordinated economic policy<\/td><\/tr><tr><td class=\"row-head\">Monetary union<\/td><td>A single currency (and one central bank)<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Bloc X is a <strong>free trade area<\/strong>. Because every member sets its own external tariff, a non-member exporter could ship goods into the member with the lowest tariff and then move them tariff-free to the others (trade deflection). FTAs prevent this with <strong>rules of origin<\/strong>, which grant duty-free treatment only to goods that are mainly produced inside the area. Bloc Y has a common external tariff (the customs union feature) plus free movement of labor and capital, so it is a <strong>common market<\/strong>. With one external tariff, the point of entry no longer matters, and rules of origin are not needed for that purpose. B is correct.<\/p>\n<p>A is wrong because tariff-free trade among members is only the FTA level. A customs union also requires a common external trade policy, which Bloc X lacks.<\/p>\n<p>C is wrong because it moves the boundary. What makes an economic union different from a common market is common institutions and coordinated policy. A single currency is the next step, the <strong>monetary union<\/strong>. Bloc Z has a single currency, so it is a monetary union (the euro area is the textbook example).<\/p>"
+      },
+      {
+        id: 19,
+        ref: 203,
+        category: "Real exchange rate and competitiveness",
+        stem: "<p>A Polish exporter sells mainly to the euro area. Over the past year, the spot exchange rate moved from 4.40 to 4.18 PLN/EUR (PLN per one euro). Over the same year, the Polish price level rose 6% and the euro-area price level rose 2%. The real exchange rate is defined from Poland's point of view as PLN/EUR adjusted for the ratio of foreign to domestic prices. The change in the real PLN/EUR exchange rate, and its effect on the competitiveness of Polish exports in the euro area, are closest to:<\/p>",
+        options: [
+          "The real PLN/EUR rate fell by about 8.6%, a real appreciation of the zloty that makes Polish exports less competitive.",
+          "The real PLN/EUR rate fell by about 1.3%, a small real appreciation of the zloty that makes Polish exports slightly less competitive.",
+          "The real PLN/EUR rate fell by about 8.6%, a real depreciation of the zloty that makes Polish exports more competitive."
+        ],
+        correct: 0,
+        explanation: "<p>The <strong>nominal<\/strong> exchange rate says how many zlotys buy one euro. The <strong>real<\/strong> exchange rate says how many Polish baskets of goods one euro-area basket is worth, so it also accounts for inflation in each country. With PLN as the domestic (price) currency and EUR as the foreign (base) currency:<\/p>\n<div class=\"math-block\">q<sub>PLN/EUR<\/sub> = S<sub>PLN/EUR<\/sub> × <span class=\"frac\"><span class=\"frac-num\">P<sub>EUR<\/sub><\/span><span class=\"frac-den\">P<sub>PLN<\/sub><\/span><\/span><\/div>\n<p>In percentage-change form, the real rate moves with the nominal rate, rises with foreign inflation and falls with domestic inflation:<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">q<sub>1<\/sub><\/span><span class=\"frac-den\">q<sub>0<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">S<sub>1<\/sub><\/span><span class=\"frac-den\">S<sub>0<\/sub><\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">1 + π<sub>EUR<\/sub><\/span><span class=\"frac-den\">1 + π<sub>PLN<\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">4.18<\/span><span class=\"frac-den\">4.40<\/span><\/span> × <span class=\"frac\"><span class=\"frac-num\">1.02<\/span><span class=\"frac-den\">1.06<\/span><\/span> = 0.95 × 0.9623 = 0.9142<\/div>\n<p>So the real PLN/EUR rate fell by about <span class=\"mi\">1 - 0.9142 = 8.6%<\/span> (the approximation <span class=\"mi\">-5% + 2% - 6% = -9%<\/span> gives nearly the same answer).<\/p>\n<p>Interpretation: PLN/EUR is the price of a euro in zlotys. A fall means the euro buys fewer zlotys, so the euro has depreciated and the zloty has appreciated. In real terms the effect is larger than the nominal 5%, because Polish prices also rose 4 percentage points faster than euro-area prices. Both forces make Polish goods dearer for euro-area buyers, so Polish exports lose competitiveness.<\/p>\n<p>B inverts the price ratio, using <span class=\"mi\">P<sub>PLN<\/sub>/P<sub>EUR<\/sub><\/span>: <span class=\"mi\">0.95 × 1.06/1.02 = 0.9873<\/span>, a fall of about 1.3%. That wrongly lets higher Polish inflation <em>offset<\/em> the zloty's nominal gain, when it actually adds to the loss of competitiveness.<\/p>\n<p>C gets the number right but misreads the quote. A falling PLN/EUR rate is a weaker euro and a stronger zloty, not a zloty depreciation.<\/p>"
+      },
+      {
+        id: 20,
+        ref: 213,
+        category: "Forward points, forward premium and the interest rate differential",
+        stem: "<p>A dealer quotes the following for the US dollar against the euro (quotes are USD per EUR, so the euro is the base currency):<\/p>\n<div class=\"data-table-wrap\"><table class=\"data-table\"><thead><tr><th>Quote<\/th><th>Value<\/th><\/tr><\/thead><tbody><tr><td class=\"row-head\">Spot USD/EUR<\/td><td>1.0920<\/td><\/tr><tr><td class=\"row-head\">9-month (270-day) forward points<\/td><td>+61.4<\/td><\/tr><\/tbody><\/table><\/div>\n<p>Forward points are quoted on the usual four-decimal scale. The 270-day euro money market rate is 2.40% (annualized, actual/360 basis). Assuming covered interest rate parity holds exactly, the 270-day US dollar money market rate implied by these quotes is <em>closest<\/em> to:<\/p>",
+        options: [
+          "1.64%",
+          "2.96%",
+          "3.16%"
+        ],
+        correct: 2,
+        explanation: "<p><strong>Step 1: turn the points into an outright forward.<\/strong> Points are quoted in units of the last decimal of the spot rate (here 0.0001), so +61.4 points means +0.00614:<\/p>\n<div class=\"math-block\">F = 1.0920 + 0.00614 = 1.09814<\/div>\n<p>Because the points are positive, the forward rate is above spot: the <strong>base currency (EUR) trades at a forward premium<\/strong>. Not annualized, that premium is <span class=\"mi\">F/S - 1 = 0.00614 / 1.0920 = 0.5623%<\/span>.<\/p>\n<p><strong>Step 2: covered interest rate parity.<\/strong> With rates on an actual/360 basis and the quote in price/base form (USD per EUR):<\/p>\n<div class=\"math-block\"><span class=\"frac\"><span class=\"frac-num\">F<sub><span class=\"mtext\">USD/EUR<\/span><\/sub><\/span><span class=\"frac-den\">S<sub><span class=\"mtext\">USD/EUR<\/span><\/sub><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1 + i<sub><span class=\"mtext\">USD<\/span><\/sub> (<span class=\"frac\"><span class=\"frac-num\">270<\/span><span class=\"frac-den\">360<\/span><\/span>)<\/span><span class=\"frac-den\">1 + i<sub><span class=\"mtext\">EUR<\/span><\/sub> (<span class=\"frac\"><span class=\"frac-num\">270<\/span><span class=\"frac-den\">360<\/span><\/span>)<\/span><\/span><\/div>\n<p>The interest rate of the <strong>price currency<\/strong> (USD) goes in the numerator and the rate of the <strong>base currency<\/strong> (EUR) in the denominator. Solving for <span class=\"mi\">i<sub><span class=\"mtext\">USD<\/span><\/sub><\/span>:<\/p>\n<div class=\"math-block\">1 + 0.75  i<sub><span class=\"mtext\">USD<\/span><\/sub> = 1.0056227 × (1 + 0.024 × 0.75) = 1.0056227 × 1.018 = 1.0237239<\/div>\n<div class=\"math-block\">i<sub><span class=\"mtext\">USD<\/span><\/sub> = <span class=\"frac\"><span class=\"frac-num\">0.0237239<\/span><span class=\"frac-den\">0.75<\/span><\/span> = 3.163%<\/div>\n<p><strong>The intuition:<\/strong> the currency with the <em>higher<\/em> interest rate trades at a forward <em>discount<\/em>. Here the euro is at a forward premium, so the dollar is at a forward discount, which means US rates must be above euro rates. Otherwise you could borrow dollars, convert, invest in euros and sell the euros forward for a riskless profit.<\/p>\n<p>A puts the rates the wrong way round, as if the high-rate currency traded at a premium: <span class=\"mi\">(1.018 / 1.0056227 - 1)/0.75 = 1.64%<\/span>. That gives a USD rate below the EUR rate, which contradicts a euro forward premium.<\/p>\n<p>B adds the 9-month premium to the euro rate without annualizing it: <span class=\"mi\">2.40% + 0.56% = 2.96%<\/span>. The 0.56% premium covers 270 days, so it has to be spread over 0.75 years (and compounded with the euro rate) before it can be compared with an annualized rate.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 259,
+        category: "Market structures",
+        stem: "<p>A market has many sellers offering an identical product, and buyers and sellers can enter or leave freely. In the long run, a firm in this market is most likely to earn:<\/p>",
+        options: [
+          "positive economic profit, because many sellers compete.",
+          "positive economic profit, because each firm sets its own price.",
+          "zero economic profit, because entry continues until economic profit is eliminated."
+        ],
+        correct: 2,
+        explanation: "<p>Perfect competition features many sellers, a homogeneous product, and free entry and exit. If firms earn positive economic profit, entry occurs until that profit is competed away. Firms are price takers, not price setters.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 260,
+        category: "Monopoly",
+        stem: "<p>A monopolist faces a downward-sloping demand curve. To sell one more unit, it must lower the price on that unit and on the units it already sells. As a result, marginal revenue is most likely:<\/p>",
+        options: [
+          "equal to price.",
+          "greater than price.",
+          "less than price."
+        ],
+        correct: 2,
+        explanation: "<p>Because the price reduction applies to units that could have been sold at the higher price, the extra revenue from one more unit is less than the price of that unit. Marginal revenue equals price only for a price taker in perfect competition.<\/p>"
+      },
+      {
+        id: 23,
+        ref: 261,
+        category: "Oligopoly",
+        stem: "<p>Three large producers supply most of a market. When one of them considers a price cut, it must consider how the other two will respond. This feature of the market is best described as:<\/p>",
+        options: [
+          "mutual interdependence.",
+          "price-taking behavior.",
+          "perfectly elastic firm demand."
+        ],
+        correct: 0,
+        explanation: "<p>Oligopoly involves a few interdependent firms. Each firm's best pricing decision depends on rivals' expected reactions. Price-taking and perfectly elastic firm demand describe perfect competition, not oligopoly.<\/p>"
+      },
+      {
+        id: 24,
+        ref: 262,
+        category: "Income elasticity of demand",
+        stem: "<p>When consumers' incomes rise by 5%, the quantity demanded of a good rises by 8%, with prices unchanged. The income elasticity of demand is closest to:<\/p>",
+        options: [
+          "0.63, so the good is an inferior good.",
+          "1.60, so the good is an inferior good.",
+          "1.60, so the good is a normal good."
+        ],
+        correct: 2,
+        explanation: "<p>Income elasticity of demand is the percentage change in quantity demanded divided by the percentage change in income: 8% / 5% = 1.60. A positive income elasticity means the good is normal. The value 0.63 reverses the ratio, 5% / 8%, and a positive elasticity does not indicate an inferior good.<\/p>"
+      },
+      {
+        id: 25,
+        ref: 263,
+        category: "GDP: income approach",
+        stem: "<p>Which item is a direct component of GDP measured by the income approach?<\/p>",
+        options: [
+          "Compensation of employees.",
+          "Government transfer payments to households.",
+          "Household spending on imported consumer goods."
+        ],
+        correct: 0,
+        explanation: "<p>The income approach sums the incomes earned in production, including compensation of employees. Transfer payments are not payments for current production. Imports are subtracted in the expenditure approach and are not an income component.<\/p>"
+      },
+      {
+        id: 26,
+        ref: 264,
+        category: "Business cycle phases",
+        stem: "<p>An economy has just passed the highest point of activity in the business cycle, and output has begun to decline. The economy is most likely entering:<\/p>",
+        options: [
+          "an expansion.",
+          "a trough.",
+          "a contraction."
+        ],
+        correct: 2,
+        explanation: "<p>The peak is the turning point after which output declines. The phase that follows the peak is the contraction. An expansion is the rise toward the peak, and the trough is the low point at the end of the contraction.<\/p>"
+      },
+      {
+        id: 27,
+        ref: 265,
+        category: "Expansionary monetary policy",
+        stem: "<p>To support an economy in a recession, a central bank wants to make monetary policy more expansionary. It is most likely to:<\/p>",
+        options: [
+          "sell government securities in the open market.",
+          "raise the policy interest rate.",
+          "buy government securities in the open market."
+        ],
+        correct: 2,
+        explanation: "<p>Open-market purchases add reserves to the banking system and tend to lower short-term interest rates, which is expansionary. Selling securities and raising the policy rate are contractionary actions.<\/p>"
+      },
+      {
+        id: 28,
+        ref: 266,
+        category: "Discretionary fiscal policy",
+        stem: "<p>During a downturn, the legislature passes a new law that temporarily increases spending on public works. This action is most likely:<\/p>",
+        options: [
+          "an automatic stabilizer.",
+          "discretionary fiscal policy.",
+          "expansionary monetary policy."
+        ],
+        correct: 1,
+        explanation: "<p>Discretionary fiscal policy is a deliberate change in government spending or taxes enacted to affect the economy. An automatic stabilizer, such as unemployment benefits under existing rules, changes without new legislation. Monetary policy is conducted by the central bank, not by a spending law.<\/p>"
+      },
+      {
+        id: 29,
+        ref: 267,
+        category: "CPI versus GDP deflator",
+        stem: "<p>A price index includes imported smartphones bought by households and uses a basket whose composition is updated only periodically. Another index covers domestically produced goods, including business equipment, and its weights change with current production. The first index is most likely:<\/p>",
+        options: [
+          "the GDP deflator.",
+          "the consumer price index.",
+          "a producer price index for capital goods only."
+        ],
+        correct: 1,
+        explanation: "<p>The consumer price index reflects goods and services bought by households, can include imports, and is based on a basket that is not fully updated with current production weights. The GDP deflator covers domestic production, including capital goods, and its weights reflect current output.<\/p>"
+      },
+      {
+        id: 30,
+        ref: 268,
+        category: "Balance of payments: capital account",
+        stem: "<p>Which transaction is most likely recorded in the capital account of the balance of payments?<\/p>",
+        options: [
+          "A resident's purchase of foreign government bonds.",
+          "The export of manufactured goods.",
+          "A debt-forgiveness transfer of a non-produced, non-financial asset."
+        ],
+        correct: 2,
+        explanation: "<p>The capital account records capital transfers and acquisitions or disposals of non-produced, non-financial assets. Purchases of foreign securities are financial-account transactions, and exports of goods are current-account transactions.<\/p>"
+      },
+      {
+        id: 31,
+        ref: 269,
+        category: "Currency appreciation and depreciation",
+        stem: "<p>The exchange rate quoted as USD per EUR moves from 1.0800 to 1.1200. Over this period, the euro most likely:<\/p>",
+        options: [
+          "depreciated against the US dollar.",
+          "appreciated against the US dollar.",
+          "was unchanged, because only the quotation changed."
+        ],
+        correct: 1,
+        explanation: "<p>The quotation is the number of US dollars per euro. An increase from 1.0800 to 1.1200 means one euro buys more dollars, so the euro appreciated against the dollar.<\/p>"
+      },
+      {
+        id: 32,
+        ref: 270,
+        category: "Forward premium and forward rate",
+        stem: "<p>The spot rate is 1.4000 domestic currency units per unit of foreign currency. The 180-day forward quote is at a discount of 70 points. If points are quoted in units of 0.0001, the 180-day forward rate is closest to:<\/p>",
+        options: [
+          "1.3930",
+          "1.4070",
+          "1.3300"
+        ],
+        correct: 0,
+        explanation: "<p>A forward discount is subtracted from the spot rate. Seventy points equal 0.0070, so the forward rate is 1.4000 − 0.0070 = 1.3930. Adding the points gives 1.4070, which would be a premium. Subtracting 0.0700 gives 1.3300, which misplaces the decimal point.<\/p>"
+      },
+      {
+        id: 33,
+        ref: 271,
+        category: "Absolute advantage",
+        stem: "<p>Country X can produce more cloth per hour of labor than Country Y, regardless of what else each country produces. Country X is most likely said to have:<\/p>",
+        options: [
+          "a comparative advantage in cloth, which is the same thing as producing more per hour.",
+          "an absolute advantage in cloth.",
+          "no basis for trade, because it is more productive."
+        ],
+        correct: 1,
+        explanation: "<p>An absolute advantage means being able to produce more of a good with the same resources, or the same amount with fewer resources. Comparative advantage depends on opportunity cost, not simply on higher output per hour. Being more productive does not by itself eliminate gains from trade.<\/p>"
+      },
+      {
+        id: 34,
+        ref: 272,
+        category: "Aggregate supply shifts",
+        stem: "<p>A lasting increase in labor productivity, with other factors unchanged, is most likely to shift the short-run aggregate supply curve:<\/p>",
+        options: [
+          "to the left, raising the price level.",
+          "to the right, lowering the price level for a given level of aggregate demand.",
+          "not at all, because productivity affects only aggregate demand."
+        ],
+        correct: 1,
+        explanation: "<p>Higher productivity lowers unit costs, so firms are willing to supply more at each price level. Short-run aggregate supply shifts to the right, which tends to lower the price level for a given aggregate demand.<\/p>"
+      },
+      {
+        id: 35,
+        ref: 273,
+        category: "Natural monopoly",
+        stem: "<p>A natural monopoly is most likely to arise when:<\/p>",
+        options: [
+          "many firms can produce at the same low cost as one firm.",
+          "one firm can supply the entire market at a lower average cost than two or more firms.",
+          "the product is homogeneous and entry is unrestricted."
+        ],
+        correct: 1,
+        explanation: "<p>A natural monopoly occurs when economies of scale allow one firm to serve the whole market at a lower cost than several firms. Equal costs across many firms and unrestricted entry describe competitive conditions, not a natural monopoly.<\/p>"
+      },
+      {
+        id: 36,
+        ref: 313,
+        category: "Short-run aggregate supply shock",
+        stem: "<p>An economy starts in long-run macroeconomic equilibrium at potential GDP (<span class=\"mi\">Y<sup>*<\/sup><\/span>) and price level <span class=\"mi\">P<sub>0<\/sub><\/span>. A sudden, severe spike in global energy and shipping costs shifts the short-run aggregate supply (SRAS) curve sharply to the left, creating stagflation (real GDP falls below <span class=\"mi\">Y<sup>*<\/sup><\/span> while the price level rises above <span class=\"mi\">P<sub>0<\/sub><\/span>). Assume potential GDP (<span class=\"mi\">Y<sup>*<\/sup><\/span>) is unchanged and policymakers respond with aggressive expansionary monetary and fiscal policy to shift the aggregate demand (AD) curve to the right until real GDP returns to <span class=\"mi\">Y<sup>*<\/sup><\/span>. Compared with taking no policy action and allowing the economy to self-correct back to <span class=\"mi\">Y<sup>*<\/sup><\/span>, the aggressive expansionary response will <em>most likely<\/em> result in:<\/p>",
+        options: [
+          "a return to both potential output and the original price level <span class=\"mi\">P<sub>0<\/sub><\/span>, because higher aggregate demand restores capacity utilization and lowers unit costs.",
+          "a faster return of real GDP to potential output, at the cost of a permanently higher price level and higher inflation risk.",
+          "a slower return of real GDP to potential output, because higher inflation crowds out private investment and shifts long-run aggregate supply (LRAS) to the left."
+        ],
+        correct: 1,
+        explanation: "<p>In the AD–AS framework, a negative supply shock (such as an energy-cost surge) shifts the SRAS curve upward and to the left. The short-run equilibrium moves from <span class=\"mi\">(Y<sup>*<\/sup>, P<sub>0<\/sub>)<\/span> to a stagflationary point <span class=\"mi\">(Y<sub>1<\/sub>, P<sub>1<\/sub>)<\/span> with lower output (<span class=\"mi\">Y<sub>1<\/sub> &lt; Y<sup>*<\/sup><\/span>, rising unemployment) and a higher price level (<span class=\"mi\">P<sub>1<\/sub> &gt; P<sub>0<\/sub><\/span>). This creates a classic policy dilemma because demand-management tools move output and inflation in opposite directions:<\/p>\n<ul><li><strong>No policy action (self-correction):<\/strong> With real GDP below potential, high unemployment and idle capacity eventually exert downward pressure on nominal wages and other input prices. That gradually shifts SRAS back to the right until the economy returns to <span class=\"mi\">(Y<sup>*<\/sup>, P<sub>0<\/sub>)<\/span>. While this avoids permanently higher prices, adjustment can be painfully slow when wages are sticky downward.<\/li><li><strong>Expansionary AD policy (accommodation):<\/strong> Boosting aggregate demand shifts AD to the right, moving the economy <em>up along<\/em> the shifted SRAS curve to a new equilibrium <span class=\"mi\">(Y<sup>*<\/sup>, P<sub>2<\/sub>)<\/span> where <span class=\"mi\">P<sub>2<\/sub> &gt; P<sub>1<\/sub> &gt; P<sub>0<\/sub><\/span>. Real GDP and employment recover to potential much faster, but at the cost of a permanently higher price level (<span class=\"mi\">P<sub>2<\/sub><\/span>) and the risk that higher inflation expectations become entrenched.<\/li><\/ul>\n<p>Option A is incorrect because shifting AD to the right pushes equilibrium <em>up<\/em> along SRAS, raising the price level further above <span class=\"mi\">P<sub>1<\/sub><\/span> rather than returning it to <span class=\"mi\">P<sub>0<\/sub><\/span>; only a rightward shift of SRAS restores <span class=\"mi\">(Y<sup>*<\/sup>, P<sub>0<\/sub>)<\/span>. Option C is incorrect because expansionary AD policy accelerates—rather than slows—the return of real GDP to <span class=\"mi\">Y<sup>*<\/sup><\/span>, and a short-run demand stimulus does not shift the vertical LRAS curve to the left.<\/p>"
+      },
+      {
+        id: 37,
+        ref: 327,
+        category: "Savings–investment–fiscal–trade identity and capital flows",
+        stem: "<p>In a small open economy, national income accounts initially show private saving (<span class=\"mi\">S<\/span>) of LC 460 billion, gross private domestic investment (<span class=\"mi\">I<\/span>) of LC 510 billion, and a government fiscal deficit (<span class=\"mi\">G - T<\/span>) of LC 65 billion. During the following year, the government enacts a fiscal consolidation that reduces the fiscal deficit by LC 40 billion, while private saving declines by LC 15 billion and gross private domestic investment rises by LC 10 billion.<\/p>\n<p>Based on the fundamental macroeconomic savings–investment identity, the economy's new external balance is <em>closest<\/em> to:<\/p>",
+        options: [
+          "A trade deficit of LC 100 billion financed by a net capital inflow of LC 100 billion.",
+          "A trade deficit of LC 50 billion financed by a net capital inflow of LC 50 billion.",
+          "A trade deficit of LC 100 billion accompanied by a net capital outflow of LC 100 billion."
+        ],
+        correct: 0,
+        explanation: "<p>In national income accounting, total output equals both total expenditure and total income allocation:<\/p>\n<div class=\"math-block\">Y = C + I + G + (X - M) = C + S + T<\/div>\n<p>Canceling household consumption (<span class=\"mi\">C<\/span>) from both sides and rearranging yields the <strong>fundamental macroeconomic savings–investment identity<\/strong>:<\/p>\n<div class=\"math-block\">(X - M) = (S - I) + (T - G) = (S - I) - (G - T)<\/div>\n<p>Notice the economic intuition: total national saving is private saving plus public saving, <span class=\"mi\">S + (T - G)<\/span>. Whenever a country's total national saving is <em>less<\/em> than its domestic investment (<span class=\"mi\">I<\/span>), it must import more goods and services than it exports (<span class=\"mi\">X - M &lt; 0<\/span>, a trade/current account deficit) and finance that shortfall by borrowing from abroad—a <strong>net capital inflow<\/strong> (financial account surplus) of the same magnitude. Conversely, when national saving exceeds domestic investment, the country runs a trade surplus (<span class=\"mi\">X - M &gt; 0<\/span>) and lends the excess abroad (a net capital outflow).<\/p>\n<p><strong>Step 1: Compute the new values after the fiscal and private-sector shifts.<\/strong><\/p>\n<ul><li>New private saving: <span class=\"mi\">S = 460 - 15 = <span class=\"mtext\">LC <\/span> 445<span class=\"mtext\"> billion<\/span><\/span><\/li><li>New domestic investment: <span class=\"mi\">I = 510 + 10 = <span class=\"mtext\">LC <\/span> 520<span class=\"mtext\"> billion<\/span><\/span><\/li><li>New fiscal deficit: <span class=\"mi\">G - T = 65 - 40 = <span class=\"mtext\">LC <\/span> 25<span class=\"mtext\"> billion<\/span><\/span> (so public saving is <span class=\"mi\">T - G = -<span class=\"mtext\">LC <\/span> 25<span class=\"mtext\"> billion<\/span><\/span>)<\/li><\/ul>\n<p><strong>Step 2: Solve for the new trade balance (<span class=\"mi\">X - M<\/span>).<\/strong><\/p>\n<div class=\"math-block\">X - M = (S - I) - (G - T) = (445 - 520) - 25 = -75 - 25 = -<span class=\"mtext\">LC <\/span> 100<span class=\"mtext\"> billion<\/span><\/div>\n<p>Equivalently, total national saving is <span class=\"mi\">445 - 25 = <span class=\"mtext\">LC <\/span> 420<\/span> billion, which falls short of domestic investment (LC 520 billion) by LC 100 billion. Although the trade deficit narrowed from its initial level of <span class=\"mi\">(460 - 510) - 65 = -<span class=\"mtext\">LC <\/span> 115<\/span> billion to <span class=\"mi\">-<span class=\"mtext\">LC <\/span> 100<\/span> billion, the country still runs a <strong>trade deficit of LC 100 billion<\/strong>, which must be financed by a <strong>net capital inflow of LC 100 billion<\/strong> (foreigners buying domestic assets or lending to domestic residents). Thus, <strong>A<\/strong> is correct.<\/p>\n<p>Option B commits a classic sign error by <em>adding<\/em> the fiscal deficit instead of subtracting it: <span class=\"mi\">(445 - 520) + 25 = -<span class=\"mtext\">LC <\/span> 50<\/span> billion. A fiscal <em>deficit<\/em> (<span class=\"mi\">G &gt; T<\/span>) represents <em>negative<\/em> public saving and therefore <em>reduces<\/em> national saving, widening the trade deficit rather than shrinking it. Option C computes the LC 100 billion trade deficit correctly but reverses the balance-of-payments financing direction: a current account (trade) deficit corresponds to a <strong>net capital inflow<\/strong> (net borrowing from abroad), not a net capital outflow.<\/p>"
+      },
+      {
+        id: 38,
+        ref: 365,
+        category: "Geopolitical risk",
+        stem: "<p>A global macro analyst is building a geopolitical risk dashboard and logs three developments:<\/p>\n<ol><li>A national referendum on whether Country X should leave a customs union, scheduled for a known date six months from now.<\/li><li>A wave of state-sponsored ransomware attacks on port and logistics operators that has grown steadily in frequency and sophistication over several years and is expected to keep spreading.<\/li><li>A sudden, unannounced military coup in a major cobalt-exporting country that immediately suspends export licences.<\/li><\/ol>\n<p>Using the CFA Institute classification of geopolitical risk, which classification of the three developments is most accurate?<\/p>",
+        options: [
+          "(1) Event risk; (2) Exogenous risk; (3) Thematic risk.",
+          "(1) Exogenous risk; (2) Thematic risk; (3) Event risk.",
+          "(1) Event risk; (2) Thematic risk; (3) Exogenous risk."
+        ],
+        correct: 2,
+        explanation: "<p>The Level I geopolitics reading sorts geopolitical risk into three types, depending on how the risk arrives and how predictable its timing is:<\/p>\n<ul><li><strong>Event risk<\/strong> evolves around <strong>set, known dates<\/strong>, such as elections, referendums, new legislation taking effect, or summits. Investors know <em>when<\/em> it will happen but not the outcome, so they can position ahead of it. The scheduled referendum (1) is event risk.<\/li><li><strong>Exogenous risk<\/strong> is a <strong>sudden or unanticipated<\/strong> shock that hits a country's cooperative stance, the ability of non-state actors to globalize, or both. Examples are uprisings, coups, invasions and the aftermath of natural disasters. The unannounced coup that halts cobalt exports (3) is exogenous risk.<\/li><li><strong>Thematic risk<\/strong> covers <strong>known risks that evolve and expand over a period of time<\/strong>, such as climate change, migration patterns, the rise of cyber threats and the spread of misinformation. The multi-year, escalating ransomware campaign (2) is thematic risk.<\/li><\/ul>\n<p>The reading then assesses each risk by its <strong>likelihood<\/strong>, its <strong>velocity<\/strong> (how fast it hits markets) and the <strong>size and nature of its impact<\/strong>. Exogenous shocks such as the coup usually have the highest velocity, with an immediate price reaction in cobalt and the stocks that depend on it. Thematic risks tend to have low velocity but long-lasting, structural effects.<\/p>\n<ul><li>A swaps (2) and (3). The ransomware wave is not sudden: it is a known, slowly expanding threat, so it is thematic. The coup is not a gradual theme: it is an unanticipated shock, so it is exogenous.<\/li><li>B confuses \"a single discrete event\" with \"event risk\". A coup is a discrete event, but event risk in this framework means a risk tied to a <strong>scheduled, known date<\/strong>. The coup was unannounced, so it is exogenous. The referendum, which has a set date, is the event risk, not an exogenous one.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "03-economics.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">The replacement questions taken from saequus/cfa-level1-eval v1.1.0 are AI-written and were reviewed by the owner. Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>

@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CFA Level I Ethics: Practice Quiz (54 Questions)</title>
+  <style>
+    :root {
+      --navy: #0b1f3a;
+      --navy-light: #16325b;
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #dc2626;
+      --rose-bg: #fef2f2;
+      --rose-border: #fecaca;
+      --amber: #d97706;
+      --amber-bg: #fffbeb;
+      --amber-border: #fde68a;
+      --blue-bg: #eff6ff;
+      --blue-text: #1e40af;
+      --blue-border: #bfdbfe;
+      --radius: 12px;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .topbar {
+      background: var(--navy);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      box-shadow: 0 2px 8px rgba(11, 31, 58, 0.25);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+    }
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .brand p {
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .score-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+    }
+    .score-pill strong { color: #34d399; }
+    .score-pill .acc { color: #fcd34d; font-weight: 700; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+      font-family: inherit;
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-dark {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.22);
+    }
+    .btn-dark:hover:not(:disabled) { background: rgba(255, 255, 255, 0.18); }
+    .btn-amber {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-amber:hover:not(:disabled) { background: #fbbf24; }
+    .btn-primary {
+      background: var(--navy);
+      color: #fff;
+      padding: 10px 18px;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-light); }
+    .btn-outline {
+      background: var(--surface);
+      color: var(--text);
+      border-color: var(--border-strong);
+      padding: 10px 16px;
+    }
+    .btn-outline:hover:not(:disabled) { background: var(--surface-alt); }
+    .btn-danger {
+      background: var(--rose);
+      color: #fff;
+      padding: 8px 14px;
+    }
+    .btn-danger:hover:not(:disabled) { background: #b91c1c; }
+    .mobile-only { display: none; }
+
+    /* Layout */
+    .container {
+      max-width: 1240px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      gap: 22px;
+      flex: 1;
+      align-items: flex-start;
+    }
+    .main-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .sidebar {
+      width: 280px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 76px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .card-pad { padding: 20px 24px; }
+
+    /* Filter Bar */
+    .filter-bar {
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .filter-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    select.filter-select {
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 6px 10px;
+      outline: none;
+    }
+    select.filter-select:focus { border-color: var(--navy); }
+    .toggle-missed {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+    .progress-meta {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Question Card */
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
+    }
+    .q-seq-badge {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .q-stem {
+      font-size: 15px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .q-stem p { margin-bottom: 10px; }
+    .q-stem p:last-child { margin-bottom: 0; }
+    .q-stem ul { margin: 8px 0 12px 22px; }
+    .q-stem li { margin-bottom: 4px; }
+
+    /* Data Tables inside Question Stem */
+    .data-table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+    }
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: center;
+    }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border-strong);
+      padding: 7px 10px;
+    }
+    .data-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .data-table td.row-head {
+      background: #f8fafc;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    /* Options */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 15px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--navy);
+      background: var(--surface-alt);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background: #f1f5f9;
+      color: #334155;
+      font-weight: 800;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-text { padding-top: 2px; }
+    .option-btn.opt-correct {
+      border-color: var(--emerald);
+      background: var(--emerald-bg);
+      color: #064e3b;
+      font-weight: 600;
+    }
+    .option-btn.opt-correct .option-letter {
+      background: var(--emerald);
+      color: #fff;
+    }
+    .option-btn.opt-wrong {
+      border-color: var(--rose);
+      background: var(--rose-bg);
+      color: #7f1d1d;
+    }
+    .option-btn.opt-wrong .option-letter {
+      background: var(--rose);
+      color: #fff;
+    }
+    .option-btn.opt-muted {
+      border-color: var(--border);
+      background: var(--surface-alt);
+      color: #94a3b8;
+    }
+
+    /* Explanation Panel */
+    .exp-card { overflow: hidden; }
+    .exp-banner {
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .exp-banner.correct { background: var(--emerald); }
+    .exp-banner.incorrect { background: var(--rose); }
+    .exp-body {
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      font-size: 14px;
+    }
+    .exp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .exp-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-box-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+      margin-bottom: 4px;
+    }
+    .exp-decision {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-decision .exp-box-title { color: #065f46; }
+    .exp-trap {
+      background: var(--amber-bg);
+      border: 1px solid var(--amber-border);
+      border-radius: 9px;
+      padding: 12px 14px;
+    }
+    .exp-trap .exp-box-title { color: #92400e; }
+
+    /* Pure CSS Math Formatting */
+    .math-block {
+      font-family: Georgia, "Times New Roman", serif;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin: 6px 0;
+      font-size: 14.5px;
+      overflow-x: auto;
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 3px;
+      line-height: 1.15;
+    }
+    .frac-num {
+      border-bottom: 1.5px solid #1e293b;
+      padding: 0 4px 2px 4px;
+      text-align: center;
+    }
+    .frac-den {
+      padding: 2px 4px 0 4px;
+      text-align: center;
+    }
+    .sqrt-wrap {
+      display: inline-flex;
+      align-items: center;
+    }
+    .sqrt-rad {
+      font-size: 1.15em;
+      line-height: 1;
+      margin-right: 1px;
+    }
+    .sqrt-body {
+      border-top: 1.5px solid #1e293b;
+      padding: 1px 3px 0 3px;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* Navigation Row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .kbd-hint {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+    kbd {
+      background: #e2e8f0;
+      color: #1e293b;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-card { padding: 16px; }
+    .sidebar-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sidebar-head h2 {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .q-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .q-grid-btn {
+      height: 34px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.1s, background 0.15s;
+    }
+    .q-grid-btn:hover { background: #e2e8f0; }
+    .q-grid-btn.st-correct {
+      background: var(--emerald);
+      border-color: #047857;
+      color: #fff;
+    }
+    .q-grid-btn.st-wrong {
+      background: var(--rose);
+      border-color: #b91c1c;
+      color: #fff;
+    }
+    .q-grid-btn.st-current {
+      outline: 2px solid var(--navy);
+      outline-offset: 1px;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 11px;
+      color: var(--text-soft);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 5px; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+    .dot.c { background: var(--emerald); }
+    .dot.w { background: var(--rose); }
+    .dot.u { background: #e2e8f0; }
+
+    /* Summary View */
+    .summary-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin: 18px 0 24px 0;
+    }
+    .kpi-box {
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+    .kpi-box.green { background: var(--emerald-bg); border-color: var(--emerald-border); }
+    .kpi-box.blue { background: var(--blue-bg); border-color: var(--blue-border); }
+    .kpi-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-soft);
+    }
+    .kpi-val {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text);
+    }
+    .kpi-box.green .kpi-val { color: #047857; }
+    .kpi-box.blue .kpi-val { color: var(--blue-text); }
+
+    .cat-bar-track {
+      width: 110px;
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 8px;
+    }
+    .cat-bar-fill {
+      height: 100%;
+      background: var(--emerald);
+      border-radius: 999px;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 920px;
+      width: 100%;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head {
+      background: var(--navy);
+      color: #fff;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h2 { font-size: 16px; font-weight: 700; }
+    .modal-head p { font-size: 12px; color: #cbd5e1; }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+    }
+    .modal-close:hover { background: rgba(255, 255, 255, 0.25); }
+    .modal-body {
+      padding: 18px 22px;
+      overflow-y: auto;
+    }
+    .formula-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .formula-table th, .formula-table td {
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .formula-table th {
+      background: var(--surface-alt);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-soft);
+    }
+    .formula-serif { font-family: Georgia, "Times New Roman", serif; }
+
+    /* Added for questions from the archive: math set in the page's serif math style */
+    .mi { font-family: Georgia, "Times New Roman", serif; }
+    .mtext { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    .mbar { text-decoration: overline; }
+    .mhat { position: relative; }
+    .mhat::before { content: "^"; position: absolute; top: -0.6em; left: 0; right: 0; text-align: center; font-size: 0.85em; }
+    .ubrace { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; margin: 0 2px; }
+    .ubrace-body { border-bottom: 1.5px solid #1e293b; padding: 0 3px 1px 3px; }
+    .ubrace-label { font-size: 0.75em; padding-top: 1px; }
+    .binom { font-size: 1.6em; line-height: 1; vertical-align: middle; }
+    .q-stem ol, .exp-body ol { margin: 8px 0 12px 22px; }
+    .q-stem li, .exp-body li { margin-bottom: 4px; }
+    .exp-body ul { margin: 0 0 0 22px; }
+    .exp-body .data-table-wrap { margin: 0; }
+    .q-ref { font-size: 12px; font-weight: 600; color: var(--text-soft); margin-left: 8px; text-transform: none; letter-spacing: 0; }
+    .topic-nav { color: #cbd5e1; font-size: 12px; font-weight: 600; text-decoration: none; border: 1px solid rgba(255, 255, 255, 0.22); border-radius: 8px; padding: 7px 11px; }
+    .topic-nav:hover { background: rgba(255, 255, 255, 0.18); color: #fff; }
+    .page-footer { max-width: 1240px; width: 100%; margin: 0 auto; padding: 4px 20px 22px 20px; font-size: 12px; color: var(--text-soft); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 960px) {
+      .container { flex-direction: column; }
+      .sidebar { width: 100%; position: static; }
+      .sidebar.mobile-hidden { display: none; }
+      .mobile-only { display: inline-flex; }
+      .exp-grid { grid-template-columns: 1fr; }
+      .summary-kpis { grid-template-columns: 1fr; }
+      .kbd-hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">CFA</div>
+        <div>
+          <h1>CFA Level I Ethics: Practice Quiz</h1>
+          <p>54 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="score-pill">
+          <span>Score:</span>
+          <strong id="header-score">0 / 0</strong>
+          <span>|</span>
+          <span id="header-accuracy" class="acc">0%</span>
+        </div>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 54 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
+        <a class="topic-nav" href="index.html">All topics</a>
+        <button id="btn-summary" class="btn btn-amber">Results</button>
+        <button id="btn-mobile-grid" class="btn btn-dark mobile-only">Grid</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <div class="container">
+    <main class="main-col">
+
+      <!-- Filter & Progress Card -->
+      <div class="card filter-bar">
+        <div class="filter-row">
+          <div class="filter-controls">
+            <label for="category-filter" class="filter-label">Category:</label>
+            <select id="category-filter" class="filter-select">
+              <option value="ALL">All Categories (54 Questions)</option>
+            </select>
+            <label class="toggle-missed">
+              <input type="checkbox" id="toggle-missed" />
+              <span>Review Missed Only</span>
+            </label>
+          </div>
+
+          <div class="progress-meta">
+            <span id="progress-text">Question 1 of 54</span>
+            <span>&bull;</span>
+            <span id="answered-count">0 answered</span>
+          </div>
+        </div>
+        <div class="progress-track">
+          <div id="progress-bar" class="progress-fill" style="width: 3.33%;"></div>
+        </div>
+      </div>
+
+      <!-- Active Quiz View -->
+      <div id="quiz-view" class="main-col" style="gap: 16px;">
+        <div class="card card-pad">
+          <div class="q-header">
+            <span id="q-category-badge" class="cat-badge">Category</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 54</span>
+          </div>
+
+          <div id="q-stem" class="q-stem"></div>
+          <div id="q-options" class="options-list"></div>
+        </div>
+
+        <!-- Immediate Step-by-Step Calculation Explanation -->
+        <div id="explanation-card" class="card exp-card hidden">
+          <div id="explanation-banner" class="exp-banner correct">
+            <span id="explanation-status">Correct!</span>
+            <span style="font-size: 12px; opacity: 0.9;">Explanation</span>
+          </div>
+          <div class="exp-body" id="exp-general" hidden></div>
+          <div class="exp-body" id="exp-structured">
+            <div class="exp-grid">
+              <div class="exp-box">
+                <div class="exp-box-title">1. Hypotheses (H<sub>0</sub> vs. H<sub>a</sub>)</div>
+                <div id="exp-hypotheses"></div>
+              </div>
+              <div class="exp-box">
+                <div class="exp-box-title">2. Degrees of Freedom &amp; Critical Value</div>
+                <div id="exp-df"></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="exp-box-title">3. Step-by-Step Arithmetic Calculation</div>
+              <div id="exp-calc"></div>
+            </div>
+
+            <div class="exp-decision">
+              <div class="exp-box-title">4. Final Decision</div>
+              <div id="exp-decision"></div>
+            </div>
+
+            <div class="exp-trap">
+              <div class="exp-box-title">5. Common CFA Exam Trap</div>
+              <div id="exp-trap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Controls -->
+        <div class="nav-row">
+          <button id="btn-prev" class="btn btn-outline">&larr; Previous</button>
+          <div class="kbd-hint">
+            Keys: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> answer &bull; <kbd>&larr;</kbd> <kbd>&rarr;</kbd> navigate
+          </div>
+          <button id="btn-next" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Empty Filter State -->
+      <div id="empty-view" class="card card-pad hidden" style="text-align: center; padding: 48px 24px;">
+        <h2 style="font-size: 18px; margin-bottom: 8px;">No questions match this filter</h2>
+        <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
+          You have not missed any questions in the selected category yet.
+        </p>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 54 Questions</button>
+      </div>
+
+      <!-- Results Summary Dashboard -->
+      <div id="summary-view" class="card card-pad hidden">
+        <div class="filter-row" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <h2 style="font-size: 20px; font-weight: 800;">Results Summary</h2>
+            <p style="font-size: 13px; color: var(--text-soft);">Category-by-category accuracy breakdown</p>
+          </div>
+          <div style="display: flex; gap: 8px;">
+            <button id="btn-back-quiz" class="btn btn-outline">Back to Quiz</button>
+            <button id="btn-summary-shuffle" class="btn btn-danger">&#8635; Shuffle &amp; Restart</button>
+          </div>
+        </div>
+
+        <div class="summary-kpis">
+          <div class="kpi-box">
+            <div class="kpi-label">Answered</div>
+            <div id="sum-answered" class="kpi-val">0 / 54</div>
+          </div>
+          <div class="kpi-box green">
+            <div class="kpi-label">Correct</div>
+            <div id="sum-correct" class="kpi-val">0</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Accuracy</div>
+            <div id="sum-accuracy" class="kpi-val">0%</div>
+          </div>
+        </div>
+
+        <div class="data-table-wrap">
+          <table class="formula-table">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th style="text-align: center;">Answered</th>
+                <th style="text-align: center;">Correct</th>
+                <th style="text-align: right;">Accuracy</th>
+              </tr>
+            </thead>
+            <tbody id="summary-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Right Sidebar: Question Navigator -->
+    <aside id="sidebar" class="sidebar mobile-hidden">
+      <div class="card sidebar-card">
+        <div class="sidebar-head">
+          <h2>Question Navigator (Shuffled)</h2>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 54</span>
+        </div>
+        <div id="question-grid" class="q-grid"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot c"></span> Correct</span>
+          <span class="legend-item"><span class="dot w"></span> Incorrect</span>
+          <span class="legend-item"><span class="dot u"></span> Unanswered</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    // Capture pristine HTML before any DOM mutations so "Download HTML" exports a fresh, auto-shuffling file
+    let PRISTINE_HTML = "";
+
+    function frac(num, den) {
+      return `<span class="frac"><span class="frac-num">${num}</span><span class="frac-den">${den}</span></span>`;
+    }
+    function sqrt(body) {
+      return `<span class="sqrt-wrap"><span class="sqrt-rad">&radic;</span><span class="sqrt-body">${body}</span></span>`;
+    }
+    function mBlock(content) {
+      return `<div class="math-block">${content}</div>`;
+    }
+
+    // 54 CFA Level I Ethics practice questions
+    const QUESTION_BANK = [
+      {
+        id: 1,
+        ref: 4,
+        category: "Standard III",
+        stem: "<p>Mira Kovacs, CFA, is a portfolio manager at Danube Asset Management. Her firm gets a small allocation of a heavily oversubscribed IPO. The IPO is suitable for 40 of her discretionary client accounts. One of those 40 is a fee-paying account owned by her adult brother. It is managed under the firm's standard agreement, and Kovacs has no beneficial interest in it. To avoid any appearance of favouritism, she splits the shares pro rata among the other 39 accounts and leaves her brother's account out. Under the CFA Institute Standards of Professional Conduct, Kovacs has:<\/p>",
+        options: [
+          "not violated the Standards, because leaving out a family account is the conservative choice when shares are scarce.",
+          "violated the Standards, because her brother's account should have been treated like any other client account.",
+          "violated the Standards, because she should have disclosed the family relationship and gotten consent from all 40 clients before allocating."
+        ],
+        correct: 1,
+        explanation: "<p>The Standards treat a family member's account that is a real, fee-paying client account the same as any other client account. Such accounts should get neither special treatment nor worse treatment because of the family relationship. Fair Dealing asks for a fair, objective allocation, like pro rata, among all clients the investment suits. Her brother is eligible, and leaving him out because he's her brother puts that client at a disadvantage. That's a violation, even though she meant well.<\/p>\n<p>Option A is the trap. Leaving out her <em>own<\/em> account, or one where she has a beneficial interest, would be correct, because then she'd be competing with her clients. She has no beneficial interest here, so that reasoning doesn't apply. Option C makes up a requirement. Disclosing a conflict is good practice, but no standard says she needs consent from every client before a pro rata allocation, and disclosure wouldn't fix the unfair exclusion anyway.<\/p>"
+      },
+      {
+        id: 2,
+        ref: 7,
+        category: "Standard I",
+        stem: "<p>Lena Wójcik, CFA, manages a discretionary portfolio for a wealthy private client. After a year of strong returns, the client sends her two premium tickets to an international football match as a thank-you. The tickets are worth well more than her firm's usual small-gift limit. Wójcik's best course of action is to:<\/p>",
+        options: [
+          "turn down the tickets, because accepting any gift over the firm's limit violates Standard I(B) Independence and Objectivity.",
+          "accept the tickets and disclose the gift to her employer.",
+          "accept the tickets without telling anyone, because a gift from a client for past performance doesn't create a conflict."
+        ],
+        correct: 1,
+        explanation: "<p>Under Standard I(B), the gifts to worry about most are from parties that could sway your judgment. Those include companies you cover, brokers, and people who want your business. A gift from a client is treated differently. The client is the person you already work for, so a thank-you for past performance doesn't pull you away from their interests. Still, the guidance says members should disclose such gifts to their employer, ideally before accepting. That way the employer can judge whether the gift could affect how fairly she treats her other clients.<\/p>\n<ul><li>A goes too far. Firm gift limits matter, but the Standards don't require refusing a client gift for past performance. The right step is to disclose it.<\/li><li>C skips the disclosure. Even when a gift is acceptable, the employer still needs to be told. And if the client offered a reward for <em>future<\/em> performance, Standard IV(B) Additional Compensation Arrangements would require the employer's written consent.<\/li><\/ul>"
+      },
+      {
+        id: 3,
+        ref: 10,
+        category: "Standard II",
+        stem: "<p>Ewa Nowak, CFA, is an equity analyst covering a listed furniture maker. Over several weeks she combines public data on rising housing starts, industry shipment figures, and her own observation from public roads that the company's factory parking lots are full on weekends. She also talks with a junior plant employee who mentions, in general terms, that \"everyone's been busy lately\" but gives no figures. Nowak concludes earnings will beat consensus and changes her rating to \"Buy\". Under Standard II(A) Material Nonpublic Information, Nowak:<\/p>",
+        options: [
+          "violated the Standard, because her conclusion is material and wasn't public when she acted on it.",
+          "didn't violate the Standard, because she reached her conclusion by combining public information with nonmaterial nonpublic information.",
+          "violated the Standard unless her firm's compliance department approved the rating change in advance."
+        ],
+        correct: 1,
+        explanation: "<p>Mosaic theory lets an analyst piece together public information and <strong>nonmaterial<\/strong> nonpublic information to reach a conclusion that is material, and then act on it. Housing starts and shipment data are public. Watching parking lots from a public road is her own observation. The employee's vague remark has no specific figures, so it isn't material. None of the pieces is material nonpublic information on its own, so her rating change is allowed. The Standards actually encourage this kind of research.<\/p>\n<p>Option A is wrong because Standard II(A) applies to material nonpublic <em>inputs<\/em>. A material conclusion built from legitimate pieces is allowed. Option C makes up a requirement. Compliance review is good practice, but it isn't what makes acting on a mosaic permissible. She should keep records of her research, though, in case anyone later questions the call.<\/p>"
+      },
+      {
+        id: 4,
+        ref: 13,
+        category: "Standard III",
+        stem: "<p>An investment manager sends client trades to a broker that gives the manager soft-dollar credits. Which use of those credits is <em>most<\/em> consistent with the CFA Institute Code and Standards?<\/p>",
+        options: [
+          "Paying for a Bloomberg terminal used only for client portfolio analysis, plus a share of the firm's office rent in proportion to the terminal's floor space",
+          "Paying for third-party equity research used in investment decisions for the clients whose commissions generated the credits",
+          "Paying the manager's CFA exam registration fees, on the grounds that better credentials improve client portfolios"
+        ],
+        correct: 1,
+        explanation: "<p>Soft dollars fall under Standard III(A) Loyalty, Prudence, and Care. Commissions belong to the client, so the credits can only pay for research that helps make investment decisions for the clients whose commissions generated them. Third-party research used for those clients qualifies. In A, the terminal would be fine, but office rent is general firm overhead, not research. C benefits the manager personally, not the clients. On the exam, a soft-dollar use fails if any part of it pays for overhead or personal benefit.<\/p>"
+      },
+      {
+        id: 5,
+        ref: 23,
+        category: "Standard III",
+        stem: "<p>A research firm changes its recommendation on a stock from \"buy\" to \"sell\". Before the change is shared with all clients for whom the stock is suitable, a portfolio manager sells the stock from (i) her personal account and (ii) a large institutional client's discretionary account. She doesn't sell, or notify, the smaller retail clients who also hold it. The most accurate conclusion is that the manager:<\/p>",
+        options: [
+          "violated Fair Dealing by favoring the institutional client, but trading her personal account is acceptable if firm policy allows personal trading after a recommendation decision.",
+          "violated both Fair Dealing, by not treating all clients fairly when the recommendation changed, and Priority of Transactions, by trading personally before clients were informed.",
+          "did not violate the Standards if the institutional mandate was discretionary and her personal trade came only after the decision was implemented for that one client."
+        ],
+        correct: 1,
+        explanation: "<p>Standard III(B) Fair Dealing requires members to treat all clients fairly when making recommendations or taking investment action. When a recommendation changes, clients for whom it's suitable should get a fair chance to act on it. Favoring one large account while leaving smaller retail holders uninformed is a classic violation. Standard VI(B) Priority of Transactions says client transactions come before transactions in which the member is the beneficial owner. Trading her own account before clients have been informed puts her ahead of them.<\/p>\n<p>A is right about Fair Dealing but wrong that the personal trade is fine. C is wrong because a discretionary mandate doesn't justify favoring one client over others, and her personal trade still came before the other clients were informed.<\/p>"
+      },
+      {
+        id: 6,
+        ref: 33,
+        category: "Standard VII",
+        stem: "<p>Marek Kowal passed the Level III exam in June 2026. He doesn't yet have the required 4,000 hours of work experience, so he hasn't been awarded the charter, and he isn't registered for any further CFA exam. He's printing new business cards. Under Standard VII(B), which of the following is most appropriate?<\/p>",
+        options: [
+          "Kowal may call himself a \"CFA Program candidate\" until his charter is awarded.",
+          "Kowal may state that he has passed all three levels of the CFA Program, but may not use a title such as \"CFA Level III\".",
+          "Kowal may use \"CFA (pending)\" because only the work experience is left."
+        ],
+        correct: 1,
+        explanation: "<p>Standard VII(B) says you must not misrepresent or exaggerate what CFA membership, the charter or candidacy means. Three rules settle this one.<\/p>\n<ol><li>You're a candidate only while you're registered for an exam or waiting for results. Kowal has his Level III result and no exam booked, so he isn't a candidate. That rules out A.<\/li><li>There's no partial designation, such as \"CFA Level III\" or \"CFA in progress\". The designation is earned only when the charter is awarded. \"CFA (pending)\" implies an expected designation, which is exactly what the Standard forbids. That rules out C.<\/li><li>Factual statements are fine. He can say he passed all three levels, or that he passed Level III in 2026, as long as he doesn't turn it into a title.<\/li><\/ol>\n<p>The exam also likes these points: \"CFA\" is used as an adjective (\"CFA charterholder\", never \"a CFA\"), and you may not claim that passing on the first try or with high scores makes you a better investment professional.<\/p>"
+      },
+      {
+        id: 7,
+        ref: 43,
+        category: "Standard IV",
+        stem: "<p>Marta Kowalski is a portfolio manager at Vistula Asset Management, and she has no non-compete or non-solicitation agreement. She decides to start her own advisory firm. While still employed, and on weekends on her own time, she registers the new company's name and signs an office lease. One evening, also while still employed, she uses her personal phone to call five of her largest Vistula clients. She tells them she's leaving soon and invites them to move their accounts to her new firm. Two weeks after resigning, she contacts other former clients whose names she remembers, using contact details from a public business directory. She takes no client records with her.<\/p>\n<p>Which of Marta's actions most likely violates the Standards?<\/p>",
+        options: [
+          "Registering the company and signing the lease before resigning",
+          "Phoning the five clients before resigning to invite them to follow her",
+          "Contacting former clients after resigning, using names she remembers and public contact details"
+        ],
+        correct: 1,
+        explanation: "<p>While you're still employed, you may prepare to compete on your own time and with your own resources. Registering a company and signing a lease don't harm your employer, so A is fine. Once you've left, and with no non-compete or non-solicitation agreement, you may contact former clients. Names from memory and public contact details are acceptable, but taking or copying firm records isn't, so C is also fine. The violation is soliciting your employer's clients for a competing business while still employed and paid by them. Using a personal phone or calling after hours doesn't change that.<\/p>"
+      },
+      {
+        id: 8,
+        ref: 53,
+        category: "Standard IV",
+        stem: "<p>Mira Novak, CFA, has just been promoted to head of equity research, where she'll supervise six analysts. She finds the firm has no procedures for pre-clearing or reporting personal trades and no monitoring of trades ahead of research changes. She sends senior management a written proposal for proper procedures. Management says it will \"consider it next year\" and asks her to start supervising immediately.<\/p>\n<p>To comply with the Standards, Novak should most appropriately:<\/p>",
+        options: [
+          "Accept the role, because the gaps came before her promotion and she can rely on each analyst to follow the Code and Standards personally",
+          "Decline in writing to accept supervisory responsibility until the firm adopts reasonable compliance procedures, and document her recommendations",
+          "Accept the role but immediately report the firm to CFA Institute's Professional Conduct Program and the regulator"
+        ],
+        correct: 1,
+        explanation: "<p>Under IV(C), a supervisor must make reasonable efforts to ensure that the people under her authority comply with the rules. She can't do that without an adequate compliance system. When procedures are inadequate, she should tell management and recommend fixes. If the firm won't adopt them, she should decline supervisory responsibility in writing until it does.<\/p>\n<p>A is wrong because a supervisor can't pass her responsibility on to her staff's personal ethics, and it doesn't matter that she inherited the gap. C is wrong because the Standards don't require her to report the firm externally here, and accepting the role would still breach IV(C).<\/p>"
+      },
+      {
+        id: 9,
+        ref: 63,
+        category: "Standard III",
+        stem: "<p>Ana Morales, CFA, is preparing a brochure for her firm's small-cap value strategy. The brochure (1) shows 10-year composite returns that leave out three accounts closed after several years of underperformance, and (2) shows a three-year backtest of a new quantitative overlay, clearly labeled \"hypothetical, simulated results; not actual trading.\" A footnote says, \"Past performance is not indicative of future results.\" Which practice most likely violates the Standards?<\/p>",
+        options: [
+          "Both practices",
+          "Only leaving out the closed accounts",
+          "Neither practice, because the footnote gives adequate disclosure"
+        ],
+        correct: 1,
+        explanation: "<p>Standard III(D) requires performance information to be fair, accurate and complete. Dropping terminated underperformers creates survivorship bias and overstates the record. Those accounts belong in the composite for the periods they were managed. Backtested results aren't banned, as long as they're clearly labeled as hypothetical, which these are.<\/p>\n<p>A is wrong because the labeled backtest is acceptable. C is wrong because a generic disclaimer can't fix a misleading number.<\/p>"
+      },
+      {
+        id: 10,
+        ref: 73,
+        category: "Standard II",
+        stem: "<p>Lena Kowal manages a small-cap equity fund that reports performance quarterly. In the last week of the quarter, she does three things:<\/p>\n<ol><li>In the last ten minutes of the quarter's final trading day, she places several small buy orders in three thinly traded stocks the fund already holds heavily. The orders push their closing prices up.<\/li><li>To exit a large position in an illiquid stock, she splits the sell order into small pieces over five days to reduce price impact.<\/li><li>She sells a holding at a loss to realize a tax loss for the fund's taxable investors, then buys a similar but not identical stock in the same industry.<\/li><\/ol>\n<p>Which of these actions most likely violate Standard II(B)?<\/p>",
+        options: [
+          "Action 1 only",
+          "Actions 1 and 2",
+          "Actions 1 and 3"
+        ],
+        correct: 0,
+        explanation: "<p>Standard II(B) bans practices that distort prices or inflate trading volume to mislead other market participants. Manipulation can be based on information, such as false rumors or a pump and dump, or on transactions, meaning trades that create a false picture of price or volume. The test is intent to mislead, not whether a trade happens to move the price.<\/p>\n<ul><li><strong>Action 1<\/strong> is \"marking the close.\" Tiny orders at the close, in illiquid stocks the fund already owns, serve only to lift the quarter-end valuation and reported performance. That creates a misleading price, so it's a violation.<\/li><li><strong>Action 2<\/strong> is normal best execution. Splitting a big order to reduce market impact helps clients and doesn't deceive anyone. The guidance says the standard doesn't prohibit legitimate trading strategies that exploit differences in market power, information or other inefficiencies. That rules out B.<\/li><li><strong>Action 3<\/strong> is ordinary tax-loss harvesting. The trades are real, at market prices and for a genuine client purpose, so there's no false picture of price or volume. That rules out C.<\/li><\/ul>"
+      },
+      {
+        id: 11,
+        ref: 83,
+        category: "Standard III",
+        stem: "<p>Marta Kowal, CFA, is a portfolio manager at a wealth management firm. Which of these actions most likely violates the Standards?<\/p>",
+        options: [
+          "During a CFA Institute Professional Conduct Program investigation, she gives investigators a former client's account details.",
+          "She discovers that a current client is laundering money through his account and reports it to the authorities, as local law requires.",
+          "To show a prospective client her experience, she names a well-known local entrepreneur who left the firm two years ago and describes how she unwound his concentrated stock position."
+        ],
+        correct: 2,
+        explanation: "<p>Standard III(E) requires members to keep information about current, former and prospective clients confidential. There are three exceptions:<\/p>\n<ul><li>the information concerns illegal activity by the client,<\/li><li>the law requires disclosure, or<\/li><li>the client gives permission.<\/li><\/ul>\n<p>The duty continues after the client relationship ends. In C, Kowal reveals a former client's identity and holdings without his permission, and no exception applies. She could tell the story anonymously, as long as no one could identify him.<\/p>\n<p>A is fine, because the Standards specifically allow sharing information with the Professional Conduct Program. B is fine, because the law requires the disclosure and it concerns the client's illegal activity. In practice, she would usually check with compliance or legal first.<\/p>"
+      },
+      {
+        id: 12,
+        ref: 93,
+        category: "Standard I",
+        stem: "<p>Elena Novak, CFA, is writing a European utilities report for her firm, Baltic Capital. Which action most likely violates Standard I(C)?<\/p>",
+        options: [
+          "She includes Eurostat electricity price data and index levels from a recognized index provider without naming the sources.",
+          "She paraphrases a valuation model and main conclusions from a competing broker's report, attributing them only to “industry sources.”",
+          "She uses a sector model developed for Baltic Capital by a colleague who has since left, without naming that colleague."
+        ],
+        correct: 1,
+        explanation: "<p>Plagiarism includes using another person's ideas, models or conclusions without proper attribution—not just copying their exact words.<\/p>\n<p>B violates the standard. Paraphrasing doesn't make the analysis hers, and “industry sources” doesn't adequately identify the original source. She should acknowledge the analyst or firm responsible.<\/p>\n<p>A falls within the guidance's exception for factual information from recognized financial and statistical reporting services. Naming the sources is still good practice.<\/p>\n<p>C is permitted because research developed for the firm remains available for the firm's use after its creator leaves. Elena needn't credit the former employee individually, but she must not falsely claim to have personally developed the model. This differs from taking research from a previous employer.<\/p>"
+      },
+      {
+        id: 13,
+        ref: 103,
+        category: "Standard I",
+        stem: "<p>Ana Petrova, CFA, lives and works in Country N, which has no securities laws covering conflict-of-interest disclosure. All her clients are retail investors in Country L. Country L's law requires conflicts to be disclosed only to institutional clients, and it says the law of the place where the business is done governs. A fund sponsor pays Petrova a fee for every client she puts into its funds. What does she need to do to comply with the Code and Standards?<\/p>",
+        options: [
+          "Nothing more than Country L requires. L's law explicitly governs, and it doesn't require disclosure to retail clients.",
+          "Disclose the fee arrangement to all of her clients, because the Code and Standards are stricter than the applicable law.",
+          "Nothing, because she lives in Country N, and the rule is to follow the law of the member's home country."
+        ],
+        correct: 1,
+        explanation: "<p>Standard I(A) says members must follow whichever is stricter, the applicable law or the Code and Standards. Because Country L's law says local law governs, L's law is the applicable law here. L only requires disclosure to institutional clients. Standard VI(A), Disclosure of Conflicts, is stricter: it requires full disclosure of any arrangement that could reasonably be expected to impair objectivity, to every client and prospect it affects. So Petrova has to follow the Code and tell all her clients about the sponsor fee. Standard VI(C), Referral Fees, points the same way.<\/p>\n<p>A is the trap where a less strict local law seems to override the Code. It never does, because the law only governs when it's stricter. C fails twice. Home-country law doesn't automatically apply when L's law says local law governs, and even if it did, Country N has no relevant law, so the Code would still bind her. This setup, a member living in a country with no law and working under a less strict one, comes straight from the Handbook's applicable-law examples. Every version of it has the same answer: follow the strictest rule.<\/p>"
+      },
+      {
+        id: 14,
+        ref: 113,
+        category: "Standard VII",
+        stem: "<p>Right after sitting the Level I exam, Marta posts three statements on her personal blog:<\/p>\n<ol><li>\"The exam was much harder than I expected. I'm glad I put in over 300 hours.\"<\/li><li>\"If you're sitting the next window, know CFA Institute's published topic weights. Ethics alone is 15–20%.\"<\/li><li>\"Surprisingly few questions tested derivatives. I'd put extra time into swap pricing, which came up several times.\"<\/li><\/ol>\n<p>Which statement or statements most likely violate the Code and Standards?<\/p>",
+        options: [
+          "Statement 3 only",
+          "Statements 2 and 3 only",
+          "Statements 1 and 3 only"
+        ],
+        correct: 0,
+        explanation: "<p>Standard VII(A) prohibits any conduct that undermines the integrity, validity or security of CFA Institute programs. Every candidate signs a pledge to keep exam content confidential. That covers more than specific questions: it also covers which topics or formulas were tested and how heavily, because sharing that gives future candidates an unfair advantage.<\/p>\n<p>Statement 1 is fine, because saying the exam was hard and how long you studied reveals nothing about its content. Statement 2 is fine too, because the topic weights are published on CFA Institute's website. Statement 3 is a violation, because it discloses what the actual exam emphasized.<\/p>\n<p>B wrongly treats public topic weights as confidential, and C wrongly treats a general comment about difficulty as a disclosure. The standard applies to candidates outside their professional work too, including on a personal blog.<\/p>"
+      },
+      {
+        id: 15,
+        ref: 123,
+        category: "Standard IV",
+        stem: "<p>Marta Kowalczyk, CFA, manages a growth equity portfolio for a family foundation as an employee of Vistula Asset Management. The foundation's chair offers her a personal bonus of €15,000, paid directly by the foundation, if the portfolio beats its benchmark by more than 3% this year. Kowalczyk emails her supervisor with the full terms of the offer, including the amount, the performance hurdle and who would pay it. The supervisor never replies. A week later, Kowalczyk accepts the offer in writing and tells the foundation she has informed her employer. Under the CFA Institute Standards, Kowalczyk has most likely:<\/p>",
+        options: [
+          "not violated the Standards, because she gave her employer full written disclosure before accepting the arrangement.",
+          "violated the Standards, because she accepted the arrangement without first getting written consent from her employer.",
+          "not violated the Standards, because the bonus rewards performance that also benefits the client, so it creates no conflict with her employer's interests."
+        ],
+        correct: 1,
+        explanation: "<p><strong>Standard IV(B), Additional Compensation Arrangements<\/strong>, says members must not accept gifts, benefits, compensation or consideration that competes with, or might reasonably be expected to create a conflict of interest with, their employer's interest, <strong>unless they obtain written consent from all parties involved<\/strong>.<\/p>\n<p>The key word is <em>consent<\/em>, not <em>disclosure<\/em>. Before accepting, Kowalczyk should give her employer a written report of the terms (the nature of the compensation, the approximate amount and how long it lasts) and then get the employer's <strong>written consent<\/strong>. A supervisor who says nothing has not given consent. Silence cannot be treated as approval, so her acceptance came too early.<\/p>\n<p>Why it matters even though the bonus rewards good results: a client-paid incentive can push a manager to favor that account over other clients of the firm (for example, in trade allocation or attention), or to take more risk to clear the 3% hurdle. The employer has the right to judge that conflict and decide whether to allow it. This differs from <strong>Standard I(B), Independence and Objectivity<\/strong>, which covers gifts that could compromise independent judgment. Under I(B), a gift from a client for <em>past<\/em> performance needs only disclosure to the employer. An arrangement that depends on <em>future<\/em> performance falls under IV(B) and requires written consent before it is accepted.<\/p>\n<p>A confuses disclosure with consent. A written report is necessary but not enough without written approval. C is wrong because Standard IV(B) applies whenever an arrangement <em>might reasonably be expected<\/em> to create a conflict. It does not have to harm the client, and the employer decides whether the conflict is acceptable.<\/p>"
+      },
+      {
+        id: 16,
+        ref: 133,
+        category: "Standard V",
+        stem: "<p>Marta Zielińska, CFA, spent three years as a sell-side analyst at Vistula Securities, where she built a detailed earnings model and kept interview notes supporting her \"buy\" recommendation on Baltic Ferries. She has just joined Nordic Capital Research. Her new manager asks her to restart coverage of Baltic Ferries quickly, with the same recommendation. Before leaving Vistula, she had emailed copies of her model and notes to her personal account. The country where both firms operate has no regulatory record-retention requirement for research. According to the CFA Institute Standards of Professional Conduct, Zielińska's most appropriate course of action is to:<\/p>",
+        options: [
+          "use the copies of her model and notes to support the new report, because she personally created them and they contain no client information.",
+          "delete the copied files and recreate the supporting research at Nordic, from public information and her own new analysis, before publishing the recommendation.",
+          "publish the recommendation relying on her knowledge of the company, because without a local retention rule the Standards impose no record-keeping obligation."
+        ],
+        correct: 1,
+        explanation: "<p><strong>Standard V(C) Record Retention<\/strong> requires members and candidates to develop and maintain appropriate records that support their investment analyses, recommendations, actions and other investment-related communications with clients and prospective clients. Three points from the guidance decide this question:<\/p>\n<ol><li><strong>Records belong to the firm.<\/strong> Research files, models and notes created in the course of employment are the employer's property, even when the analyst wrote them herself. Taking them to a new employer without the former employer's permission also conflicts with <strong>Standard IV(A) Loyalty<\/strong>.<\/li><li><strong>Knowledge in one's head is not a record.<\/strong> When an analyst changes firms, she may use her memory and experience, but she must <strong>recreate the supporting records<\/strong> at the new firm (from public sources, the company itself, or new analysis) before issuing the recommendation. Without records, the recommendation also lacks a documented <strong>reasonable basis<\/strong> under Standard V(A) Diligence and Reasonable Basis.<\/li><li><strong>No local rule does not mean no obligation.<\/strong> Where no regulator sets a retention period, CFA Institute recommends keeping records for <strong>at least seven years<\/strong>. The duty to keep supporting records applies regardless of local law.<\/li><\/ol>\n<p>B follows all three: she gives up the files she should not have, rebuilds the support at Nordic, and only then publishes.<\/p>\n<p>A is wrong because authorship does not make the files hers; the absence of client data does not change ownership. C is wrong on both counts: the Standards impose a record-keeping duty even when local law does not (the seven-year guideline fills the gap), and publishing with no supporting records breaches V(C) and V(A).<\/p>"
+      },
+      {
+        id: 17,
+        ref: 143,
+        category: "Standard V",
+        stem: "<p>Marta Kowal, CFA, is one of five analysts on her firm's investment committee, which issues stock recommendations under the names of all committee members. After a thorough process that included an independent model review and site visits, the committee votes 4–1 to initiate coverage of Delta Logistics with a \"Buy.\" Kowal, the lone dissenter, believes the company's margin assumptions are too optimistic, but she agrees that the analysis was carried out carefully and that the committee had a reasonable basis for its view. The report will list her as a co-author. To comply with the CFA Institute Standards, Kowal:<\/p>",
+        options: [
+          "must have her name removed from the report, because she does not agree with its recommendation.",
+          "may allow her name to remain on the report, and may document her dissenting opinion internally.",
+          "must ensure that her dissent is disclosed in the published report so that clients are not misled."
+        ],
+        correct: 1,
+        explanation: "<p>Standard V(A) requires members to exercise diligence, independence and thoroughness and to have a <strong>reasonable and adequate basis<\/strong>, supported by appropriate research, for any recommendation. For <strong>group research<\/strong>, the Standards recognize that a consensus opinion will not always match every member's personal view. A member who disagrees does <strong>not<\/strong> have to dissociate from the report, provided she believes the process was sound: the research was objective, independent and supported by a reasonable and adequate basis. Kowal says exactly that, so she may stay on the report. The guidance encourages her to document her difference of opinion with the team (for example, in the committee records).<\/p>\n<p>Dissociation (option A) becomes necessary only when the member believes the <em>process<\/em> was flawed or the conclusion has no reasonable basis, not merely when she would have reached a different conclusion. Option C invents a requirement: the Standards do not require individual dissents to be published in the report; what must be communicated to clients is the basic process and logic of the recommendation (Standard V(B)), which the consensus report does.<\/p>"
+      },
+      {
+        id: 18,
+        ref: 153,
+        category: "Standard III",
+        stem: "<p>Marta Nowak, CFA, manages a discretionary account for a retired client under an IPS that specifies a conservative, income-oriented strategy. The client calls and asks Nowak to buy shares of a small, unprofitable quantum-computing start-up. The purchase would represent about 2% of the portfolio, and Nowak believes the stock is unsuitable for the client. To comply with the CFA Institute Standards, Nowak's <em>most appropriate<\/em> action is to:<\/p>",
+        options: [
+          "explain why the investment is inconsistent with the IPS and, if the client still wants it, execute the trade and document that it was client-directed and that she discussed its unsuitability.",
+          "refuse the order, because Standard III(C) prohibits making any investment that is inconsistent with the client's IPS.",
+          "execute the trade only after the client signs an updated IPS reflecting a higher risk tolerance."
+        ],
+        correct: 0,
+        explanation: "<p><strong>Standard III(C) Suitability<\/strong> requires members who advise clients to make a reasonable inquiry into the client's circumstances, document an IPS, and judge every investment action in the context of the client's <em>total portfolio<\/em>. The Standards' guidance on <strong>unsolicited trade requests<\/strong> sets out a scaled response depending on how much the trade would change the portfolio:<\/p>\n<ul><li>If the trade is unsuitable but has only a <strong>minor effect<\/strong> on the overall portfolio's risk and return, the member should discuss the trade with the client, explain why it does not fit the IPS, and may execute it if the client insists, documenting that the client initiated it after the discussion.<\/li><li>If the trade would <strong>materially change<\/strong> the portfolio (for example, a large concentrated position), the member should discuss whether the IPS needs to be updated. If the client refuses to update the IPS, the member may follow firm policy, which can include declining the trade or moving the client to a client-directed account.<\/li><\/ul>\n<p>A 2% position, even in a speculative stock, does not materially change the risk profile of a conservative portfolio, so A is the recommended action: discuss, then execute and document.<\/p>\n<p>B is wrong because Standard III(C) does not forbid acting on a client's own instruction; clients may direct their accounts, and the member's duty is to advise and document. C applies the remedy for a <em>material<\/em> deviation to a minor one. Rewriting the IPS for a 2% position would misstate the client's true risk tolerance, which governs the other 98% of the portfolio.<\/p>"
+      },
+      {
+        id: 19,
+        ref: 163,
+        category: "Standard III",
+        stem: "<p>Marta Kowalska, CFA, is an external manager for part of the defined-benefit pension plan sponsored by Odra Manufacturing. During the year she takes three actions:<\/p>\n<ol><li>After a cost-benefit review, she does not vote the plan's proxies on routine matters at several small holdings, because the cost of researching them exceeds any likely benefit to the plan. Her proxy-voting policy, disclosed to the plan, allows this.<\/li><li>Odra's CFO, who chose her firm as manager, asks her to vote the plan's shares in Odra's largest supplier for a management proposal that would entrench the supplier's board. Her own analysis concludes the proposal would reduce shareholder value, but she votes for it to keep the CFO satisfied.<\/li><li>She follows the plan's investment policy statement, approved by the trustees, which excludes tobacco companies, even though she believes tobacco stocks would raise expected returns.<\/li><\/ol>\n<p>Which action most likely violates Standard III(A)?<\/p>",
+        options: [
+          "Action 1",
+          "Action 2",
+          "Action 3"
+        ],
+        correct: 1,
+        explanation: "<p>Standard III(A) Loyalty, Prudence, and Care requires members to act for the benefit of their clients and to put clients' interests before their employer's and their own. The key step in a pension question is to identify <strong>who the client is<\/strong>. For a pension plan, the duty of loyalty is owed to the plan's <strong>participants and beneficiaries<\/strong>, not to the company sponsoring the plan or to the executive who hired the manager.<\/p>\n<p>Proxies are plan assets. They have economic value and must be voted in the beneficiaries' best interest. In action 2 Kowalska concluded the proposal would destroy shareholder value and voted for it anyway to protect a business relationship with the sponsor's CFO. That puts her firm's interest (keeping the mandate) and the sponsor's interest (its supplier relationship) ahead of the beneficiaries, which is a clear violation.<\/p>\n<p>A is wrong: the Standard does not require voting every proxy. A manager may decide not to vote when a cost-benefit analysis shows that voting would not add value, provided this is done under a written proxy-voting policy that is disclosed to the client. Action 1 is exactly that.<\/p>\n<p>C is wrong: managers must manage a portfolio within the client's stated objectives and constraints. An exclusion written into the IPS approved by the plan's trustees is a legitimate client constraint, so following it is consistent with the duty of care, even if the manager would prefer a different portfolio. If she believed the constraint was imprudent, the right step would be to discuss it with the trustees, not to ignore it.<\/p>"
+      },
+      {
+        id: 20,
+        ref: 175,
+        category: "Standard V",
+        stem: "<p>Zofia Brandt, CFA, manages a separately managed account strategy that her firm markets to clients as \"large-cap European value.\" After a year of poor performance, and without telling clients, she moves 30% of each portfolio into small-cap growth stocks and adds an options overlay. She regards both changes as temporary and within her discretion as portfolio manager.<\/p>\n<p>In the next quarterly letter to clients she writes: \"Polaris Logistics will grow earnings by 15% a year for the next five years, so a doubling of its share price is inevitable.\" The letter shows the strategy's quarterly return correctly and does not mention the portfolio changes.<\/p>\n<p>With respect to Standard V(B), Brandt most likely:<\/p>",
+        options: [
+          "violated the Standard only by failing to disclose the changes in the investment process. The Polaris sentence is clearly a forecast, which clients understand to be an opinion.",
+          "violated the Standard only by presenting the Polaris forecast as fact. Temporary tactical changes are within a portfolio manager's discretion and need not be disclosed.",
+          "violated the Standard both by failing to disclose the changes in the investment process and by not separating opinion from fact."
+        ],
+        correct: 2,
+        explanation: "<p>Standard V(B) Communication with Clients and Prospective Clients has several requirements. Members and candidates must:<\/p>\n<ol><li>disclose to clients and prospective clients the basic format and general principles of the investment process used to analyze investments, select securities and construct portfolios, and <strong>promptly disclose any changes that might materially affect those processes<\/strong>;<\/li><li>disclose significant limitations and risks of the investment process;<\/li><li>use reasonable judgment in identifying which factors are important to their investment analyses, recommendations or actions, and include those factors in communications with clients and prospective clients;<\/li><li><strong>distinguish between fact and opinion<\/strong> in the presentation of investment analysis and recommendations.<\/li><\/ol>\n<p>Brandt breaks both points 1 and 4.<\/p>\n<p><strong>Process change.<\/strong> Clients chose a large-cap value strategy. Putting 30% of the portfolio into small-cap growth stocks and adding options changes the style, the risk and the return profile of what they own, so it is a material change. Her belief that the change is temporary does not remove the duty to disclose it promptly. (Such a shift could also raise a suitability issue under Standard III(C), but the question asks about V(B).)<\/p>\n<p><strong>Fact vs opinion.<\/strong> An earnings growth forecast is an opinion, and calling a price doubling \"inevitable\" presents it as a certainty. A compliant letter would say something like \"we estimate\" and explain the assumptions and risks.<\/p>\n<p>A is wrong because wording matters: \"will grow\" and \"inevitable\" present the forecast as fact. It is the member's job to label opinions clearly, not to rely on clients to recognize them.<\/p>\n<p>B is wrong because a portfolio manager's discretion covers decisions inside the stated process, not a change to the process itself. A 30% move outside the advertised style, plus a new derivatives overlay, is a material change that must be disclosed promptly whether or not it is meant to be temporary.<\/p>"
+      },
+      {
+        id: 21,
+        ref: 185,
+        category: "GIPS",
+        stem: "<p>Borealis Capital, an asset manager with three divisions, is preparing to claim compliance with the Global Investment Performance Standards (GIPS). Its head of performance proposes three actions:<\/p>\n<ul><li>Action 1: Because the private wealth division's records are incomplete, the firm will state in its presentations that it \"complies with the GIPS standards except for the private wealth division.\"<\/li><li>Action 2: The firm will include every actual, fee-paying, discretionary portfolio in at least one composite and will claim compliance without first hiring an independent verifier.<\/li><li>Action 3: When a client changes its mandate from growth to value, the portfolio will be moved to the Value composite together with its past returns, so the Value composite shows the portfolio's full history.<\/li><\/ul>\n<p>Which action is consistent with the GIPS standards?<\/p>",
+        options: [
+          "Action 1",
+          "Action 2",
+          "Action 3"
+        ],
+        correct: 1,
+        explanation: "<p>The GIPS standards are voluntary, ethical standards for calculating and presenting investment performance, designed for fair representation and full disclosure so that prospective clients can compare managers. Three core rules decide this question.<\/p>\n<p><strong>No partial compliance.<\/strong> Compliance is claimed by the <strong>firm as a whole<\/strong>, and a firm must meet all applicable requirements to claim it. A firm cannot claim compliance \"except for\" a division, a period or a requirement. Borealis could define the \"firm\" narrowly (for example, as a distinct business entity excluding private wealth) if that unit is held out to clients as a separate business, but it cannot claim partial compliance. Action 1 is therefore not allowed.<\/p>\n<p><strong>Composites and verification.<\/strong> A composite aggregates one or more portfolios managed to a similar strategy or mandate. All actual, fee-paying, discretionary portfolios must be included in at least one composite, so managers cannot cherry-pick their best accounts. <strong>Verification<\/strong> by an independent third party, which tests whether the firm's policies and procedures for composite construction and performance calculation comply firm-wide, is <strong>recommended but not required<\/strong>. A firm may claim compliance without being verified. Action 2 is consistent with the standards.<\/p>\n<p><strong>Portfolio history stays with the composite.<\/strong> When a portfolio moves to another composite because its mandate changes, its past performance must <strong>remain with the original composite<\/strong>; only results after the switch go into the new composite. Moving the history would rewrite the Value composite's track record with returns that were not earned under the value strategy. Action 3 is therefore a violation.<\/p>"
+      },
+      {
+        id: 22,
+        ref: 201,
+        category: "Standard VI",
+        stem: "<p>Marta Kowal, CFA, is a financial planner at an independent advisory firm. She regularly refers clients who need wills and trusts to an estate attorney. Under an informal arrangement, the attorney gives Marta's firm a licence for tax-planning software (worth about $4,000 a year) and pays her registration for two industry conferences (about $3,000 a year). Before the arrangement started, Marta sent her supervisor a written description of it, including the estimated value of the benefits, and the supervisor approved it. When she refers clients, she tells them only that \"we have a long-standing professional relationship with this attorney.\" Has Marta violated the CFA Institute Standards of Professional Conduct?<\/p>",
+        options: [
+          "No, because she disclosed the arrangement and its estimated value to her employer in writing and the benefits are non-cash.",
+          "Yes, because she must also disclose to clients and prospective clients the nature of the arrangement and the estimated value of the benefits before they engage the referred service.",
+          "Yes, because the Standards prohibit members from accepting any benefit in exchange for client referrals, so she should refuse the software and conference fees."
+        ],
+        correct: 1,
+        explanation: "<p>Standard VI(C) Referral Fees requires members to disclose to their <strong>employer, clients and prospective clients<\/strong>, as appropriate, any compensation, consideration or benefit received from or paid to others for recommending products or services. The purpose is to let clients judge whether the referral is objective and what it really costs them.<\/p>\n<p>What the disclosure must contain and when:<\/p>\n<ul><li><strong>Who:<\/strong> the employer <em>and<\/em> the affected clients and prospective clients. Disclosure to one group does not replace disclosure to the other.<\/li><li><strong>What:<\/strong> the nature of the consideration and its estimated value (cash or non-cash), not a vague statement of a \"relationship\".<\/li><li><strong>When:<\/strong> before the client or prospect enters into an agreement for the service, so the information can affect the decision.<\/li><li><strong>Form:<\/strong> written disclosure is recommended.<\/li><\/ul>\n<p>Non-cash benefits count. Software licences, paid conferences, reciprocal referrals and research services are all \"consideration\". Marta's statement about a \"long-standing professional relationship\" hides the fact that she receives about $7,000 a year of benefits for the referrals, so she violates VI(C).<\/p>\n<p>A is wrong because employer disclosure meets only half the requirement. Being non-cash does not exempt a benefit.<\/p>\n<p>C is wrong because the Standards do not ban referral arrangements. They require full disclosure. (Standard I(B) Independence and Objectivity could become relevant if the benefits were large enough to compromise her judgement, but the core failure here is the missing disclosure to clients.)<\/p>"
+      },
+      {
+        id: 23,
+        ref: 211,
+        category: "Standard VI",
+        stem: "<p>Lena Vogt, CFA, is a sell-side equity analyst at Kestrel Securities. She is about to publish a \"buy\" report on Orvia AG, a mid-cap industrial company. Two facts are relevant:<\/p>\n<ul><li>Kestrel's investment banking division is a co-manager of Orvia's bond issue scheduled for next month. Kestrel maintains information barriers between research and investment banking, and Vogt's analysis was prepared independently.<\/li><li>Vogt personally owns 2,000 Orvia shares, bought two years ago. The position is about 0.001% of Orvia's shares outstanding but is roughly 15% of her personal investment portfolio.<\/li><\/ul>\n<p>To comply with the CFA Institute Standards of Professional Conduct, Vogt should <em>most appropriately<\/em>:<\/p>",
+        options: [
+          "disclose Kestrel's co-manager role in the report but not her personal holding, because the holding is immaterial relative to Orvia's market capitalisation.",
+          "disclose both Kestrel's co-manager role and her personal ownership of Orvia shares in the report.",
+          "make neither disclosure, because the information barrier and her independent analysis already protect the objectivity of the report."
+        ],
+        correct: 1,
+        explanation: "<p>Standard VI(A) Disclosure of Conflicts requires members and candidates to make full and fair disclosure of all matters that could reasonably be expected to impair their independence and objectivity or interfere with their duties to clients, prospective clients and employer. The disclosure must be prominent, delivered in plain language, and effectively communicate the information.<\/p>\n<p>Two kinds of conflicts are typical for a research analyst, and both apply here:<\/p>\n<ul><li><strong>Firm relationships with the issuer.<\/strong> An investment banking relationship (underwriting, co-managing an issue, advisory work) gives the firm an incentive to publish favourable research. It must be disclosed even when information barriers exist: the barriers reduce the conflict but do not remove the reader's right to know about it.<\/li><li><strong>Personal beneficial ownership.<\/strong> An analyst who owns the stock she recommends benefits if the recommendation lifts the price. Ownership of securities covered by the research must be disclosed.<\/li><\/ul>\n<p>A is wrong because materiality is judged from the point of view of the analyst's objectivity and the reader's assessment of it, not the size of the stake relative to the company. A position worth 15% of her own portfolio clearly gives her a personal interest in Orvia's share price.<\/p>\n<p>C is wrong because independent analysis and firewalls are good practice, but they do not substitute for disclosure. The Standard treats disclosure as the minimum; the reader decides how much weight to give the conflicts.<\/p>\n<p>B gives readers both facts they need to judge the report's objectivity.<\/p>"
+      },
+      {
+        id: 24,
+        ref: 219,
+        category: "Standard I",
+        stem: "<p>Mira Shah, CFA, manages accounts for clients in Country P. The law that applies to her work allows an adviser to recommend a security without telling clients that she owns it. The CFA Institute Code and Standards require that ownership interest to be disclosed. Which action is most appropriate?<\/p>",
+        options: [
+          "Disclose her ownership before making the recommendation, because the Code and Standards are stricter than the applicable law.",
+          "Recommend the security without disclosure, because the applicable law permits that omission.",
+          "Disclose the ownership only to clients who ask whether she holds the security."
+        ],
+        correct: 0,
+        explanation: "<p>When applicable law and the Code and Standards differ, members and candidates must follow the stricter requirement. The applicable law allows the omission, but the Code and Standards require disclosure of the ownership interest. Mira must therefore disclose it. Following the more permissive law, or waiting for a client to ask, would not satisfy the stricter requirement.<\/p>"
+      },
+      {
+        id: 25,
+        ref: 220,
+        category: "Standard I",
+        stem: "<p>After publishing a positive report on Helios Energy, analyst Tomasz Wilk, CFA, is offered an all-expenses-paid weekend at a resort owned by Helios. He accepts and does not tell his employer. The gift is most likely to compromise his:<\/p>",
+        options: [
+          "duty to allocate investment opportunities fairly among clients.",
+          "obligation to keep client information confidential.",
+          "independence and objectivity."
+        ],
+        correct: 2,
+        explanation: "<p>A substantial gift from a company that an analyst covers can reasonably be expected to influence the analyst's judgment. Accepting it without informing the employer creates a conflict with independence and objectivity. The facts do not describe an unfair allocation of opportunities or a disclosure of confidential client information.<\/p>"
+      },
+      {
+        id: 26,
+        ref: 221,
+        category: "Standard I",
+        stem: "<p>In a brochure sent to prospects, adviser Lena Ortiz writes that her equity model \"has never produced a losing year and cannot lose money.\" The model has had losing years, and no such protection exists. Ortiz has most likely violated the Standard concerning:<\/p>",
+        options: [
+          "misrepresentation.",
+          "record retention.",
+          "additional compensation arrangements."
+        ],
+        correct: 0,
+        explanation: "<p>The brochure makes a false statement about the model's results and gives a guarantee that does not exist. That is a misrepresentation. The facts do not concern missing records or compensation from someone other than the employer.<\/p>"
+      },
+      {
+        id: 27,
+        ref: 222,
+        category: "Standard I",
+        stem: "<p>During a weekend sailing trip, a portfolio manager deliberately files a false insurance claim for damage to his own boat. No client or employer is involved. The conduct is most likely:<\/p>",
+        options: [
+          "outside the misconduct standard, because it happened away from work.",
+          "a violation of the misconduct standard, because deliberate fraud reflects adversely on professional integrity.",
+          "a violation only if the insurer is one of his firm's clients."
+        ],
+        correct: 1,
+        explanation: "<p>Dishonest or fraudulent conduct can violate the misconduct standard even when it occurs in personal life, if it reflects adversely on professional reputation, integrity, or competence. A connection to a client is not required.<\/p>"
+      },
+      {
+        id: 28,
+        ref: 223,
+        category: "GIPS",
+        stem: "<p>A firm claiming compliance with the GIPS standards groups several discretionary portfolios that follow the same large-cap value strategy. That grouping is best described as:<\/p>",
+        options: [
+          "a composite.",
+          "a benchmark.",
+          "the firm's total assets under management."
+        ],
+        correct: 0,
+        explanation: "<p>A composite is an aggregation of one or more portfolios managed according to a similar investment mandate, objective, or strategy. A benchmark is a comparison index, and total assets under management cover the firm rather than one strategy grouping.<\/p>"
+      },
+      {
+        id: 29,
+        ref: 224,
+        category: "Standard II",
+        stem: "<p>Before changing a rating, an analyst reviews public industry statistics and also hears from a supplier that a manufacturer's loading docks are busier than usual. The supplier's comment is not material by itself. The analyst's rating change is most likely:<\/p>",
+        options: [
+          "prohibited, because the supplier's comment was not public.",
+          "prohibited, unless the manufacturer confirmed the comment in a press release.",
+          "permitted, because a nonmaterial nonpublic observation may be combined with public information."
+        ],
+        correct: 2,
+        explanation: "<p>The mosaic theory allows an analyst to combine public information with nonmaterial nonpublic information. The supplier's comment is described as nonmaterial, so using it with public statistics does not by itself violate the standard on material nonpublic information. Confirmation by press release is not required for nonmaterial information.<\/p>"
+      },
+      {
+        id: 30,
+        ref: 225,
+        category: "Standard II",
+        stem: "<p>To support the price of a thinly traded share before a valuation date, a trader enters large buy orders that he intends to cancel before execution, hoping other investors will infer stronger demand. This conduct is most likely:<\/p>",
+        options: [
+          "acceptable, because no trade is completed.",
+          "a violation of suitability, because the share is thinly traded.",
+          "a violation of the Standard on market manipulation."
+        ],
+        correct: 2,
+        explanation: "<p>Market manipulation includes transactions or orders intended to mislead market participants about price or trading activity. Orders placed with the intent to cancel, in order to create a false impression of demand, can violate the standard even if they are not executed. The conduct is not made acceptable by the absence of a completed trade, and it is not a suitability issue.<\/p>"
+      },
+      {
+        id: 31,
+        ref: 226,
+        category: "Standard III",
+        stem: "<p>A portfolio manager sends client trades to a broker whose execution is consistently worse than available alternatives, because that broker pays for the manager's personal travel. The manager has most likely violated the Standard concerning:<\/p>",
+        options: [
+          "loyalty, prudence, and care.",
+          "performance presentation.",
+          "conduct as a participant in CFA Institute programs."
+        ],
+        correct: 0,
+        explanation: "<p>Client brokerage is an asset of the client and should be used for the client's benefit. Directing trades to obtain a personal benefit, at the expense of execution quality, breaches loyalty, prudence, and care. The facts are not about presenting performance or about CFA Institute programs.<\/p>"
+      },
+      {
+        id: 32,
+        ref: 227,
+        category: "Standard III",
+        stem: "<p>An oversubscribed bond issue is suitable for many of a firm's clients. Which allocation method is most consistent with fair dealing?<\/p>",
+        options: [
+          "Give the bonds first to clients who generate the highest fees.",
+          "Give the bonds first to accounts managed by the firm's senior partners.",
+          "Use a systematic pro rata allocation that was disclosed to clients in advance."
+        ],
+        correct: 2,
+        explanation: "<p>Fair dealing requires fair treatment when disseminating recommendations and taking investment action. For an oversubscribed issue, a systematic allocation, such as pro rata, that clients know about in advance is consistent with that duty. Favoring clients by fees or by the seniority of the manager is not.<\/p>"
+      },
+      {
+        id: 33,
+        ref: 228,
+        category: "Standard III",
+        stem: "<p>After a client's income falls sharply and her investment horizon shortens, her adviser continues to follow the aggressive equity mandate written three years earlier and does not revisit her circumstances. The adviser has most likely failed to meet the Standard concerning:<\/p>",
+        options: [
+          "suitability.",
+          "referral fees.",
+          "record retention."
+        ],
+        correct: 0,
+        explanation: "<p>Suitability requires an understanding of the client's circumstances and a judgment that investments fit those circumstances. A material change in income and horizon calls for a review. Continuing an outdated aggressive mandate without that review is inconsistent with suitability. The facts do not involve referral fees or missing records.<\/p>"
+      },
+      {
+        id: 34,
+        ref: 229,
+        category: "Standard III",
+        stem: "<p>When presenting a strategy's history to prospects, a firm shows only the accounts that performed well and omits accounts that were closed after losses. The presentation is most likely:<\/p>",
+        options: [
+          "a violation of the Standard on performance presentation.",
+          "acceptable if the omitted accounts were closed at the client's request.",
+          "acceptable if each shown account is labeled with its own return."
+        ],
+        correct: 0,
+        explanation: "<p>Performance presentation must be fair, accurate, and complete. Selecting only successful accounts, or omitting terminated accounts that had losses, misleads prospects. Labeling the accounts that are shown does not cure the omission, and the reason an account closed does not justify excluding its results.<\/p>"
+      },
+      {
+        id: 35,
+        ref: 230,
+        category: "Standard III",
+        stem: "<p>Two years after leaving her employer, a former analyst discusses a former client's confidential holdings with a friend, although the information is still not public and the client has not authorized disclosure. This discussion is most likely:<\/p>",
+        options: [
+          "acceptable, because the analyst no longer works for the firm.",
+          "acceptable, because two years have passed.",
+          "a violation of the duty to preserve client confidentiality."
+        ],
+        correct: 2,
+        explanation: "<p>The duty to keep client information confidential continues after employment ends. The passage of time and the end of employment do not permit disclosure of confidential client information that is not public and has not been authorized.<\/p>"
+      },
+      {
+        id: 36,
+        ref: 231,
+        category: "Standard IV",
+        stem: "<p>While still employed, an analyst secretly asks several of his employer's clients to move their accounts to a competing firm that he plans to join, and he uses his employer's confidential client list to do so. This conduct is most likely:<\/p>",
+        options: [
+          "a violation of the duty of loyalty to his employer.",
+          "acceptable preparation to compete, because he has not yet resigned.",
+          "acceptable if the clients would have moved anyway."
+        ],
+        correct: 0,
+        explanation: "<p>Employees may prepare to compete, but they must not solicit clients or use confidential employer information for a competing business while still employed. Secretly soliciting clients with the employer's client list breaches loyalty to the employer. It does not matter whether the clients might later have moved.<\/p>"
+      },
+      {
+        id: 37,
+        ref: 232,
+        category: "Standard IV",
+        stem: "<p>An analyst is offered a cash bonus by a client if the client's portfolio beats its benchmark this year. The analyst expects to accept. Before accepting, the analyst must most appropriately:<\/p>",
+        options: [
+          "obtain written consent from all parties involved, including the employer.",
+          "tell only the client, because the client is paying the bonus.",
+          "accept the bonus and disclose it to the employer after it is paid."
+        ],
+        correct: 0,
+        explanation: "<p>Additional compensation from a client or anyone other than the employer, if it could create a conflict, requires written consent from all parties involved before the arrangement is accepted. Telling only the client, or disclosing only after payment, does not meet that requirement.<\/p>"
+      },
+      {
+        id: 38,
+        ref: 233,
+        category: "Standard IV",
+        stem: "<p>A supervisor learns that an employee has been altering trade timestamps to hide late allocations, but the supervisor takes no action because the employee is a large revenue producer. The supervisor has most likely:<\/p>",
+        options: [
+          "acted properly, because responsibility for the alteration rests only with the employee.",
+          "acted properly if the firm has no written compliance manual.",
+          "violated the Standard on responsibilities of supervisors."
+        ],
+        correct: 2,
+        explanation: "<p>Supervisors must make reasonable efforts to detect and prevent violations by people subject to their supervision. Learning of altered timestamps and doing nothing, especially to protect revenue, fails that duty. The employee is also responsible, but that does not excuse the supervisor, and the absence of a written manual does not remove the duty.<\/p>"
+      },
+      {
+        id: 39,
+        ref: 234,
+        category: "Standard V",
+        stem: "<p>An analyst issues a buy recommendation after reading only a promotional summary prepared by the issuer, without reviewing filings or doing independent analysis. The recommendation most likely:<\/p>",
+        options: [
+          "lacks a reasonable and adequate basis.",
+          "has a reasonable basis, because the issuer prepared the summary.",
+          "is acceptable if the analyst discloses that the summary was the only source."
+        ],
+        correct: 0,
+        explanation: "<p>Diligence and reasonable basis requires research and investigation appropriate to the recommendation. Relying solely on an issuer's promotional summary is not a reasonable and adequate basis. Disclosure of that limited source does not make the basis adequate.<\/p>"
+      },
+      {
+        id: 40,
+        ref: 235,
+        category: "Standard V",
+        stem: "<p>In a quarterly letter, an adviser presents her opinion about next year's interest rates as if it were an established fact, and she does not separate that opinion from reported economic data. This communication is most likely:<\/p>",
+        options: [
+          "acceptable, because clients expect advisers to state views confidently.",
+          "acceptable if the opinion later turns out to be correct.",
+          "inconsistent with the duty to distinguish facts from opinions."
+        ],
+        correct: 2,
+        explanation: "<p>Communication with clients should distinguish between facts and opinions. Presenting an opinion as an established fact can mislead clients. Confidence of tone and later accuracy do not cure that failure.<\/p>"
+      },
+      {
+        id: 41,
+        ref: 236,
+        category: "Standard V",
+        stem: "<p>No law, regulation, or firm policy sets a retention period for the records supporting an analyst's recommendations. CFA Institute guidance recommends that such records be kept for at least:<\/p>",
+        options: [
+          "seven years.",
+          "one year.",
+          "three years."
+        ],
+        correct: 0,
+        explanation: "<p>When no other requirement applies, CFA Institute recommends keeping records that support investment recommendations and actions for at least seven years. One year and three years are shorter than that recommended minimum.<\/p>"
+      },
+      {
+        id: 42,
+        ref: 237,
+        category: "Standard VI",
+        stem: "<p>A portfolio manager owns a large personal stake in a company and then recommends that company's shares to clients without mentioning the stake. The manager has most likely:<\/p>",
+        options: [
+          "acted properly, because personal ownership is private.",
+          "acted properly if the recommendation is otherwise well researched.",
+          "failed to disclose a conflict that could impair objectivity."
+        ],
+        correct: 2,
+        explanation: "<p>Members must disclose matters that could reasonably impair independence and objectivity or interfere with duties to clients and employers. A large personal holding in a recommended company is such a conflict. Personal privacy and the quality of the research do not remove the disclosure duty.<\/p>"
+      },
+      {
+        id: 43,
+        ref: 238,
+        category: "Standard VI",
+        stem: "<p>Before his firm releases a recommendation change to clients, a portfolio manager buys the affected shares for his own account. Clients have not yet had a chance to act. This trade is most likely:<\/p>",
+        options: [
+          "a violation of priority of transactions.",
+          "acceptable, because the shares were bought with his own money.",
+          "acceptable if the recommendation change is later reversed."
+        ],
+        correct: 0,
+        explanation: "<p>Investment transactions for clients and employers must have priority over transactions in which a member is the beneficial owner. Trading personally ahead of clients on a pending recommendation violates that priority. Using personal funds and a later reversal do not make the trade acceptable.<\/p>"
+      },
+      {
+        id: 44,
+        ref: 239,
+        category: "Standard VI",
+        stem: "<p>An adviser sends clients to a tax attorney and receives a payment from the attorney for each referral. The adviser does not tell the clients about the payment. The adviser has most likely:<\/p>",
+        options: [
+          "acted properly, because the attorney, not the client, pays the fee.",
+          "acted properly if the attorney's advice is competent.",
+          "violated the Standard on referral fees by not disclosing the arrangement."
+        ],
+        correct: 2,
+        explanation: "<p>Referral fees or other benefits received or paid for recommending services must be disclosed to clients and employers. Payment by the attorney does not remove that duty, and the quality of the attorney's advice does not cure the missing disclosure.<\/p>"
+      },
+      {
+        id: 45,
+        ref: 240,
+        category: "Standard VII",
+        stem: "<p>After a CFA Program exam, a candidate writes down several questions she remembers and sends them to a private chat group of other candidates. This conduct is most likely:<\/p>",
+        options: [
+          "acceptable, because the exam has already ended.",
+          "acceptable if she does not charge for the questions.",
+          "a violation of the Standard on conduct as a participant in CFA Institute programs."
+        ],
+        correct: 2,
+        explanation: "<p>Candidates must not compromise the integrity or confidential nature of CFA Institute programs. Sharing recalled exam questions discloses confidential exam content, even after the exam ends and even if nothing is charged.<\/p>"
+      },
+      {
+        id: 46,
+        ref: 241,
+        category: "Standard VII",
+        stem: "<p>Nadia Okafor passed the CFA Program Level I exam on her second attempt and is enrolled for Level II in nine months. She supervises a team of six analysts. Her consulting firm plans to print 500 business cards describing her as follows:<\/p><p>\"Nadia Okafor, CFA Associate (Level I). Consultants who hold this credential outperform other consultants by 3 percentage points a year.\"<\/p><p>Under Standard VII(B), which assessment of the proposed business card is most appropriate?<\/p>",
+        options: [
+          "It is acceptable because the card discloses that Okafor has passed only Level I.",
+          "It violates the standard only if the firm cannot support the numerical claim with records of client returns.",
+          "It violates the standard with both statements: the first presents a partial designation, and the second attributes superior investment performance to a CFA-related credential."
+        ],
+        correct: 2,
+        explanation: "<p>Standard VII(B) requires factual statements about participation in the CFA Program. Okafor may say that she passed Level I and that she is a candidate for Level II. Calling herself a \"CFA Associate (Level I)\", however, presents a partial designation that CFA Institute has not authorized. The second statement also claims superior investment performance on the basis of that credential, which VII(B) prohibits. Therefore, C is correct. A is wrong because disclosing the level passed does not make a partial designation permissible. B is wrong because the partial designation would still violate VII(B) even if the numerical claim had supporting records.<\/p>"
+      },
+      {
+        id: 47,
+        ref: 242,
+        category: "GIPS",
+        stem: "<p>An independent third party examines whether a firm that claims GIPS compliance has followed the standards' requirements for constructing composites and calculating performance on a firm-wide basis. This examination is best described as:<\/p>",
+        options: [
+          "verification.",
+          "a composite audit of one portfolio.",
+          "certification of future returns."
+        ],
+        correct: 0,
+        explanation: "<p>Verification is an independent review of whether a firm has complied with the GIPS requirements, including firm-wide composite construction. It is not an audit of a single portfolio, and it does not certify future returns. Verification is recommended but not required.<\/p>"
+      },
+      {
+        id: 48,
+        ref: 243,
+        category: "GIPS",
+        stem: "<p>A firm wants to claim compliance with the GIPS standards. It manages both discretionary portfolios and portfolios for which clients prohibit certain trades. Which treatment is most consistent with the standards?<\/p>",
+        options: [
+          "Include only the portfolios that beat the benchmark.",
+          "Include all actual discretionary fee-paying portfolios in at least one composite, after defining the firm.",
+          "Exclude discretionary portfolios until an independent verifier approves the claim."
+        ],
+        correct: 1,
+        explanation: "<p>A firm claiming compliance must define the firm and include all actual discretionary fee-paying portfolios in at least one composite. Nondiscretionary portfolios are not required in composites. Selecting only outperforming portfolios is not permitted, and verification is not a precondition for claiming compliance.<\/p>"
+      },
+      {
+        id: 49,
+        ref: 244,
+        category: "Code of Ethics",
+        stem: "<p>A charterholder is deciding whether to recommend a product that would pay him a large commission but is unsuitable for the client. Which ethical duty is most directly implicated by putting the client's interest ahead of the commission?<\/p>",
+        options: [
+          "The duty to place the integrity of the profession and the interests of clients above personal interests.",
+          "The duty to disclose the commission only after the product has been sold.",
+          "The duty to maximize the adviser's own compensation when the product is legal."
+        ],
+        correct: 0,
+        explanation: "<p>A component of the Code of Ethics is to place the integrity of the investment profession and the interests of clients above personal interests. Delaying disclosure, or maximizing personal compensation at the client's expense, is inconsistent with that duty.<\/p>"
+      },
+      {
+        id: 50,
+        ref: 245,
+        category: "Code of Ethics",
+        stem: "<p>A member works in a country that has no law regulating investment advice. With respect to the Code and Standards, the member most likely:<\/p>",
+        options: [
+          "has no ethical obligation, because no local law applies.",
+          "must follow only the rules of the member's employer.",
+          "must still follow the Code and Standards."
+        ],
+        correct: 2,
+        explanation: "<p>If there is no applicable law, members and candidates must follow the Code and Standards. The absence of local law does not remove that obligation, and employer rules do not replace it.<\/p>"
+      },
+      {
+        id: 51,
+        ref: 311,
+        category: "Standard I",
+        stem: "<p>Katarzyna Nowak, CFA, is an independent equity analyst approached by Helios Robotics, a thinly traded micro-cap company with no existing sell-side coverage, to write an initiation-of-coverage research report. To comply with Standard I(B) Independence and Objectivity, Nowak should <em>most likely<\/em>:<\/p>",
+        options: [
+          "decline the engagement altogether, because accepting any compensation directly from a covered issuer is prohibited under the Standards.",
+          "accept the engagement with compensation partly in Helios stock options, provided she prominently discloses the option grant and her valuation methodology in the report.",
+          "accept the engagement only for a flat fee independent of her conclusions or the stock's performance, while maintaining editorial independence and clearly disclosing the compensation arrangement."
+        ],
+        correct: 2,
+        explanation: "<p>Standard I(B) Independence and Objectivity requires members and candidates to use reasonable care and judgment to achieve and maintain independence and objectivity in their professional activities, and prohibits offering, soliciting, or accepting any gift, benefit, compensation, or consideration that reasonably could be expected to compromise their own or another's independence and objectivity.<\/p>\n<p>Under CFA Institute guidance on issuer-paid research, accepting payment from an issuer to produce research is <em>not<\/em> prohibited—especially for small or thinly covered companies where independent research can improve market information—provided strict safeguards are followed: (1) compensation must be a strictly limited <strong>flat fee<\/strong> (ideally paid prior to writing the report) that is completely independent of the report's conclusions or the subsequent performance of the issuer's stock; (2) the analyst must maintain rigorous, thorough, and independent analysis free from issuer influence; and (3) the nature and source of the compensation must be prominently disclosed in the report so investors can evaluate potential conflicts.<\/p>\n<p>Option A is incorrect because Standard I(B) permits issuer-paid research when structured with a flat fee, editorial independence, and full disclosure. Option B is incorrect because disclosure alone does not cure an inherently conflicted compensation structure: accepting equity-linked compensation such as stock options or warrants from the covered issuer gives the analyst a direct financial stake in a rising share price, which compromises independence and objectivity even if disclosed.<\/p>"
+      },
+      {
+        id: 52,
+        ref: 325,
+        category: "Standard I",
+        stem: "<p>Mateo Silva, CFA, is a portfolio manager specializing in investment-grade sovereign and corporate bonds at a small advisory firm. A longtime institutional client asks Silva to add a 15% allocation to collateralized loan obligation (CLO) equity tranches and manage the sleeve directly. Silva has never evaluated CLO cash-flow waterfalls, overcollateralization triggers, or loan-level indentures. To keep the mandate in-house, Silva discloses his lack of prior CLO experience to the client in writing, obtains the client's signed consent to proceed, and relies on a dealer's structuring desk pitchbook and summary model to select three CLO equity tranches.<\/p>\n<p>Under the CFA Institute Standards of Professional Conduct, Silva's actions <em>most likely<\/em>:<\/p>",
+        options: [
+          "comply with Standard I(E) Competence because he fully disclosed his lack of experience and obtained informed written consent from the client before investing.",
+          "violate Standard I(E) Competence because neither client disclosure nor reliance on a sell-side dealer's pitchbook substitutes for possessing or obtaining the competence necessary to fulfill the assignment.",
+          "violate Standard I(E) Competence only if the selected CLO tranches subsequently underperform their benchmark due to a structural feature Silva failed to identify."
+        ],
+        correct: 1,
+        explanation: "<p>Under <strong>Standard I(E) Competence<\/strong>, members and candidates must act with and maintain the knowledge, skills, and abilities necessary to fulfill their professional responsibilities. Because investment markets and instruments evolve continuously, competence is not static—it requires ongoing education and an honest assessment of the limits of one's expertise.<\/p>\n<p>When a client requests work in a specialized area outside a member's existing competence (such as analyzing complex CLO equity waterfalls and indenture triggers), Standard I(E) gives the member three compliant paths:<\/p>\n<ol><li><strong>Acquire the necessary competence<\/strong> through proper study or training <em>before<\/em> taking action,<\/li><li><strong>Collaborate with or delegate to a qualified specialist<\/strong> (internally or via an external sub-advisor) who possesses the required expertise, or<\/li><li><strong>Decline the assignment<\/strong>.<\/li><\/ol>\n<p>What does <em>not<\/em> satisfy Standard I(E) is disclosing a lack of competence and proceeding anyway. Unlike conflicts of interest under Standard VI(A), which can often be managed through full and fair disclosure, <strong>client disclosure and consent do not cure a lack of competence<\/strong>. Furthermore, uncritically relying on a sell-side dealer's structuring pitchbook and summary model—produced by a party with a financial incentive to sell the tranches—neither establishes independent competence nor satisfies a member's obligation to understand the investments being selected. Therefore, Silva violates Standard I(E), making <strong>B<\/strong> correct.<\/p>\n<p>Option A is wrong because written disclosure and client consent never waive the requirement to act competently. Option C is wrong because compliance with Standard I(E) is judged by the competence possessed and applied <em>at the time of the decision<\/em>, not by ex-post investment returns: acting without competence is a violation even if the trade happens to make money, and conversely, an honest mistake or poor return does not automatically violate Standard I(E) if the member possessed and exercised appropriate competence.<\/p>"
+      },
+      {
+        id: 53,
+        ref: 335,
+        category: "Standard I",
+        stem: "<p>Three CFA charterholders employed at different investment firms experience the following personal incidents outside of work:<\/p>\n<ul><li><strong>Elena<\/strong> participates in a peaceful street demonstration opposing a municipal zoning ordinance and is arrested and fined for misdemeanor trespass after refusing to leave a public plaza.<\/li><li><strong>Marcus<\/strong> files for personal bankruptcy after uninsured emergency medical expenses for a family member exhaust his household savings; the bankruptcy court finds no evidence of fraud or concealed assets.<\/li><li><strong>Priya<\/strong> inflates her annual bonus by 40% on a personal residential mortgage application submitted to an outside bank in order to qualify for a larger loan; no clients, employer accounts, or firm resources are involved.<\/li><\/ul>\n<p>According to the CFA Institute Standards of Practice Handbook, which charterholder <em>most likely<\/em> violated Standard I(D), Misconduct?<\/p>",
+        options: [
+          "Elena",
+          "Marcus",
+          "Priya"
+        ],
+        correct: 2,
+        explanation: "<p>Standard I(D), Misconduct, states that Members and Candidates must not engage in any professional conduct involving dishonesty, fraud, or deceit, or commit any act that reflects adversely on their professional reputation, integrity, or competence. Although the standard is not meant to police every minor aspect of a member's private life, <strong>personal acts involving dishonesty, fraud, or deceit<\/strong>—especially in financial dealings—directly undermine the trustworthiness required of investment professionals and therefore violate Standard I(D).<\/p>\n<p>Priya's intentional exaggeration of her income on a mortgage application is an act of financial dishonesty and fraud. Even though the loan is personal and involves neither her employer nor her clients, falsifying financial information to obtain credit reflects directly and adversely on her professional integrity and violates Standard I(D).<\/p>\n<p>Elena's arrest for misdemeanor trespass during a peaceful political protest does <em>not<\/em> violate Standard I(D). The CFA Institute Standards of Practice Handbook explicitly distinguishes acts of peaceful civil disobedience (which do not involve dishonesty, fraud, deceit, or violence) from conduct that impugns professional integrity or competence.<\/p>\n<p>Marcus's personal bankruptcy also does <em>not<\/em> violate Standard I(D). Personal financial distress or bankruptcy caused by unforeseen circumstances—such as catastrophic medical bills—does not constitute misconduct when no fraud, deceit, or dishonest concealment of assets is involved. (By contrast, a bankruptcy involving fraudulent or deceitful conduct would violate Standard I(D).)<\/p>"
+      },
+      {
+        id: 54,
+        ref: 376,
+        category: "Standard II",
+        stem: "<p>Lena Hoffmann, CFA, is a sell-side analyst who covers Dravik Industrial and currently rates its shares Buy. She attends a small dinner for three analysts hosted by Dravik's CFO. Over dessert, the CFO says: \"Off the record, fourth-quarter earnings will come in about 20% below consensus, because our largest customer cancelled its contract last week. We'll announce it with the results in three weeks.\" The next morning, Hoffmann's most appropriate course of action under the CFA Institute Standards of Professional Conduct is to:<\/p>",
+        options: [
+          "downgrade Dravik to Sell right away, because information the company's own CFO gives to analysts does not come from a breach of duty and is therefore not inside information.",
+          "not change her rating or trade, and not pass on the information; encourage Dravik to disclose it publicly, and tell her firm's compliance department.",
+          "downgrade Dravik to Sell and send the change to all her clients at the same time, so that no client is disadvantaged."
+        ],
+        correct: 1,
+        explanation: "<p>Standard II(A) Material Nonpublic Information says members and candidates who possess material nonpublic information that could affect an investment's value must not act, or cause others to act, on it. Two tests apply:<\/p>\n<ul><li><strong>Material:<\/strong> a reasonable investor would want to know it, or it would likely move the price. A 20% earnings miss caused by losing the largest customer clearly qualifies, and it comes from the most reliable source possible, the CFO.<\/li><li><strong>Nonpublic:<\/strong> information is public only once it has been disseminated to the market at large and investors have had time to react. Telling three analysts at a private dinner is <strong>selective disclosure<\/strong>. The information stays nonpublic until Dravik announces it.<\/li><\/ul>\n<p>So Hoffmann must not trade, must not change her recommendation (a downgrade would let her clients act on the information), and must not tip anyone. The Standards' guidance says the right step is to make reasonable efforts to have the company make the information public, and to bring the matter to her firm's compliance department, which may put Dravik on a restricted or watch list.<\/p>\n<ul><li>A is incorrect because, unlike some national laws, Standard II(A) does not require the information to come from a breach of duty. What matters is that it is material and nonpublic. \"Off the record\" comments by an insider are a classic source of material nonpublic information, not a sign that the information is public.<\/li><li>C is incorrect because Standard III(B) Fair Dealing covers how she distributes investment actions she is allowed to take. Spreading a recommendation based on material nonpublic information to all clients equally does not cure the violation of Standard II(A); it causes every client to act on it.<\/li><\/ul>"
+      }
+    ];
+
+    // Fisher-Yates (Knuth) Unbiased Shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Application State
+    let shuffledQuestions = [];
+    let filteredQuestions = [];
+    let answers = {}; // { questionId: selectedOptionIndex }
+    let currentIndex = 0;
+
+    // DOM References
+    const elCategoryFilter = document.getElementById("category-filter");
+    const elToggleMissed = document.getElementById("toggle-missed");
+    const elProgressText = document.getElementById("progress-text");
+    const elAnsweredCount = document.getElementById("answered-count");
+    const elProgressBar = document.getElementById("progress-bar");
+    const elHeaderScore = document.getElementById("header-score");
+    const elHeaderAccuracy = document.getElementById("header-accuracy");
+    const elSidebarProgress = document.getElementById("sidebar-progress");
+    const elQuestionGrid = document.getElementById("question-grid");
+
+    const elQuizView = document.getElementById("quiz-view");
+    const elEmptyView = document.getElementById("empty-view");
+    const elSummaryView = document.getElementById("summary-view");
+
+    const elQCategoryBadge = document.getElementById("q-category-badge");
+    const elQSeqBadge = document.getElementById("q-seq-badge");
+    const elQStem = document.getElementById("q-stem");
+    const elQOptions = document.getElementById("q-options");
+
+    const elExpCard = document.getElementById("explanation-card");
+    const elExpBanner = document.getElementById("explanation-banner");
+    const elExpStatus = document.getElementById("explanation-status");
+    const elExpHypotheses = document.getElementById("exp-hypotheses");
+    const elExpDf = document.getElementById("exp-df");
+    const elExpCalc = document.getElementById("exp-calc");
+    const elExpDecision = document.getElementById("exp-decision");
+    const elExpTrap = document.getElementById("exp-trap");
+
+    const btnPrev = document.getElementById("btn-prev");
+    const btnNext = document.getElementById("btn-next");
+    const btnShuffle = document.getElementById("btn-shuffle");
+    const btnSummaryShuffle = document.getElementById("btn-summary-shuffle");
+    const btnDownload = document.getElementById("btn-download");
+    const btnSummary = document.getElementById("btn-summary");
+    const btnBackQuiz = document.getElementById("btn-back-quiz");
+    const btnClearFilter = document.getElementById("btn-clear-filter");
+    const btnMobileGrid = document.getElementById("btn-mobile-grid");
+    const elSidebar = document.getElementById("sidebar");
+
+    // Fill the category filter from the question bank
+    (function populateCategories() {
+      const cats = [...new Set(QUESTION_BANK.map(q => q.category))];
+      cats.forEach((cat, i) => {
+        const opt = document.createElement("option");
+        opt.value = cat;
+        opt.textContent = `${i + 1}. ${cat} (${QUESTION_BANK.filter(q => q.category === cat).length})`;
+        elCategoryFilter.appendChild(opt);
+      });
+    })();
+
+    function startFreshShuffledQuiz() {
+      answers = {};
+      shuffledQuestions = fisherYatesShuffle(QUESTION_BANK);
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    }
+
+    function applyFilters(keepQuestionId = null) {
+      const cat = elCategoryFilter.value;
+      const missedOnly = elToggleMissed.checked;
+
+      filteredQuestions = shuffledQuestions.filter(q => {
+        if (cat !== "ALL" && q.category !== cat) return false;
+        if (missedOnly) {
+          return answers[q.id] !== undefined && answers[q.id] !== q.correct;
+        }
+        return true;
+      });
+
+      if (keepQuestionId !== null) {
+        const idx = filteredQuestions.findIndex(q => q.id === keepQuestionId);
+        currentIndex = idx >= 0 ? idx : 0;
+      } else {
+        currentIndex = 0;
+      }
+
+      showQuizView();
+      renderQuestion();
+    }
+
+    function showQuizView() {
+      elSummaryView.classList.add("hidden");
+      if (filteredQuestions.length === 0) {
+        elQuizView.classList.add("hidden");
+        elEmptyView.classList.remove("hidden");
+      } else {
+        elEmptyView.classList.add("hidden");
+        elQuizView.classList.remove("hidden");
+      }
+    }
+
+    function updateStats() {
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      elHeaderScore.textContent = `${totalCorrect} / ${totalAnswered}`;
+      elHeaderAccuracy.textContent = `${accuracy}%`;
+      elAnsweredCount.textContent = `${totalAnswered} answered`;
+      elSidebarProgress.textContent = `${totalAnswered} / ${shuffledQuestions.length}`;
+    }
+
+    function renderQuestion() {
+      updateStats();
+
+      if (filteredQuestions.length === 0) {
+        elProgressText.textContent = "0 of 0";
+        elProgressBar.style.width = "0%";
+        renderNavigator();
+        return;
+      }
+
+      const q = filteredQuestions[currentIndex];
+      const userAns = answers[q.id];
+      const isAnswered = userAns !== undefined;
+
+      const seqLabel = `Question ${currentIndex + 1} of ${filteredQuestions.length}`;
+      elProgressText.textContent = seqLabel;
+      elQSeqBadge.textContent = seqLabel;
+      elProgressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+
+      elQCategoryBadge.textContent = q.category;
+      elQSeqBadge.innerHTML = seqLabel + (q.ref ? ` <span class="q-ref">&middot; Archive #${q.ref}</span>` : "");
+      elQStem.innerHTML = q.stem;
+
+      const letters = ["A", "B", "C"];
+      elQOptions.innerHTML = "";
+      q.options.forEach((optHtml, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.disabled = isAnswered;
+
+        let cls = "option-btn";
+        if (isAnswered) {
+          if (idx === q.correct) cls += " opt-correct";
+          else if (idx === userAns) cls += " opt-wrong";
+          else cls += " opt-muted";
+        }
+        btn.className = cls;
+        btn.innerHTML = `
+          <span class="option-letter">${letters[idx]}</span>
+          <span class="option-text">${optHtml}</span>
+        `;
+        if (!isAnswered) {
+          btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        }
+        elQOptions.appendChild(btn);
+      });
+
+      if (isAnswered) {
+        const isCorrect = userAns === q.correct;
+        elExpCard.classList.remove("hidden");
+        elExpBanner.className = `exp-banner ${isCorrect ? "correct" : "incorrect"}`;
+        elExpStatus.textContent = isCorrect
+          ? `Correct! (${letters[q.correct]})`
+          : `Incorrect — Correct Answer is ${letters[q.correct]}`;
+        if (q.explanation !== undefined) {
+          document.getElementById("exp-general").hidden = false;
+          document.getElementById("exp-structured").hidden = true;
+          document.getElementById("exp-general").innerHTML = q.explanation;
+        } else {
+          document.getElementById("exp-general").hidden = true;
+          document.getElementById("exp-structured").hidden = false;
+          elExpHypotheses.innerHTML = q.hypotheses;
+          elExpDf.innerHTML = q.df;
+          elExpCalc.innerHTML = q.calc;
+          elExpDecision.innerHTML = q.decision;
+          elExpTrap.innerHTML = q.trap;
+        }
+      } else {
+        elExpCard.classList.add("hidden");
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === filteredQuestions.length - 1;
+
+      renderNavigator();
+    }
+
+    function selectAnswer(questionId, optionIndex) {
+      if (answers[questionId] !== undefined) return;
+      answers[questionId] = optionIndex;
+      renderQuestion();
+    }
+
+    function renderNavigator() {
+      elQuestionGrid.innerHTML = "";
+      const activeQ = filteredQuestions[currentIndex];
+      const showingSummary = !elSummaryView.classList.contains("hidden");
+
+      shuffledQuestions.forEach((q, seqIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = seqIdx + 1;
+
+        let cls = "q-grid-btn";
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+          cls += ans === q.correct ? " st-correct" : " st-wrong";
+        }
+        if (!showingSummary && activeQ && activeQ.id === q.id) {
+          cls += " st-current";
+        }
+        btn.className = cls;
+        btn.title = `Q${seqIdx + 1}: ${q.category}`;
+
+        btn.addEventListener("click", () => {
+          const idxInFiltered = filteredQuestions.findIndex(item => item.id === q.id);
+          if (idxInFiltered === -1) {
+            elCategoryFilter.value = "ALL";
+            elToggleMissed.checked = false;
+            applyFilters(q.id);
+          } else {
+            currentIndex = idxInFiltered;
+            showQuizView();
+            renderQuestion();
+          }
+          if (window.innerWidth <= 960) {
+            elSidebar.classList.add("mobile-hidden");
+          }
+        });
+        elQuestionGrid.appendChild(btn);
+      });
+    }
+
+    function renderSummary() {
+      elQuizView.classList.add("hidden");
+      elEmptyView.classList.add("hidden");
+      elSummaryView.classList.remove("hidden");
+
+      const totalAnswered = Object.keys(answers).length;
+      const totalCorrect = shuffledQuestions.filter(q => answers[q.id] === q.correct).length;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      document.getElementById("sum-answered").textContent = `${totalAnswered} / ${QUESTION_BANK.length}`;
+      document.getElementById("sum-correct").textContent = `${totalCorrect}`;
+      document.getElementById("sum-accuracy").textContent = `${accuracy}%`;
+
+      const categories = [...new Set(QUESTION_BANK.map(q => q.category))];
+      const tbody = document.getElementById("summary-tbody");
+      tbody.innerHTML = "";
+
+      categories.forEach(cat => {
+        const catQs = QUESTION_BANK.filter(q => q.category === cat);
+        const catAns = catQs.filter(q => answers[q.id] !== undefined).length;
+        const catCor = catQs.filter(q => answers[q.id] === q.correct).length;
+        const pct = catAns > 0 ? Math.round((catCor / catAns) * 100) : 0;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${cat}</strong></td>
+          <td style="text-align: center;">${catAns} / ${catQs.length}</td>
+          <td style="text-align: center; color: #047857; font-weight: 700;">${catCor}</td>
+          <td style="text-align: right; white-space: nowrap;">
+            <span class="cat-bar-track"><span class="cat-bar-fill" style="width: ${pct}%;"></span></span>
+            <strong>${catAns > 0 ? pct + "%" : "&mdash;"}</strong>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      renderNavigator();
+    }
+
+    function downloadStandaloneHtml() {
+      const blob = new Blob([PRISTINE_HTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "01-ethics.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    elCategoryFilter.addEventListener("change", () => applyFilters());
+    elToggleMissed.addEventListener("change", () => applyFilters());
+    btnClearFilter.addEventListener("click", () => {
+      elCategoryFilter.value = "ALL";
+      elToggleMissed.checked = false;
+      applyFilters();
+    });
+
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) { currentIndex--; renderQuestion(); }
+    });
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuestion(); }
+    });
+
+    btnShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnSummaryShuffle.addEventListener("click", startFreshShuffledQuiz);
+    btnDownload.addEventListener("click", downloadStandaloneHtml);
+
+
+    btnSummary.addEventListener("click", renderSummary);
+    btnBackQuiz.addEventListener("click", () => { showQuizView(); renderQuestion(); });
+    btnMobileGrid.addEventListener("click", () => elSidebar.classList.toggle("mobile-hidden"));
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (!elSummaryView.classList.contains("hidden") || filteredQuestions.length === 0) return;
+
+      const key = e.key.toLowerCase();
+      const q = filteredQuestions[currentIndex];
+      if (key === "a") selectAnswer(q.id, 0);
+      else if (key === "b") selectAnswer(q.id, 1);
+      else if (key === "c") selectAnswer(q.id, 2);
+      else if (e.key === "ArrowRight" && currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    // Auto-shuffle on every page load / open
+    document.addEventListener("DOMContentLoaded", () => {
+      // Snapshot clean HTML before rendering dynamic quiz state
+      PRISTINE_HTML = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      startFreshShuffledQuiz();
+    });
+  </script>
+  <footer class="page-footer">The replacement questions taken from saequus/cfa-level1-eval v1.1.0 are AI-written and were reviewed by the owner. Unofficial practice material, not affiliated with, endorsed by or related to CFA Institute. CFA&reg; and Chartered Financial Analyst&reg; are trademarks of CFA Institute. Questions are mostly AI-generated; errors may occur.</footer>
+</body>
+</html>
