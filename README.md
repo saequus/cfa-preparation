@@ -11,6 +11,7 @@ Each question has three options (A–C), an explanation, and the correct answer.
 - This project is **not affiliated with, endorsed by or related to CFA Institute**.
 - CFA® and Chartered Financial Analyst® are trademarks owned by CFA Institute.
 - The questions are **mostly AI-generated**, and **errors may occur**. Check anything that looks wrong against the official curriculum.
+- In [Week 11](lvl1/week-11-2026-12-17_to_2026-12-23.md) and the corresponding HTML quizzes, 90 questions that came from a closed forum for students were replaced, and one duplicate was removed. The replacements are AI-written and were reviewed by the owner.
 
 ## What the quizzes look like
 
@@ -67,7 +68,7 @@ Start from [lvl1/htmls/index.html](lvl1/htmls/index.html), which links to all te
 | Topic | File | Questions |
 |---|---|---|
 | Ethics | [lvl1/htmls/01-ethics.html](lvl1/htmls/01-ethics.html) | 54 |
-| Quantitative Methods | [lvl1/htmls/02-quantitative-methods.html](lvl1/htmls/02-quantitative-methods.html) | 76 |
+| Quantitative Methods | [lvl1/htmls/02-quantitative-methods.html](lvl1/htmls/02-quantitative-methods.html) | 75 |
 | Economics | [lvl1/htmls/03-economics.html](lvl1/htmls/03-economics.html) | 39 |
 | Corporate Issuers | [lvl1/htmls/04-corporate-issuers.html](lvl1/htmls/04-corporate-issuers.html) | 35 |
 | Financial Statement Analysis | [lvl1/htmls/05-financial-statement-analysis.html](lvl1/htmls/05-financial-statement-analysis.html) | 53 |
@@ -76,9 +77,9 @@ Start from [lvl1/htmls/index.html](lvl1/htmls/index.html), which links to all te
 | Derivatives | [lvl1/htmls/08-derivatives.html](lvl1/htmls/08-derivatives.html) | 28 |
 | Alternative Investments | [lvl1/htmls/09-alternative-investments.html](lvl1/htmls/09-alternative-investments.html) | 23 |
 | Portfolio Management | [lvl1/htmls/10-portfolio-management.html](lvl1/htmls/10-portfolio-management.html) | 24 |
-| **Total** | | **381** |
+| **Total** | | **380** |
 
-The weekly files contain 379 questions. The Quantitative Methods quiz also keeps 2 questions from the original offline quiz that are not in the weekly files, so the HTML quizzes hold 381 questions in total.
+The weekly files contain 378 questions. The Quantitative Methods quiz also keeps 2 questions from the original offline quiz that are not in the weekly files, so the HTML quizzes hold 380 questions in total.
 
 ## Dataset for LLMs
 
