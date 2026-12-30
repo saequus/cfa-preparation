@@ -12,12 +12,33 @@ Each question has three options (A–C), an explanation, and the correct answer.
 - CFA® and Chartered Financial Analyst® are trademarks owned by CFA Institute.
 - The questions are **mostly AI-generated**, and **errors may occur**. Check anything that looks wrong against the official curriculum.
 
+## What the quizzes look like
+
+Each topic has its own HTML quiz that runs in the browser, with no installation, account or internet connection needed.
+
+### Answering questions
+
+![Corporate Issuers quiz: a question with three answer options, a running score, and a color-coded question navigator](media/screenshot_1.png)
+
+- Pick an answer with the mouse or the `A`, `B` and `C` keys, and move between questions with the arrow keys.
+- The navigator on the right shows which questions you got right (green) or wrong (red), and lets you jump to any question.
+- Filter by category, or tick **Review Missed Only** to go back over your mistakes.
+- The score updates as you go, and **Results** opens a summary.
+- Questions are shuffled each time you open the file. **Shuffle & Restart** clears your answers and starts again.
+
+### Checking the explanation
+
+![Quantitative Methods quiz: a wrong answer marked in red, the correct one in green, and a worked explanation below](media/screenshot_2.png)
+
+After you answer, the correct option turns green, a wrong pick turns red, and the explanation appears below. Some hypothesis-testing questions, like this one, break the solution into steps: hypotheses, critical value, calculation, decision and a common exam trap. The Quantitative Methods quiz also has a hypothesis-testing formula sheet.
+
 ## Repository structure
 
 ```
 lvl1/          Level I material
   week-*.md    Weekly question files (Markdown)
   htmls/       Offline practice quizzes, one HTML file per topic
+media/         Screenshots used in this README
 ```
 
 ### `lvl1/`: weekly files
