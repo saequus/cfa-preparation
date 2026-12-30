@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFA Level I Quantitative Methods: Practice Quiz (74 Questions)</title>
+  <title>CFA Level I Quantitative Methods: Practice Quiz (75 Questions)</title>
   <style>
     :root {
       --navy: #0b1f3a;
@@ -731,7 +731,7 @@
         <div class="brand-badge">CFA</div>
         <div>
           <h1>CFA Level I Quantitative Methods: Practice Quiz</h1>
-          <p>74 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+          <p>75 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
         </div>
       </div>
 
@@ -742,7 +742,7 @@
           <span>|</span>
           <span id="header-accuracy" class="acc">0%</span>
         </div>
-        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 74 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 75 questions">&#8635; Shuffle &amp; Restart</button>
         <button id="btn-formulas" class="btn btn-dark">&sum; Formula Sheet</button>
         <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
         <a class="topic-nav" href="index.html">All topics</a>
@@ -762,7 +762,7 @@
           <div class="filter-controls">
             <label for="category-filter" class="filter-label">Category:</label>
             <select id="category-filter" class="filter-select">
-              <option value="ALL">All Categories (74 Questions)</option>
+              <option value="ALL">All Categories (75 Questions)</option>
             </select>
             <label class="toggle-missed">
               <input type="checkbox" id="toggle-missed" />
@@ -771,7 +771,7 @@
           </div>
 
           <div class="progress-meta">
-            <span id="progress-text">Question 1 of 74</span>
+            <span id="progress-text">Question 1 of 75</span>
             <span>&bull;</span>
             <span id="answered-count">0 answered</span>
           </div>
@@ -786,7 +786,7 @@
         <div class="card card-pad">
           <div class="q-header">
             <span id="q-category-badge" class="cat-badge">Category</span>
-            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 74</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 75</span>
           </div>
 
           <div id="q-stem" class="q-stem"></div>
@@ -845,7 +845,7 @@
         <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
           You have not missed any questions in the selected category yet.
         </p>
-        <button id="btn-clear-filter" class="btn btn-primary">Show All 74 Questions</button>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 75 Questions</button>
       </div>
 
       <!-- Results Summary Dashboard -->
@@ -864,7 +864,7 @@
         <div class="summary-kpis">
           <div class="kpi-box">
             <div class="kpi-label">Answered</div>
-            <div id="sum-answered" class="kpi-val">0 / 74</div>
+            <div id="sum-answered" class="kpi-val">0 / 75</div>
           </div>
           <div class="kpi-box green">
             <div class="kpi-label">Correct</div>
@@ -898,7 +898,7 @@
       <div class="card sidebar-card">
         <div class="sidebar-head">
           <h2>Question Navigator (Shuffled)</h2>
-          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 75</span>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 76</span>
         </div>
         <div id="question-grid" class="q-grid"></div>
         <div class="legend">
@@ -1011,7 +1011,7 @@
       return `<div class="math-block">${content}</div>`;
     }
 
-    // 74 CFA Level I Quantitative Methods practice questions
+    // 75 CFA Level I Quantitative Methods practice questions
     const QUESTION_BANK = [
       {
         id: 1,
@@ -2239,6 +2239,19 @@
         ],
         correct: 1,
         explanation: "<p>Under risk-neutral valuation, the simulation generates paths of the underlying security under the risk-neutral probability measure. Each generated path is treated as equally probable. The payoff on each path is calculated, those payoffs are discounted at the risk-free rate, and the average of the discounted payoffs is the estimated value of the contingent claim.<\/p>\n<ul><li>A is incorrect because under risk-neutral valuation the underlying security drifts at the risk-free rate (adjusted for any income, such as dividends), not necessarily at zero.<\/li><li>C describes a property of plain vanilla options, whose values generally increase with volatility. It is a result of the valuation, not an assumption of the simulation, and it does not hold for every contingent claim.<\/li><\/ul>"
+      },
+      {
+        id: 76,
+        ref: 377,
+        category: "Time Value of Money",
+        stem: "<p>A stock trades at €40. An analyst assumes that the stock's annual continuously compounded returns are independent and normally distributed with a mean of 6% and a standard deviation of 25%, so the stock price follows a lognormal distribution. Using the cumulative standard normal values <span class=\"mi\">N(-1.01) = 0.1562<\/span>, <span class=\"mi\">N(-0.72) = 0.2358<\/span> and <span class=\"mi\">N(-0.51) = 0.3050<\/span>, the probability that the stock price will be <strong>below €35 in two years<\/strong> is <em>closest to<\/em>:<\/p>",
+        options: [
+          "15.6%",
+          "23.6%",
+          "30.5%"
+        ],
+        correct: 1,
+        explanation: "<p>If continuously compounded returns are normal, then the price is lognormal, and the question becomes a question about the normal variable <span class=\"mi\"><span class=\"mtext\">ln<\/span>(S<sub>T<\/sub>/S<sub>0<\/sub>)<\/span>. The price ends below €35 exactly when the two-year continuously compounded return is below:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">ln<\/span>(<span class=\"frac\"><span class=\"frac-num\">35<\/span><span class=\"frac-den\">40<\/span><\/span>) = <span class=\"mtext\">ln<\/span>(0.875) = -0.1335<\/div>\n<p>Continuously compounded returns <strong>add up<\/strong> over time, so with independent annual returns the two-year return has mean and variance equal to twice the annual values. The standard deviation therefore scales with the square root of time, not with time:<\/p>\n<div class=\"math-block\">μ<sub>2<\/sub> = 2 × 0.06 = 0.12,    σ<sub>2<\/sub> = 0.25 × <span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">2<\/span><\/span> = 0.3536<\/div>\n<p>Standardize the threshold:<\/p>\n<div class=\"math-block\">z = <span class=\"frac\"><span class=\"frac-num\">-0.1335 - 0.12<\/span><span class=\"frac-den\">0.3536<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">-0.2535<\/span><span class=\"frac-den\">0.3536<\/span><\/span> = -0.72<\/div>\n<p>So <span class=\"mi\">P(S<sub>2<\/sub> &lt; 35) = N(-0.72) ≈ 0.236<\/span>, or about 23.6%.<\/p>\n<p>Why the lognormal model is used for prices: a lognormal variable can never be negative (the price is bounded below by zero, like a real stock price) and it is right-skewed, while the log return it is built from is symmetric and normal.<\/p>\n<ul><li>A forgets to scale the standard deviation to two years and uses the annual 25%: <span class=\"mi\">z = -0.2535 / 0.25 = -1.01<\/span>, giving 15.6%. The mean was doubled, but the dispersion was left at one year.<\/li><li>C scales the standard deviation linearly with time (<span class=\"mi\">2 × 25% = 50%<\/span>) instead of with <span class=\"mi\"><span class=\"sqrt-wrap\"><span class=\"sqrt-rad\">√<\/span><span class=\"sqrt-body\">2<\/span><\/span><\/span>: <span class=\"mi\">z = -0.2535 / 0.50 = -0.51<\/span>, giving 30.5%. Variances add for independent returns, so standard deviations grow with the square root of time.<\/li><\/ul>"
       }
     ];
 
