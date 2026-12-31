@@ -58,6 +58,7 @@ Weeks run Thursday to Wednesday, counted from 2026-10-08.
 - [Week 10: Dec 10, 2026 to Dec 16, 2026](lvl1/week-10-2026-12-10_to_2026-12-16.md)
 - [Week 11: Dec 17, 2026 to Dec 23, 2026](lvl1/week-11-2026-12-17_to_2026-12-23.md)
 - [Week 12: Dec 24, 2026 to Dec 30, 2026](lvl1/week-12-2026-12-24_to_2026-12-30.md)
+- [Week 13: Dec 31, 2026 to Jan 6, 2027](lvl1/week-13-2026-12-31_to_2027-01-06.md)
 
 ### `lvl1/htmls/`: offline quizzes by topic
 
