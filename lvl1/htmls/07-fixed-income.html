@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFA Level I Fixed Income: Practice Quiz (25 Questions)</title>
+  <title>CFA Level I Fixed Income: Practice Quiz (26 Questions)</title>
   <style>
     :root {
       --navy: #0b1f3a;
@@ -731,7 +731,7 @@
         <div class="brand-badge">CFA</div>
         <div>
           <h1>CFA Level I Fixed Income: Practice Quiz</h1>
-          <p>25 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+          <p>26 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
         </div>
       </div>
 
@@ -742,7 +742,7 @@
           <span>|</span>
           <span id="header-accuracy" class="acc">0%</span>
         </div>
-        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 25 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 26 questions">&#8635; Shuffle &amp; Restart</button>
         <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
         <a class="topic-nav" href="index.html">All topics</a>
         <button id="btn-summary" class="btn btn-amber">Results</button>
@@ -761,7 +761,7 @@
           <div class="filter-controls">
             <label for="category-filter" class="filter-label">Category:</label>
             <select id="category-filter" class="filter-select">
-              <option value="ALL">All Categories (25 Questions)</option>
+              <option value="ALL">All Categories (26 Questions)</option>
             </select>
             <label class="toggle-missed">
               <input type="checkbox" id="toggle-missed" />
@@ -770,7 +770,7 @@
           </div>
 
           <div class="progress-meta">
-            <span id="progress-text">Question 1 of 25</span>
+            <span id="progress-text">Question 1 of 26</span>
             <span>&bull;</span>
             <span id="answered-count">0 answered</span>
           </div>
@@ -785,7 +785,7 @@
         <div class="card card-pad">
           <div class="q-header">
             <span id="q-category-badge" class="cat-badge">Category</span>
-            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 25</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 26</span>
           </div>
 
           <div id="q-stem" class="q-stem"></div>
@@ -844,7 +844,7 @@
         <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
           You have not missed any questions in the selected category yet.
         </p>
-        <button id="btn-clear-filter" class="btn btn-primary">Show All 25 Questions</button>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 26 Questions</button>
       </div>
 
       <!-- Results Summary Dashboard -->
@@ -863,7 +863,7 @@
         <div class="summary-kpis">
           <div class="kpi-box">
             <div class="kpi-label">Answered</div>
-            <div id="sum-answered" class="kpi-val">0 / 25</div>
+            <div id="sum-answered" class="kpi-val">0 / 26</div>
           </div>
           <div class="kpi-box green">
             <div class="kpi-label">Correct</div>
@@ -897,7 +897,7 @@
       <div class="card sidebar-card">
         <div class="sidebar-head">
           <h2>Question Navigator (Shuffled)</h2>
-          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 25</span>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 26</span>
         </div>
         <div id="question-grid" class="q-grid"></div>
         <div class="legend">
@@ -923,7 +923,7 @@
       return `<div class="math-block">${content}</div>`;
     }
 
-    // 25 CFA Level I Fixed Income practice questions
+    // 26 CFA Level I Fixed Income practice questions
     const QUESTION_BANK = [
       {
         id: 1,
@@ -1249,6 +1249,19 @@
         ],
         correct: 1,
         explanation: "<p>First convert Macaulay duration to modified duration, using the yield per period (5.00% / 2 = 2.5%):<\/p>\n<div class=\"math-block\"><span class=\"mtext\">ModDur<\/span> = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">MacDur<\/span><\/span><span class=\"frac-den\">1 + r/m<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">6.56<\/span><span class=\"frac-den\">1.025<\/span><\/span> = 6.40<\/div>\n<p>Duration measures apply to the market value of the position, which uses the <strong>full<\/strong> price, not par:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Market value<\/span> = 20,000,000 × 1.025 = €20,500,000<\/div>\n<p>Money duration is modified duration times the full market value, and PVBP is money duration times one basis point:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">MoneyDur<\/span> = 6.40 × 20,500,000 = €131,200,000<\/div>\n<div class=\"math-block\"><span class=\"mtext\">PVBP<\/span> = 131,200,000 × 0.0001 = €13,120<\/div>\n<p>For a 25 bp rise, the duration estimate is <span class=\"mi\">-<span class=\"mtext\">MoneyDur<\/span> × Δ y<\/span>:<\/p>\n<div class=\"math-block\">Δ V ≈ -131,200,000 × 0.0025 = -€328,000<\/div>\n<p>(Equivalently, <span class=\"mi\">25 × 13,120 = 328,000<\/span>. Convexity would make the actual loss slightly smaller, but the question asks for the duration estimate.)<\/p>\n<ul><li>A uses the right modified duration but applies it to par (€20,000,000) instead of the full market value: <span class=\"mi\">6.40 × 20,000,000 × 0.0001 = €12,800<\/span> and <span class=\"mi\">-€320,000<\/span>.<\/li><li>C skips the conversion and uses Macaulay duration as if it measured price sensitivity: <span class=\"mi\">6.56 × 20,500,000 × 0.0001 = €13,448<\/span> and <span class=\"mi\">-€336,200<\/span>. Macaulay duration is a weighted-average time to cash flows; it must be divided by <span class=\"mi\">1 + r/m<\/span> to give the percentage price change per unit change in yield.<\/li><\/ul>"
+      },
+      {
+        id: 26,
+        ref: 381,
+        category: "Yield periodicity conversion",
+        stem: "<p>A portfolio manager is choosing between two option-free bonds of the same issuer, maturity and liquidity:<\/p>\n<ul><li>Bond X pays coupons semiannually and has a yield to maturity of 5.20%, quoted on a semiannual bond basis (stated annual rate, compounded semiannually).<\/li><li>Bond Y pays coupons quarterly and has a yield to maturity of 5.15%, quoted as a stated annual rate compounded quarterly.<\/li><\/ul>\n<p>Which statement is <em>most accurate<\/em>?<\/p>",
+        options: [
+          "Bond X offers the higher yield, by about 1.7 basis points on a semiannual bond basis.",
+          "Bond Y offers the higher yield, because its effective annual yield of about 5.25% exceeds Bond X's 5.20%.",
+          "Bond X offers the higher yield, by 5 basis points."
+        ],
+        correct: 0,
+        explanation: "<p>Yields with different periodicities can be compared only after converting them to the <strong>same compounding frequency<\/strong>. Converting Bond Y's quarterly yield to a semiannual bond basis means finding the semiannual rate with the same growth over a year:<\/p>\n<div class=\"math-block\">(1 + <span class=\"frac\"><span class=\"frac-num\">r<sub>SA<\/sub><\/span><span class=\"frac-den\">2<\/span><\/span>)<sup>2<\/sup> = (1 + <span class=\"frac\"><span class=\"frac-num\">0.0515<\/span><span class=\"frac-den\">4<\/span><\/span>)<sup>4<\/sup><\/div>\n<div class=\"math-block\">1 + <span class=\"frac\"><span class=\"frac-num\">r<sub>SA<\/sub><\/span><span class=\"frac-den\">2<\/span><\/span> = (1.012875)<sup>2<\/sup> = 1.0259158  ⇒  r<sub>SA<\/sub> = 2 × 0.0259158 = 5.1832%<\/div>\n<p>Bond X yields 5.20% on the same basis, so Bond X is higher by <span class=\"mi\">5.2000% - 5.1832% ≈ 0.017%<\/span>, about 1.7 bp. The same conclusion holds on an effective annual basis: Bond X gives <span class=\"mi\">(1.026)<sup>2<\/sup> - 1 = 5.2676%<\/span>, while Bond Y gives <span class=\"mi\">(1.012875)<sup>4<\/sup> - 1 = 5.2503%<\/span>.<\/p>\n<p>General rule: for the same stated annual rate, more frequent compounding gives a higher effective yield. So a quarterly-compounded yield converts to a <em>higher<\/em> semiannual-basis number (5.15% → 5.1832%), which narrows the 5 bp gap but does not close it.<\/p>\n<ul><li>B compares an effective annual yield for Bond Y (5.2503%) with a stated semiannual-basis yield for Bond X (5.20%). These are different bases; Bond X's own effective annual yield is 5.2676%, which is still higher.<\/li><li>C compares the two stated rates directly and ignores the difference in compounding frequency, which overstates the gap (5 bp instead of about 1.7 bp).<\/li><\/ul>"
       }
     ];
 

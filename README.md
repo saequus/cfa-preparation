@@ -72,9 +72,9 @@ Start from [lvl1/htmls/index.html](lvl1/htmls/index.html), which links to all te
 | Quantitative Methods | [lvl1/htmls/02-quantitative-methods.html](lvl1/htmls/02-quantitative-methods.html) | 75 |
 | Economics | [lvl1/htmls/03-economics.html](lvl1/htmls/03-economics.html) | 39 |
 | Corporate Issuers | [lvl1/htmls/04-corporate-issuers.html](lvl1/htmls/04-corporate-issuers.html) | 35 |
-| Financial Statement Analysis | [lvl1/htmls/05-financial-statement-analysis.html](lvl1/htmls/05-financial-statement-analysis.html) | 53 |
-| Equity Investments | [lvl1/htmls/06-equity-investments.html](lvl1/htmls/06-equity-investments.html) | 24 |
-| Fixed Income | [lvl1/htmls/07-fixed-income.html](lvl1/htmls/07-fixed-income.html) | 25 |
+| Financial Statement Analysis | [lvl1/htmls/05-financial-statement-analysis.html](lvl1/htmls/05-financial-statement-analysis.html) | 54 |
+| Equity Investments | [lvl1/htmls/06-equity-investments.html](lvl1/htmls/06-equity-investments.html) | 25 |
+| Fixed Income | [lvl1/htmls/07-fixed-income.html](lvl1/htmls/07-fixed-income.html) | 26 |
 | Derivatives | [lvl1/htmls/08-derivatives.html](lvl1/htmls/08-derivatives.html) | 28 |
 | Alternative Investments | [lvl1/htmls/09-alternative-investments.html](lvl1/htmls/09-alternative-investments.html) | 23 |
 | Portfolio Management | [lvl1/htmls/10-portfolio-management.html](lvl1/htmls/10-portfolio-management.html) | 24 |
