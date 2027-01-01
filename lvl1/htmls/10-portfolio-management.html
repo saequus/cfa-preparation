@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFA Level I Portfolio Management: Practice Quiz (24 Questions)</title>
+  <title>CFA Level I Portfolio Management: Practice Quiz (25 Questions)</title>
   <style>
     :root {
       --navy: #0b1f3a;
@@ -731,7 +731,7 @@
         <div class="brand-badge">CFA</div>
         <div>
           <h1>CFA Level I Portfolio Management: Practice Quiz</h1>
-          <p>24 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+          <p>25 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
         </div>
       </div>
 
@@ -742,7 +742,7 @@
           <span>|</span>
           <span id="header-accuracy" class="acc">0%</span>
         </div>
-        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 24 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 25 questions">&#8635; Shuffle &amp; Restart</button>
         <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
         <a class="topic-nav" href="index.html">All topics</a>
         <button id="btn-summary" class="btn btn-amber">Results</button>
@@ -761,7 +761,7 @@
           <div class="filter-controls">
             <label for="category-filter" class="filter-label">Category:</label>
             <select id="category-filter" class="filter-select">
-              <option value="ALL">All Categories (24 Questions)</option>
+              <option value="ALL">All Categories (25 Questions)</option>
             </select>
             <label class="toggle-missed">
               <input type="checkbox" id="toggle-missed" />
@@ -770,7 +770,7 @@
           </div>
 
           <div class="progress-meta">
-            <span id="progress-text">Question 1 of 24</span>
+            <span id="progress-text">Question 1 of 25</span>
             <span>&bull;</span>
             <span id="answered-count">0 answered</span>
           </div>
@@ -785,7 +785,7 @@
         <div class="card card-pad">
           <div class="q-header">
             <span id="q-category-badge" class="cat-badge">Category</span>
-            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 24</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 25</span>
           </div>
 
           <div id="q-stem" class="q-stem"></div>
@@ -844,7 +844,7 @@
         <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
           You have not missed any questions in the selected category yet.
         </p>
-        <button id="btn-clear-filter" class="btn btn-primary">Show All 24 Questions</button>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 25 Questions</button>
       </div>
 
       <!-- Results Summary Dashboard -->
@@ -863,7 +863,7 @@
         <div class="summary-kpis">
           <div class="kpi-box">
             <div class="kpi-label">Answered</div>
-            <div id="sum-answered" class="kpi-val">0 / 24</div>
+            <div id="sum-answered" class="kpi-val">0 / 25</div>
           </div>
           <div class="kpi-box green">
             <div class="kpi-label">Correct</div>
@@ -897,7 +897,7 @@
       <div class="card sidebar-card">
         <div class="sidebar-head">
           <h2>Question Navigator (Shuffled)</h2>
-          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 24</span>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 25</span>
         </div>
         <div id="question-grid" class="q-grid"></div>
         <div class="legend">
@@ -923,7 +923,7 @@
       return `<div class="math-block">${content}</div>`;
     }
 
-    // 24 CFA Level I Portfolio Management practice questions
+    // 25 CFA Level I Portfolio Management practice questions
     const QUESTION_BANK = [
       {
         id: 1,
@@ -1236,6 +1236,19 @@
         ],
         correct: 0,
         explanation: "<p>Once a risk-free asset is available, every investor holds the same optimal risky portfolio, combined with the risk-free asset along the capital allocation line (CAL). Risk aversion only decides <strong>how much<\/strong> goes into the risky portfolio. With weight <span class=\"mi\">y<\/span> in the risky portfolio, the complete portfolio has:<\/p>\n<div class=\"math-block\">E(R<sub>C<\/sub>) = R<sub>f<\/sub> + y [E(R<sub>P<\/sub>) - R<sub>f<\/sub>],    σ<sub>C<\/sub> = y σ<sub>P<\/sub><\/div>\n<p>Substitute into the utility function and maximize over <span class=\"mi\">y<\/span>:<\/p>\n<div class=\"math-block\">U(y) = R<sub>f<\/sub> + y [E(R<sub>P<\/sub>) - R<sub>f<\/sub>] - <span class=\"frac\"><span class=\"frac-num\">1<\/span><span class=\"frac-den\">2<\/span><\/span>A y<sup>2<\/sup>σ<sub>P<\/sub><sup>2<\/sup><\/div>\n<p>Setting the derivative to zero, <span class=\"mi\">[E(R<sub>P<\/sub>) - R<sub>f<\/sub>] - A y σ<sub>P<\/sub><sup>2<\/sup> = 0<\/span>, gives the optimal weight. The ½ cancels against the 2 from differentiating <span class=\"mi\">y<sup>2<\/sup><\/span>:<\/p>\n<div class=\"math-block\">y<sup>*<\/sup> = <span class=\"frac\"><span class=\"frac-num\">E(R<sub>P<\/sub>) - R<sub>f<\/sub><\/span><span class=\"frac-den\">A σ<sub>P<\/sub><sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.10 - 0.03<\/span><span class=\"frac-den\">4 × 0.20<sup>2<\/sup><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">0.07<\/span><span class=\"frac-den\">0.16<\/span><\/span> = 0.4375<\/div>\n<p>So she puts 43.75% in the risky portfolio and 56.25% in the risk-free asset, and her expected return is <span class=\"mi\">0.03 + 0.4375 × 0.07 = 6.06%<\/span> (standard deviation <span class=\"mi\">0.4375 × 20% = 8.75%<\/span>).<\/p>\n<p>You can confirm by computing utility for each choice: A gives <span class=\"mi\">0.060625 - 2 × 0.0875<sup>2<\/sup> = 0.0453<\/span>; B gives <span class=\"mi\">0.07375 - 2 × 0.125<sup>2<\/sup> = 0.0425<\/span>; C gives <span class=\"mi\">0.09125 - 2 × 0.175<sup>2<\/sup> = 0.0300<\/span>. A has the highest utility.<\/p>\n<ul><li>B uses the total expected return instead of the risk premium in the numerator: <span class=\"mi\">0.10 / 0.16 = 62.5%<\/span>. Only the excess return over the risk-free rate rewards taking risk.<\/li><li>C keeps the ½ in the denominator, <span class=\"mi\">0.07 / (0.5 × 4 × 0.04) = 87.5%<\/span>, which doubles the risky weight. The ½ in the utility function cancels when you differentiate.<\/li><\/ul>"
+      },
+      {
+        id: 25,
+        ref: 384,
+        category: "Risk identification",
+        stem: "<p>During one volatile week, a Warsaw-based asset manager records three incidents:<\/p>\n<ol><li>It paid PLN 43 million to a bank for a same-day EUR spot purchase, but the bank was put into resolution before delivering the euros.<\/li><li>Its value-at-risk system assumed normally distributed returns and badly underestimated how often losses of the size it suffered occur.<\/li><li>To meet redemptions, it had to sell a large corporate bond position at a price well below the quoted mid-market price, because dealers would absorb the size only at a deep discount.<\/li><\/ol>\n<p>Using the CFA Institute risk classification, which description of the three incidents is <em>most<\/em> accurate?<\/p>",
+        options: [
+          "1: settlement risk (non-financial); 2: model risk and tail risk (non-financial); 3: liquidity risk (financial).",
+          "1: credit risk (financial); 2: market risk (financial); 3: liquidity risk (financial).",
+          "1: settlement risk (non-financial); 2: model risk and tail risk (non-financial); 3: market risk (financial)."
+        ],
+        correct: 0,
+        explanation: "<p>The curriculum splits risks into two groups:<\/p>\n<ul><li><strong>Financial risks<\/strong> come from events in financial markets: <em>market risk<\/em> (changes in prices, rates, FX and commodity prices), <em>credit risk<\/em> (a counterparty or borrower fails to pay what it owes), and <em>liquidity risk<\/em> (having to sell an asset at a significant price concession, below its fair value, because of the size or urgency of the trade or thin trading).<\/li><li><strong>Non-financial risks<\/strong> come from the organization itself or from its external environment: <em>settlement risk<\/em>, <em>legal risk<\/em>, <em>compliance risk<\/em> (regulatory, accounting, tax), <em>model risk<\/em>, <em>tail risk<\/em>, <em>operational risk<\/em> (including cyber risk) and <em>solvency risk<\/em>.<\/li><\/ul>\n<p>Incident by incident:<\/p>\n<ol><li>One side pays and the other fails to deliver during the settlement process. That is <strong>settlement risk<\/strong>, which the curriculum classifies as non-financial. It is closely related to credit risk, because the trigger here is the counterparty's failure, and that overlap is what makes B tempting. But the loss arises because payment and delivery were not simultaneous, which is the defining feature of settlement risk (so-called Herstatt risk).<\/li><li>A model built on a wrong assumption is <strong>model risk<\/strong>. Underestimating how often extreme losses happen (fat tails) is <strong>tail risk<\/strong>. Both are non-financial.<\/li><li>The bonds were sold below fair value because of the size and urgency of the sale, not because market-wide yields moved. That is <strong>liquidity risk<\/strong>, a financial risk.<\/li><\/ol>\n<ul><li>B labels everything financial. It misses settlement risk, as explained above. It also treats a flawed VaR model as market risk, but the losses were larger than expected because the <em>model<\/em> was wrong, not because market risk itself was different.<\/li><li>C labels incident 3 as market risk. Market risk is a change in the fair value itself. Here the quoted mid price reflects fair value, and the loss relative to it is the price concession paid for liquidity.<\/li><\/ul>\n<p>The case also shows that <strong>risks interact<\/strong>: the market stress that caused the tail-loss event also triggered redemptions, forced the illiquid bond sale and coincided with a counterparty failure. Interacting risks are usually larger than the sum of the separate risks.<\/p>"
       }
     ];
 

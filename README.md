@@ -75,12 +75,12 @@ Start from [lvl1/htmls/index.html](lvl1/htmls/index.html), which links to all te
 | Financial Statement Analysis | [lvl1/htmls/05-financial-statement-analysis.html](lvl1/htmls/05-financial-statement-analysis.html) | 54 |
 | Equity Investments | [lvl1/htmls/06-equity-investments.html](lvl1/htmls/06-equity-investments.html) | 25 |
 | Fixed Income | [lvl1/htmls/07-fixed-income.html](lvl1/htmls/07-fixed-income.html) | 26 |
-| Derivatives | [lvl1/htmls/08-derivatives.html](lvl1/htmls/08-derivatives.html) | 28 |
-| Alternative Investments | [lvl1/htmls/09-alternative-investments.html](lvl1/htmls/09-alternative-investments.html) | 23 |
-| Portfolio Management | [lvl1/htmls/10-portfolio-management.html](lvl1/htmls/10-portfolio-management.html) | 24 |
-| **Total** | | **380** |
+| Derivatives | [lvl1/htmls/08-derivatives.html](lvl1/htmls/08-derivatives.html) | 29 |
+| Alternative Investments | [lvl1/htmls/09-alternative-investments.html](lvl1/htmls/09-alternative-investments.html) | 24 |
+| Portfolio Management | [lvl1/htmls/10-portfolio-management.html](lvl1/htmls/10-portfolio-management.html) | 25 |
+| **Total** | | **383** |
 
-The weekly files contain 378 questions. The Quantitative Methods quiz also keeps 2 questions from the original offline quiz that are not in the weekly files, so the HTML quizzes hold 380 questions in total.
+The weekly files contain 381 questions. The Quantitative Methods quiz also keeps 2 questions from the original offline quiz that are not in the weekly files, so the HTML quizzes hold 383 questions in total.
 
 ## Dataset for LLMs
 
