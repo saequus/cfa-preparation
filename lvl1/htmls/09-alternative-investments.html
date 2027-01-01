@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFA Level I Alternative Investments: Practice Quiz (23 Questions)</title>
+  <title>CFA Level I Alternative Investments: Practice Quiz (24 Questions)</title>
   <style>
     :root {
       --navy: #0b1f3a;
@@ -731,7 +731,7 @@
         <div class="brand-badge">CFA</div>
         <div>
           <h1>CFA Level I Alternative Investments: Practice Quiz</h1>
-          <p>23 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+          <p>24 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
         </div>
       </div>
 
@@ -742,7 +742,7 @@
           <span>|</span>
           <span id="header-accuracy" class="acc">0%</span>
         </div>
-        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 23 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 24 questions">&#8635; Shuffle &amp; Restart</button>
         <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
         <a class="topic-nav" href="index.html">All topics</a>
         <button id="btn-summary" class="btn btn-amber">Results</button>
@@ -761,7 +761,7 @@
           <div class="filter-controls">
             <label for="category-filter" class="filter-label">Category:</label>
             <select id="category-filter" class="filter-select">
-              <option value="ALL">All Categories (23 Questions)</option>
+              <option value="ALL">All Categories (24 Questions)</option>
             </select>
             <label class="toggle-missed">
               <input type="checkbox" id="toggle-missed" />
@@ -770,7 +770,7 @@
           </div>
 
           <div class="progress-meta">
-            <span id="progress-text">Question 1 of 23</span>
+            <span id="progress-text">Question 1 of 24</span>
             <span>&bull;</span>
             <span id="answered-count">0 answered</span>
           </div>
@@ -785,7 +785,7 @@
         <div class="card card-pad">
           <div class="q-header">
             <span id="q-category-badge" class="cat-badge">Category</span>
-            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 23</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 24</span>
           </div>
 
           <div id="q-stem" class="q-stem"></div>
@@ -844,7 +844,7 @@
         <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
           You have not missed any questions in the selected category yet.
         </p>
-        <button id="btn-clear-filter" class="btn btn-primary">Show All 23 Questions</button>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 24 Questions</button>
       </div>
 
       <!-- Results Summary Dashboard -->
@@ -863,7 +863,7 @@
         <div class="summary-kpis">
           <div class="kpi-box">
             <div class="kpi-label">Answered</div>
-            <div id="sum-answered" class="kpi-val">0 / 23</div>
+            <div id="sum-answered" class="kpi-val">0 / 24</div>
           </div>
           <div class="kpi-box green">
             <div class="kpi-label">Correct</div>
@@ -897,7 +897,7 @@
       <div class="card sidebar-card">
         <div class="sidebar-head">
           <h2>Question Navigator (Shuffled)</h2>
-          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 23</span>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 24</span>
         </div>
         <div id="question-grid" class="q-grid"></div>
         <div class="legend">
@@ -923,7 +923,7 @@
       return `<div class="math-block">${content}</div>`;
     }
 
-    // 23 CFA Level I Alternative Investments practice questions
+    // 24 CFA Level I Alternative Investments practice questions
     const QUESTION_BANK = [
       {
         id: 1,
@@ -1223,6 +1223,19 @@
         ],
         correct: 2,
         explanation: "<p>First value the property with the direct capitalization method:<\/p>\n<div class=\"math-block\">V = <span class=\"frac\"><span class=\"frac-num\"><span class=\"mtext\">NOI<\/span><\/span><span class=\"frac-den\"><span class=\"mtext\">cap rate<\/span><\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">1,200,000<\/span><span class=\"frac-den\">0.06<\/span><\/span> = €20,000,000<\/div>\n<p>Then find the loan each constraint allows. The LTV limit is <span class=\"mi\">0.70 × 20,000,000 = €14,000,000<\/span>. Under the DSCR limit, annual debt service can be at most NOI / 1.25, and with an interest-only loan, debt service is just loan × rate:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Max debt service<\/span> = <span class=\"frac\"><span class=\"frac-num\">1,200,000<\/span><span class=\"frac-den\">1.25<\/span><\/span> = €960,000  ⇒  <span class=\"mtext\">Max loan<\/span> = <span class=\"frac\"><span class=\"frac-num\">960,000<\/span><span class=\"frac-den\">0.07<\/span><\/span> = €13,714,286<\/div>\n<p>The lender lends the lesser amount, so the DSCR test binds: the loan is €13,714,286. Equity is <span class=\"mi\">20,000,000 - 13,714,286 = €6,285,714<\/span>, and the cash flow to equity after debt service is <span class=\"mi\">1,200,000 - 960,000 = €240,000<\/span>:<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Cash-on-cash<\/span> = <span class=\"frac\"><span class=\"frac-num\">240,000<\/span><span class=\"frac-den\">6,285,714<\/span><\/span> = 3.82%<\/div>\n<p>Note that the 7.0% borrowing rate is above the 6.0% unlevered yield (the cap rate), so leverage is negative here: debt pulls the first-year cash return on equity below the 6.0% it would earn unlevered.<\/p>\n<ul><li>A divides the cash flow after debt service by the property value instead of the equity invested: <span class=\"mi\">240,000 / 20,000,000 = 1.20%<\/span>. Cash-on-cash return measures the cash flow to equity relative to the equity invested.<\/li><li>B applies only the LTV test and borrows €14,000,000. Debt service would be €980,000, giving <span class=\"mi\">220,000 / 6,000,000 = 3.67%<\/span>. But the DSCR would be <span class=\"mi\">1,200,000 / 980,000 = 1.22×<\/span>, below the lender's 1.25× minimum, so the lender would not make that loan.<\/li><\/ul>"
+      },
+      {
+        id: 24,
+        ref: 383,
+        category: "Investment methods",
+        stem: "<p>A pension fund (the LP) is offered two ways to invest $10 million in the same buyout deal, which is expected to be sold after 5 years for $20 million (a gross multiple of 2.0x):<\/p>\n<ul><li><strong>Fund investing:<\/strong> the $10 million goes in through the GP's fund. The LP also pays a management fee of 1.5% a year on the $10 million for 5 years, called on top of the $10 million. Carried interest is 20% of profit, where profit is measured only after the LP has received back all contributed capital, including the management fees.<\/li><li><strong>Co-investing:<\/strong> the LP invests directly alongside the fund, with no management fee and no carried interest.<\/li><\/ul>\n<p>The LP's net multiple (total distributions ÷ total paid-in capital) through the fund route is <em>closest<\/em> to:<\/p>",
+        options: [
+          "1.69x",
+          "1.80x",
+          "1.74x"
+        ],
+        correct: 0,
+        explanation: "<p>Management fees are paid-in capital, so they count both in the denominator and in the capital that must be returned before carry applies.<\/p>\n<div class=\"math-block\"><span class=\"mtext\">Total paid-in<\/span> = 10 + (0.015 × 10 × 5) = 10 + 0.75 = $10.75 <span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">Profit<\/span> = 20 - 10.75 = 9.25    <span class=\"mtext\">Carry<\/span> = 0.20 × 9.25 = $1.85 <span class=\"mtext\"> million<\/span><\/div>\n<div class=\"math-block\"><span class=\"mtext\">Net multiple<\/span> = <span class=\"frac\"><span class=\"frac-num\">20 - 1.85<\/span><span class=\"frac-den\">10.75<\/span><\/span> = <span class=\"frac\"><span class=\"frac-num\">18.15<\/span><span class=\"frac-den\">10.75<\/span><\/span> = 1.688 ≈ 1.69<span class=\"mtext\">x<\/span><\/div>\n<p>Through co-investing, the LP keeps the full 2.0x, so the two fee layers cost about 0.31x of multiple on this deal. That fee saving is the main reason LPs seek co-investment rights. The trade-offs are that co-investing needs the LP's own due diligence skills, gives less diversification and is subject to adverse selection (the GP may offer co-investment mainly in deals it doesn't want to hold at full size).<\/p>\n<ul><li>B ignores the management fees entirely: carry <span class=\"mi\">= 0.20 × 10 = 2<\/span>, and <span class=\"mi\">18/10 = 1.80<\/span>x.<\/li><li>C subtracts the fees from the proceeds but leaves them out of paid-in capital: <span class=\"mi\">(20 - 0.75 - 1.85)/10 = 1.74<\/span>x. It double-counts the fee as a lost distribution while understating what the LP actually contributed.<\/li><\/ul>"
       }
     ];
 
