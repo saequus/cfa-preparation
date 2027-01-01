@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CFA Level I Derivatives: Practice Quiz (28 Questions)</title>
+  <title>CFA Level I Derivatives: Practice Quiz (29 Questions)</title>
   <style>
     :root {
       --navy: #0b1f3a;
@@ -731,7 +731,7 @@
         <div class="brand-badge">CFA</div>
         <div>
           <h1>CFA Level I Derivatives: Practice Quiz</h1>
-          <p>28 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
+          <p>29 Questions &bull; Auto-Shuffled Every Open &bull; 100% Offline Ready</p>
         </div>
       </div>
 
@@ -742,7 +742,7 @@
           <span>|</span>
           <span id="header-accuracy" class="acc">0%</span>
         </div>
-        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 28 questions">&#8635; Shuffle &amp; Restart</button>
+        <button id="btn-shuffle" class="btn btn-dark" title="Reset answers and shuffle all 29 questions">&#8635; Shuffle &amp; Restart</button>
         <button id="btn-download" class="btn btn-dark" title="Download standalone offline HTML file">&#11015; Download HTML</button>
         <a class="topic-nav" href="index.html">All topics</a>
         <button id="btn-summary" class="btn btn-amber">Results</button>
@@ -761,7 +761,7 @@
           <div class="filter-controls">
             <label for="category-filter" class="filter-label">Category:</label>
             <select id="category-filter" class="filter-select">
-              <option value="ALL">All Categories (28 Questions)</option>
+              <option value="ALL">All Categories (29 Questions)</option>
             </select>
             <label class="toggle-missed">
               <input type="checkbox" id="toggle-missed" />
@@ -770,7 +770,7 @@
           </div>
 
           <div class="progress-meta">
-            <span id="progress-text">Question 1 of 28</span>
+            <span id="progress-text">Question 1 of 29</span>
             <span>&bull;</span>
             <span id="answered-count">0 answered</span>
           </div>
@@ -785,7 +785,7 @@
         <div class="card card-pad">
           <div class="q-header">
             <span id="q-category-badge" class="cat-badge">Category</span>
-            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 28</span>
+            <span id="q-seq-badge" class="q-seq-badge">Question 1 of 29</span>
           </div>
 
           <div id="q-stem" class="q-stem"></div>
@@ -844,7 +844,7 @@
         <p style="font-size: 14px; color: var(--text-soft); margin-bottom: 18px;">
           You have not missed any questions in the selected category yet.
         </p>
-        <button id="btn-clear-filter" class="btn btn-primary">Show All 28 Questions</button>
+        <button id="btn-clear-filter" class="btn btn-primary">Show All 29 Questions</button>
       </div>
 
       <!-- Results Summary Dashboard -->
@@ -863,7 +863,7 @@
         <div class="summary-kpis">
           <div class="kpi-box">
             <div class="kpi-label">Answered</div>
-            <div id="sum-answered" class="kpi-val">0 / 28</div>
+            <div id="sum-answered" class="kpi-val">0 / 29</div>
           </div>
           <div class="kpi-box green">
             <div class="kpi-label">Correct</div>
@@ -897,7 +897,7 @@
       <div class="card sidebar-card">
         <div class="sidebar-head">
           <h2>Question Navigator (Shuffled)</h2>
-          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 28</span>
+          <span id="sidebar-progress" style="font-size: 12px; font-weight: 700; color: var(--text-muted);">0 / 29</span>
         </div>
         <div id="question-grid" class="q-grid"></div>
         <div class="legend">
@@ -923,7 +923,7 @@
       return `<div class="math-block">${content}</div>`;
     }
 
-    // 28 CFA Level I Derivatives practice questions
+    // 29 CFA Level I Derivatives practice questions
     const QUESTION_BANK = [
       {
         id: 1,
@@ -1288,6 +1288,19 @@
         ],
         correct: 1,
         explanation: "<p>For a quote in price currency per unit of base currency (here USD per EUR), the forward rate under continuous compounding is the spot rate grown at the <strong>price-currency<\/strong> rate minus the <strong>base-currency<\/strong> rate:<\/p>\n<div class=\"math-block\">F<sub>0<\/sub> = S<sub>0<\/sub>  e<sup>(r<sub><span class=\"mtext\">USD<\/span><\/sub> - r<sub><span class=\"mtext\">EUR<\/span><\/sub>)T<\/sup> = 1.1000 × e<sup>(0.040 - 0.025)(0.75)<\/sup> = 1.1000 × e<sup>0.01125<\/sup> = 1.1124<\/div>\n<p>The USD rate is higher, so the euro trades at a forward premium. The dealer's 1.1050 is below the no-arbitrage 1.1124, so the forward is <strong>underpriced<\/strong>: buy it (go long EUR forward) and short the synthetic forward.<\/p>\n<p>Cash-and-carry in reverse, per €1 delivered at maturity:<\/p>\n<ul><li>Borrow <span class=\"mi\">e<sup>-0.025 × 0.75<\/sup><\/span> EUR today, so you owe exactly €1 in 9 months.<\/li><li>Sell those euros spot for USD and invest the USD at 4.00%. They grow to <span class=\"mi\">1.1000 × e<sup>0.01125<\/sup> = 1.1124<\/span> USD.<\/li><li>At maturity, buy €1 through the forward for 1.1050 USD and repay the euro loan.<\/li><\/ul>\n<p>Profit is <span class=\"mi\">1.1124 - 1.1050 ≈ 0.0074<\/span> USD per euro, with no capital and no risk.<\/p>\n<ul><li>A swaps the two rates in the exponent, <span class=\"mi\">1.1000 × e<sup>-0.01125<\/sup> = 1.0877<\/span>, which wrongly makes the euro trade at a forward discount even though EUR rates are lower. Its strategy would lose money at the true no-arbitrage price.<\/li><li>C finds the right fair value but runs the strategy for an <strong>overpriced<\/strong> forward. Selling EUR forward at 1.1050 when the carry delivers euros worth 1.1124 USD locks in a loss of about 0.0074 USD per euro.<\/li><\/ul>"
+      },
+      {
+        id: 29,
+        ref: 382,
+        category: "Equity index futures pricing with a continuous dividend yield and arbitrage",
+        stem: "<p>An equity index stands at 4,200. The continuously compounded risk-free rate is 4.0% and the index has a continuously compounded dividend yield of 1.5%. A futures contract on the index expiring in 9 months trades at 4,310. Assuming no transaction costs, which strategy exploits the mispricing, and what is the approximate arbitrage profit per index unit at expiration?<\/p>",
+        options: [
+          "Sell the futures, buy the index financed at the risk-free rate; profit of about 30.5 per unit.",
+          "Buy the futures, short-sell the index and invest the proceeds at the risk-free rate; profit of about 17.9 per unit.",
+          "Sell the futures, buy the index financed at the risk-free rate; profit of about 110.0 per unit."
+        ],
+        correct: 0,
+        explanation: "<p>With a continuous dividend yield <span class=\"mi\">δ<\/span>, the no-arbitrage futures (forward) price is:<\/p>\n<div class=\"math-block\">F<sub>0<\/sub>(T) = S<sub>0<\/sub>   e<sup>(r<sub>c<\/sub> - δ)T<\/sup> = 4,200 × e<sup>(0.040 - 0.015)(0.75)<\/sup> = 4,200 × e<sup>0.01875<\/sup> = 4,279.49<\/div>\n<p>The dividends the index holder receives offset part of the financing cost, so the fair price is lower than <span class=\"mi\">S<sub>0<\/sub> e<sup>r<sub>c<\/sub> T<\/sup><\/span>.<\/p>\n<p>The market price, 4,310, is <strong>above<\/strong> fair value, so the futures is overpriced. Sell what is expensive and buy what is cheap (cash-and-carry): short the futures, borrow 4,200 to buy the index, and reinvest the dividends in the index. At expiration the position is worth 4,310 from delivering the index against the futures, while the loan plus interest, net of the dividends received, costs 4,279.49. The profit locked in at expiration is:<\/p>\n<div class=\"math-block\">4,310 - 4,279.49 ≈ 30.5 <span class=\"mtext\"> per unit<\/span><\/div>\n<ul><li>B ignores the dividend yield: <span class=\"mi\">4,200 × e<sup>0.04 × 0.75<\/sup> = 4,327.91<\/span>. On that basis the futures looks <em>cheap<\/em> (4,310 &lt; 4,327.91), so the strategy is reversed (reverse cash-and-carry) and the \"profit\" of 17.9 does not exist. Once the dividends the short seller must pay are counted, this trade loses money.<\/li><li>C gets the direction right but ignores the cost of carry altogether, taking <span class=\"mi\">4,310 - 4,200 = 110<\/span>. Borrowing 4,200 for 9 months costs interest, partly offset by dividends, so the true gain is only about 30.5.<\/li><\/ul>"
       }
     ];
 
